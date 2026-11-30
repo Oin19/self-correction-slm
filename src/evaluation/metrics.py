@@ -148,6 +148,22 @@ def evaluate(
             statuses = [h["result"]["status"] for h in history]
             first_ac = bool(statuses) and statuses[0] == "AC"
             any_ac = "AC" in statuses
+            per_turn_lat = round(per_item_latency / max(1, len(history)), 4)
+            turn_history = [
+                {
+                    "turn": h.get("turn", idx_h + 1),
+                    "prompt": h.get("prompt", ""),
+                    "code": h.get("code", ""),
+                    "status": h["result"].get("status", "CE"),
+                    "passed_tests": h["result"].get("passed_tests", 1 if h["result"].get("status") == "AC" else 0),
+                    "total_tests": h["result"].get("total_tests", 1),
+                    "traceback": h["result"].get("traceback", ""),
+                    "tokens": h.get("tokens") or max(1, int(round(len(h.get("code", "") or "") / 3.6))),
+                    "latency": per_turn_lat,
+                    "feedback_mode": h.get("feedback_mode", eff_fb_mode),
+                }
+                for idx_h, h in enumerate(history)
+            ]
             rec = {
                 "problem_id": it["problem_id"],
                 "label": label,
@@ -157,8 +173,15 @@ def evaluate(
                 "solved_turn": (statuses.index("AC") + 1) if any_ac else None,
                 "statuses": statuses,
                 "final_status": statuses[-1] if statuses else "CE",
+                "cumulative_success_at_1": "AC" in statuses[:1],
+                "cumulative_success_at_3": "AC" in statuses[:3],
+                "cumulative_success_at_5": "AC" in statuses[:5],
+                "cumulative_success_at_7": "AC" in statuses[:7],
+                "conditional_repair_at_3": ("AC" in statuses[:3]) if not first_ac else None,
+                "conditional_repair_at_5": ("AC" in statuses[:5]) if not first_ac else None,
                 "latency_sec": per_item_latency,
                 "history": history,
+                "turn_history": turn_history,
             }
             _accumulate_record(rec)
             new_recs.append(rec)

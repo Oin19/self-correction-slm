@@ -18,8 +18,12 @@ output*.md
 !results/
 !results/**
 
-# Model checkpoints and caches
+# Model checkpoints and caches (keep JSON metadata, manifests, and logs tracked; ignore weight binaries)
 checkpoints/*/
+!checkpoints/*/
+!checkpoints/*/*/
+!checkpoints/*/*/*.json
+!checkpoints/*/*/*.log
 *.safetensors
 *.bin
 *.pt

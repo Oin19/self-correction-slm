@@ -1,0 +1,130 @@
+{
+  "total_eval_jsonl_files": 16,
+  "dpo_pairs_total_lines": 500,
+  "dpo_pairs_extracted_count": 22,
+  "f0_vs_f2_k3_parity_audit": {
+    "n_problems": 164,
+    "identical_problem_ids": true,
+    "turn1_greedy_status_agreement": "163/164",
+    "turn1_greedy_exact_code_agreement": "160/164",
+    "f0_fix_at_3": "120/164 (73.17%)",
+    "f2_k7_sliced_to_3_fix_at_3": "108/164 (65.85%)",
+    "dpo_step2_independent_f2_fix_at_3": "109/164 (66.46%)",
+    "mcnemar_f0_vs_f2_ablation_k3": {
+      "b": 16,
+      "c": 4,
+      "chi2": 6.05,
+      "p_value": 0.013906
+    },
+    "mcnemar_f0_vs_step2_f2_k3": {
+      "b": 14,
+      "c": 3,
+      "chi2": 5.8824,
+      "p_value": 0.015293
+    },
+    "mcnemar_f2_ablation_vs_step2_f2_k3": {
+      "b": 3,
+      "c": 4,
+      "chi2": 0.0,
+      "p_value": 1.0
+    }
+  },
+  "file_checks": {
+    "ablation_f0_repeated_sampling.jsonl": {
+      "records": 164,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "ablation_f1_status_only.jsonl": {
+      "records": 164,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "ablation_f2_traceback.jsonl": {
+      "records": 164,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "ablation_f3_structured.jsonl": {
+      "records": 164,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "ablation_fake_feedback.jsonl": {
+      "records": 164,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "ablation_k7_trajectory.jsonl": {
+      "records": 164,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "dpo_model_humaneval_k5.jsonl": {
+      "records": 164,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "dpo_model_mbpp_k5.jsonl": {
+      "records": 500,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "ppo_binary_model_humaneval_k5.jsonl": {
+      "records": 164,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "ppo_binary_model_mbpp_k5.jsonl": {
+      "records": 500,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "ppo_dense_model_humaneval_k5.jsonl": {
+      "records": 164,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "ppo_dense_model_mbpp_k5.jsonl": {
+      "records": 500,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "sft_baseline_humaneval_k5.jsonl": {
+      "records": 164,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "sft_baseline_mbpp_k5.jsonl": {
+      "records": 500,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "zero_shot_base_humaneval_k5.jsonl": {
+      "records": 164,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    },
+    "zero_shot_base_mbpp_k5.jsonl": {
+      "records": 500,
+      "missing_turn_history": 0,
+      "leakage_violations": 0,
+      "valid": true
+    }
+  }
+}
