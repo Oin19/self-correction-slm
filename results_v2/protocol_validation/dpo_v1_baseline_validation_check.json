@@ -1,0 +1,65 @@
+{
+  "protocol_version": "v2",
+  "git_commit": "c6179e38a22deca1fd30251c1db748c50be86503",
+  "total_scanned_records": 500,
+  "raw_non_null_candidates": 22,
+  "final_valid_pair_count": 14,
+  "filtering_breakdown": {
+    "severed_or_empty_snippet_dropped": 6,
+    "identical_or_malformed_dropped": 0,
+    "duplicates_dropped": 0,
+    "missing_executable_tests_dropped": 0,
+    "chosen_failed_reexecution_dropped": 0,
+    "rejected_passed_reexecution_dropped": 2
+  },
+  "independent_execution_verified": true,
+  "deduplicated": true,
+  "repair_categories": {
+    "algorithmic_logic_repair": 7,
+    "signature_or_self_repair": 4,
+    "import_or_dependency_repair": 3
+  },
+  "algorithmic_logic_repair_count": 7,
+  "algorithmic_logic_repair_share": 0.5,
+  "rejected_status_breakdown": {
+    "WA": 3,
+    "RE": 11
+  },
+  "prompt_and_sequence_truncation": {
+    "num_pairs": 14,
+    "token_count_source": "estimated_char_div_3.6",
+    "max_prompt_length": 768,
+    "max_length": 1280,
+    "prompt_tokens_min": 86,
+    "prompt_tokens_median": 200.5,
+    "prompt_tokens_mean": 241.4,
+    "prompt_tokens_p95": 466,
+    "prompt_tokens_max": 732,
+    "prompts_truncated_count": 0,
+    "prompts_truncated_rate": 0.0,
+    "legacy_128_prompts_truncated_count": 8,
+    "legacy_128_prompts_truncated_rate": 0.5714,
+    "chosen_total_tokens_max": 827,
+    "rejected_total_tokens_max": 820,
+    "chosen_sequences_truncated_count": 0,
+    "rejected_sequences_truncated_count": 0,
+    "any_sequence_truncated_count": 0,
+    "any_sequence_truncated_rate": 0.0
+  },
+  "sft_parent_checkpoint_lineage": {
+    "checkpoint_path": "checkpoints/sft/final",
+    "resolved_path": "D:\\WorkSpace\\Ai ml projects\\selfcorrecting slm\\self-correction-slm\\checkpoints\\sft\\final",
+    "adapter_safetensors_sha256": null,
+    "adapter_safetensors_bytes": null,
+    "adapter_config": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "v_proj",
+        "q_proj"
+      ],
+      "base_model_name_or_path": "deepseek-ai/deepseek-coder-1.3b-instruct"
+    }
+  }
+}

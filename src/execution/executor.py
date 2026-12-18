@@ -49,6 +49,8 @@ def run_code(code: str, timeout: int = 3) -> dict:
             status = "CE"
         elif "MemoryError" in tb:
             status = "MLE"
+        elif "AssertionError" in tb:
+            status = "WA"
         else:
             status = "RE"
         return {"status": status, "output": result.stdout, "traceback": tb}
@@ -309,6 +311,10 @@ class PythonSandbox:
 
         script = f"{code}\n\n"
         if "assertion" in test_case:
+            indented_assertion = "\n".join(
+                ("    " + ln if ln.strip() else "")
+                for ln in str(test_case["assertion"]).splitlines()
+            )
             script += (
                 "import sys, traceback\n"
                 "if 'Solution' in globals() and isinstance(globals()['Solution'], type):\n"
@@ -320,7 +326,7 @@ class PythonSandbox:
                 "    except Exception:\n"
                 "        pass\n"
                 "try:\n"
-                f"    {test_case['assertion']}\n"
+                f"{indented_assertion}\n"
                 "    print('PASSED_TEST_MARKER')\n"
                 "except AssertionError:\n"
                 "    traceback.print_exc()\n"

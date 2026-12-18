@@ -1,16 +1,19 @@
 {
   "run_id": "ppo_dense_deepseek1.3b_apps1k_seed42",
+  "manifest_source": "reconstructed_from_kaggle_execution_log",
   "git_commit": "36c8055b19891eb279317d187acb5cc53e1848e5",
+  "git_repo_and_branch": "Oin19/self-correction-llm-rl@junior-A",
+  "kaggle_kernel_version_id": 352382163,
   "model_id": "deepseek-ai/deepseek-coder-1.3b-instruct",
-  "parent_checkpoint": "checkpoints/sft/final (sft_deepseek1.3b_apps2k_seed42)",
+  "parent_checkpoint": "/kaggle/input/notebooks/rajdeepbhowmick/notebook4/checkpoints/sft/final -> copied to /kaggle/working/checkpoints/sft/final (kernelVersionId=349584545, global_step=250)",
   "dataset_version": "codeparrot/apps@refs/convert/parquet:train[:1000]",
   "seed": 42,
   "method": "PPO-Dense",
   "reward_mode": "dense (execution_dense_partial_test_fraction)",
-  "feedback_mode": "F2",
+  "feedback_mode": "N/A (single-turn K=1 PPO rollout)",
   "turn_budget_K": 1,
   "context_budget": 512,
-  "decoding_config": {
+  "training_hyperparameters": {
     "lr": 2e-07,
     "max_steps": 100,
     "batch_size": 2,

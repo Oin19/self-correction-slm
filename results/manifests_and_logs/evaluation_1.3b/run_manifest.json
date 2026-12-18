@@ -1,20 +1,28 @@
 {
-  "run_id": "eval_full_1.3b_he164_mbpp500_seed42",
-  "git_commit": "b153dd5",
+  "run_id": "eval_full_1.3b_he164_mbpp500_seed42_v1",
+  "manifest_source": "reconstructed_from_kaggle_execution_log",
+  "git_commit": "61025cc",
+  "git_clone_note": "Log shows git clone of Rajdeep branch with 392 objects (= commit 61025cc); dpo_humaneval_k5.jsonl and dpo_mbpp_k5.jsonl were resumed from cached earlier draft outputs in the same Kaggle notebook workspace.",
   "model_id": "deepseek-ai/deepseek-coder-1.3b-instruct",
-  "parent_checkpoint": "All 5 matched arms (Base, SFT, PPO-Dense, PPO-Binary, DPO)",
+  "evaluated_arms": {
+    "Zero-Shot Base": "deepseek-ai/deepseek-coder-1.3b-instruct (frozen base)",
+    "SFT Baseline": "/kaggle/input/notebooks/rajdeepbhowmick/notebook4/checkpoints/sft/final (kernelVersionId=349584545)",
+    "PPO-Dense": "/kaggle/input/notebooks/rajdeepbhowmick/notebook5/checkpoints/ppo_dense/final (kernelVersionId=352382163)",
+    "PPO-Binary": "/kaggle/input/notebooks/rjd2002/05-ppo-training/checkpoints/ppo_binary/final (kernelVersionId=352481329)",
+    "DPO (v1)": "/kaggle/input/notebooks/rjd2002/notebook6-dpo/checkpoints/dpo/final (kernelVersionId=361257727)"
+  },
   "dataset_version": "openai/openai_humaneval:test(164) + google-research-datasets/mbpp:test(500)",
   "seed": 42,
-  "method": "Full Benchmark Multi-Turn Evaluation & Ablations",
-  "reward_mode": "exact_unit_test_execution",
-  "feedback_mode": "F2 (main grid) + F0/F1/F2/F3/Fake (Step 3 ablations)",
+  "protocol_version": "v1 (preserved)",
+  "test_split_protocol": "v1_full_test_suite_in_loop (superseded in Protocol v2 by deterministic seeded 50/50 feedback-hidden split)",
+  "feedback_mode": "F2 (main grid, K=5) + F0/F1/F2/F3/Fake (Step 3 ablations on HumanEval)",
   "turn_budget_K": [
     1,
     3,
     5,
     7
   ],
-  "context_budget": 512,
+  "feedback_truncation_chars": 512,
   "decoding_config": {
     "turn_1": "greedy (do_sample=False)",
     "turn_2_to_K": {
@@ -23,7 +31,13 @@
       "top_p": 0.95
     },
     "max_new_tokens": 320,
+    "batch_size": 16,
+    "max_gen_time_sec": 45.0,
+    "max_gen_time_note": "batch_agentic_debug_loop enforced max_time=45.0s per batch model.generate call in v1, causing 4/164 minor Turn-1 truncation differences between GPU0 and GPU1 under concurrent load. Disabled (max_gen_time=None) in Protocol v2.",
     "fence_early_stop": true
   },
+  "token_count_source": "estimated_char_div_3.6",
+  "token_count_note": "v1 JSONL turn_history.tokens used heuristic max(1, round(len(code)/3.6)); replaced by exact tokenizer token counts (measured_tokenizer) in Protocol v2.",
+  "error_classification_note": "v1 run_code() mapped HumanEval AssertionError tracebacks to RE instead of WA. Non-destructive reclassified WA vs RE breakdown is saved in results/v1_humaneval_error_breakdown_reclassified_wa.json.",
   "kaggle_url": "https://www.kaggle.com/code/rajdeepbhowmick/notebook7-2"
 }

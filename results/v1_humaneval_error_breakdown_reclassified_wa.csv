@@ -1,0 +1,12 @@
+file,total_problems,total_turns,turns_reclassified_RE_to_WA,raw_turn_WA,raw_turn_RE,corrected_turn_WA,corrected_turn_RE,corrected_turn_CE,corrected_turn_TLE,corrected_turn_AC,raw_final_WA,raw_final_RE,corrected_final_WA,corrected_final_RE,corrected_final_CE,corrected_final_TLE,corrected_final_AC
+ablation_f0_repeated_sampling.jsonl,164,275,120,0,141,120,21,13,1,120,0,40,35,5,3,1,120
+ablation_f1_status_only.jsonl,164,281,131,0,156,131,25,13,1,111,0,50,41,9,3,0,111
+ablation_f2_traceback.jsonl,164,280,138,0,161,138,23,11,0,108,0,51,45,6,5,0,108
+ablation_f3_structured.jsonl,164,282,132,0,159,132,27,16,0,107,0,51,42,9,6,0,107
+ablation_fake_feedback.jsonl,164,283,130,0,163,130,33,9,0,111,0,51,40,11,2,0,111
+ablation_k7_trajectory.jsonl,164,497,302,0,357,302,55,28,0,112,0,46,37,9,6,0,112
+dpo_model_humaneval_k5.jsonl,164,388,213,0,248,213,35,26,1,113,0,46,40,6,5,0,113
+ppo_binary_model_humaneval_k5.jsonl,164,400,237,0,268,237,31,23,0,109,0,51,45,6,4,0,109
+ppo_dense_model_humaneval_k5.jsonl,164,401,237,0,267,237,30,25,1,108,0,52,44,8,4,0,108
+sft_baseline_humaneval_k5.jsonl,164,408,244,0,273,244,29,27,0,108,0,51,44,7,5,0,108
+zero_shot_base_humaneval_k5.jsonl,164,369,205,0,235,205,30,12,4,118,0,42,38,4,3,1,118

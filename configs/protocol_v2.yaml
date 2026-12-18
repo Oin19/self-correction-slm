@@ -1,0 +1,97 @@
+protocol_version: "v2"
+preserve_v1_artifacts: true
+v1_preserved_paths:
+  - "results/"
+  - "notebooks/06_dpo_training.ipynb"
+  - "notebooks/07_evaluation_and_ablations.ipynb"
+  - "docs/research_plan.md"
+
+v2_output_paths:
+  results_dir: "results_v2"
+  validation_dir: "results_v2/protocol_validation"
+  dpo_checkpoint_dir: "checkpoints/dpo_v2/final"
+  dpo_notebook: "notebooks/06_dpo_training_v2.ipynb"
+  eval_notebook: "notebooks/07_evaluation_and_ablations_v2.ipynb"
+  partition_manifest: "configs/test_partitions_v2_seed42.json"
+
+model:
+  backbone: "deepseek-ai/deepseek-coder-1.3b-instruct"
+  precision: "float16"
+  lora:
+    r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    target_modules: ["q_proj", "v_proj"]
+
+test_partitioning:
+  split_seed: 42
+  humaneval:
+    dataset: "openai/openai_humaneval"
+    split: "test"
+    num_problems: 164
+    method: "seeded_50_50_ast_instrumented_check"
+    rng_key_template: "humaneval:{split_seed}:{task_id}"
+    single_assert_exception:
+      task_id: "HumanEval/34"
+      entry_point: "unique"
+      hidden_tests: ["HumanEval/34#assert_0"]
+      feedback_tests: ["HumanEval/34#curated_fb_0", "HumanEval/34#curated_fb_1"]
+  mbpp:
+    dataset: "google-research-datasets/mbpp"
+    split: "test"
+    num_problems: 500
+    method: "seeded_50_50_mbpp_test_list"
+    rng_key_template: "mbpp:{split_seed}:{task_id}"
+    prepend_test_setup_code: true
+    feedback_assertions_per_problem: 1
+    hidden_assertions_per_problem: 2
+
+stopping_and_selection_rules:
+  F0_repeated_sampling:
+    feedback_injected: false
+    stopping_policy: "fixed_k_no_feedback_stopping"
+    early_stopping: false
+    attempts_executed: "always K"
+    reported_metrics:
+      - "fix_at_k (best_of_k across K blind samples)"
+      - "non_oracle_selected_at_k (first sample passing visible feedback_tests, else sample K)"
+      - "avg_generated_tokens_per_problem (full K-attempt token cost)"
+  feedback_conditions_F1_F2_F3_FAKE:
+    feedback_source: "feedback_tests only (sanitized, <=512 chars)"
+    stopping_policy: "visible_feedback_ac"
+    early_stopping_trigger: "feedback_result.status == 'AC'"
+    hidden_test_peeking_allowed: false
+  final_benchmark_correctness:
+    criterion: "feedback_result.status == 'AC' AND hidden_result.status == 'AC'"
+
+decoding_and_measurement:
+  turn_1:
+    do_sample: false
+    max_new_tokens: 320
+  turns_2_to_K:
+    do_sample: true
+    temperature: 1.0
+    top_p: 0.95
+    max_new_tokens: 320
+  fence_early_stopping: true
+  max_gen_time_sec: null
+  exec_timeout_sec: 2.5
+  token_count_source: "measured_tokenizer"
+  humaneval_assertion_failure_status: "WA"
+
+dpo_v2:
+  dataset: "codeparrot/apps"
+  revision: "refs/convert/parquet"
+  preference_split: "train[:1500]"
+  rollout_turns_k: 3
+  rollout_batch_size: 16
+  seed: 42
+  beta: 0.1
+  learning_rate: 5.0e-5
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  max_prompt_length: 768
+  max_length: 1280
+  deduplicate_pairs: true
+  independent_sandbox_reexecution: true
+  reject_severed_snippets: true

@@ -17,6 +17,10 @@ output*.md
 *.zip
 !results/
 !results/**
+!results_v2/
+!results_v2/**
+!configs/
+!configs/**
 
 # Model checkpoints and caches (keep JSON metadata, manifests, and logs tracked; ignore weight binaries)
 checkpoints/*/

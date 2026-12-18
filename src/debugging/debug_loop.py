@@ -255,6 +255,90 @@ def _run_assertion_suite_fast(code: str, assertions: List[str], timeout: float =
         return ExecutionResult(status=ExecutionStatus.RE, passed_tests=0, total_tests=total, stderr=str(e), traceback=str(e))
 
 
+def _parse_he_instrumented_markers(
+    raw_status: str,
+    raw_stdout: str,
+    raw_tb: str,
+) -> tuple:
+    """Extract exact (passed, total, status, clean_stdout, clean_tb) when ###HE_RES### markers are present."""
+    marker = "###HE_RES###"
+    combined_has_marker = (marker in (raw_stdout or "")) or (marker in (raw_tb or ""))
+    if not combined_has_marker:
+        return (
+            1 if raw_status == "AC" else 0,
+            1,
+            raw_status,
+            raw_stdout or "",
+            raw_tb or "",
+        )
+
+    passed_sum = 0
+    total_sum = 0
+    marker_status = "AC"
+
+    def _strip_and_parse(text: str) -> str:
+        nonlocal passed_sum, total_sum, marker_status
+        kept = []
+        for ln in (text or "").splitlines():
+            if ln.startswith(marker):
+                parts = ln[len(marker) :].strip().split("|")
+                if len(parts) == 3:
+                    try:
+                        p, t, st = int(parts[0]), int(parts[1]), parts[2]
+                        passed_sum += p
+                        total_sum += t
+                        if st != "AC" and marker_status == "AC":
+                            marker_status = st
+                    except ValueError:
+                        pass
+                continue
+            kept.append(ln)
+        return "\n".join(kept).strip()
+
+    clean_out = _strip_and_parse(raw_stdout or "")
+    clean_tb = _strip_and_parse(raw_tb or "")
+
+    if raw_status in (ExecutionStatus.TLE, ExecutionStatus.MLE, ExecutionStatus.CE):
+        final_status = raw_status
+    elif raw_status == ExecutionStatus.AC and marker_status == ExecutionStatus.AC and total_sum > 0 and passed_sum == total_sum:
+        final_status = ExecutionStatus.AC
+    elif marker_status != ExecutionStatus.AC:
+        final_status = marker_status
+    else:
+        final_status = raw_status
+    return (passed_sum, max(total_sum, 1), final_status, clean_out, clean_tb)
+
+
+def _combine_partition_results(fb_res: ExecutionResult, hid_res: ExecutionResult) -> ExecutionResult:
+    """Combine disjoint visible-feedback and hidden-scoring results into full-benchmark correctness."""
+    passed = int(fb_res.passed_tests) + int(hid_res.passed_tests)
+    total = int(fb_res.total_tests) + int(hid_res.total_tests)
+    elapsed = float(fb_res.execution_time) + float(hid_res.execution_time)
+    if fb_res.status == ExecutionStatus.AC and hid_res.status == ExecutionStatus.AC and total > 0:
+        status = ExecutionStatus.AC
+    else:
+        priority = [
+            ExecutionStatus.TLE,
+            ExecutionStatus.MLE,
+            ExecutionStatus.CE,
+            ExecutionStatus.RE,
+            ExecutionStatus.WA,
+        ]
+        statuses = {fb_res.status, hid_res.status}
+        status = next((st for st in priority if st in statuses), ExecutionStatus.WA)
+    tb = fb_res.traceback if fb_res.status != ExecutionStatus.AC else hid_res.traceback
+    stderr = fb_res.stderr if fb_res.status != ExecutionStatus.AC else hid_res.stderr
+    return ExecutionResult(
+        status=status,
+        passed_tests=passed,
+        total_tests=total,
+        stdout=(fb_res.stdout or hid_res.stdout or ""),
+        stderr=stderr or "",
+        traceback=tb or "",
+        execution_time=elapsed,
+    )
+
+
 def _execute(
     code: str,
     test_cases: list,
@@ -272,13 +356,19 @@ def _execute(
         if syntax_err:
             syntax_err.total_tests = 1
             return syntax_err
+        t0 = time.time()
         r = run_code(exec_code + "\n\n" + "\n\n".join(test_cases), timeout=max(1, int(round(timeout))))
+        elapsed = time.time() - t0
+        passed, total, st, clean_out, clean_tb = _parse_he_instrumented_markers(
+            r["status"], r.get("output", ""), r.get("traceback", "")
+        )
         return ExecutionResult(
-            r["status"],
-            1 if r["status"] == "AC" else 0,
-            1,
-            stdout=r.get("output", ""),
-            traceback=r.get("traceback", ""),
+            st,
+            passed,
+            total,
+            stdout=clean_out,
+            traceback=clean_tb,
+            execution_time=elapsed,
         )
     if all(isinstance(t, dict) and "assertion" in t and "input" not in t for t in test_cases):
         return _run_assertion_suite_fast(exec_code, [t["assertion"] for t in test_cases], timeout=timeout)
@@ -295,6 +385,19 @@ def _resolve_eos_token_id(tokenizer, model) -> Optional[int]:
     return eos_id
 
 
+def _count_generated_tokens(gen_ids: torch.Tensor, eos_id: Optional[int], pad_id: Optional[int]) -> int:
+    """Count exact generated tokens up to (and including) the first EOS emitted after the prompt."""
+    seq = [int(t) for t in gen_ids.tolist()]
+    if not seq:
+        return 0
+    if eos_id is not None and eos_id in seq:
+        return seq.index(eos_id) + 1
+    if pad_id is not None:
+        while seq and seq[-1] == pad_id:
+            seq.pop()
+    return len(seq)
+
+
 def _generate_code_batch(
     model,
     tokenizer,
@@ -302,10 +405,11 @@ def _generate_code_batch(
     do_sample: bool,
     max_new_tokens: int = 320,
     max_gen_time: Optional[float] = None,
-) -> List[str]:
+    return_token_counts: bool = False,
+):
     """Generate and extract Python code for a batch of prompts with early fence stopping and OOM backoff."""
     if not prompts:
-        return []
+        return ([], []) if return_token_counts else []
     device = next(model.parameters()).device
     orig_padding_side = getattr(tokenizer, "padding_side", "right")
     if getattr(tokenizer, "pad_token_id", None) is None and getattr(tokenizer, "eos_token_id", None) is not None:
@@ -345,17 +449,26 @@ def _generate_code_batch(
             outputs = model.generate(**inputs, **gen_kwargs)
 
         codes: List[str] = []
+        tok_counts: List[int] = []
         for b, prompt in enumerate(prompts):
-            gen_text = tokenizer.decode(outputs[b, prompt_len:], skip_special_tokens=True)
+            gen_slice = outputs[b, prompt_len:]
+            tok_counts.append(_count_generated_tokens(gen_slice, eos_id=eos_id, pad_id=pad_id))
+            gen_text = tokenizer.decode(gen_slice, skip_special_tokens=True)
             codes.append(extract_code_block(prompt + gen_text, prompt))
-        return codes
+        return (codes, tok_counts) if return_token_counts else codes
     except RuntimeError as e:
         if "out of memory" in str(e).lower() and len(prompts) > 1:
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
             mid = len(prompts) // 2
-            left = _generate_code_batch(model, tokenizer, prompts[:mid], do_sample, max_new_tokens, max_gen_time)
-            right = _generate_code_batch(model, tokenizer, prompts[mid:], do_sample, max_new_tokens, max_gen_time)
+            left = _generate_code_batch(
+                model, tokenizer, prompts[:mid], do_sample, max_new_tokens, max_gen_time, return_token_counts=return_token_counts
+            )
+            right = _generate_code_batch(
+                model, tokenizer, prompts[mid:], do_sample, max_new_tokens, max_gen_time, return_token_counts=return_token_counts
+            )
+            if return_token_counts:
+                return (left[0] + right[0], left[1] + right[1])
             return left + right
         raise
     finally:
@@ -366,7 +479,7 @@ def batch_agentic_debug_loop(
     model,
     tokenizer,
     problems: List[str],
-    test_cases_list: List[list],
+    test_cases_list: Optional[List[list]] = None,
     K: int = 3,
     max_new_tokens: int = 320,
     max_gen_time: Optional[float] = 45.0,
@@ -374,11 +487,37 @@ def batch_agentic_debug_loop(
     fake_feedback: bool = False,
     exec_workers: int = 0,
     exec_timeout: float = 2.5,
+    feedback_tests_list: Optional[List[list]] = None,
+    hidden_tests_list: Optional[List[list]] = None,
+    f0_fixed_budget: bool = False,
 ) -> List[list]:
-    """Run multi-turn execution-guided debugging across a batch of problems in lockstep."""
+    """Run multi-turn execution-guided debugging across a batch of problems in lockstep.
+
+    Protocol v2 separation & stopping rules (when ``feedback_tests_list`` and ``hidden_tests_list`` are supplied):
+      - ``F0`` (repeated sampling without execution feedback): uses ``stopping_policy = "fixed_k_no_feedback_stopping"``
+        (generates all ``K`` attempts unconditionally without feedback or feedback-based stopping).
+      - ``F1`` / ``F2`` / ``F3`` / ``FAKE``: uses ``stopping_policy = "visible_feedback_ac"``
+        (prompt feedback is derived strictly from ``feedback_tests_list``, and early stopping triggers
+        exclusively when ``feedback_result.status == "AC"``, with zero peeking at ``hidden_tests_list``).
+      - Final benchmark correctness (``entry["result"]["status"] == "AC"``) requires passing BOTH
+        ``feedback_tests_list`` and ``hidden_tests_list``.
+    """
     n = len(problems)
     if n == 0:
         return []
+    use_split = feedback_tests_list is not None and hidden_tests_list is not None
+    if not use_split and test_cases_list is None:
+        raise ValueError("Either test_cases_list or both feedback_tests_list and hidden_tests_list must be provided.")
+    norm_mode = "FAKE" if fake_feedback else (feedback_mode or "F2").upper()
+    is_f0 = (not fake_feedback) and norm_mode == "F0"
+    enforce_fixed_k = is_f0 and (f0_fixed_budget or use_split)
+    if enforce_fixed_k:
+        stopping_policy = "fixed_k_no_feedback_stopping"
+    elif use_split:
+        stopping_policy = "visible_feedback_ac"
+    else:
+        stopping_policy = "legacy_full_suite_ac"
+
     histories: List[list] = [[] for _ in range(n)]
     codes: List[Optional[str]] = [None] * n
     errors: List[str] = [""] * n
@@ -400,18 +539,44 @@ def batch_agentic_debug_loop(
             else build_prompt(problems[idx], codes[idx], errors[idx], feedback_mode=feedback_mode)
             for idx in active
         ]
-        batch_codes = _generate_code_batch(
+        gen_out = _generate_code_batch(
             model=model,
             tokenizer=tokenizer,
             prompts=prompts,
             do_sample=(turn > 0),
             max_new_tokens=max_new_tokens,
             max_gen_time=max_gen_time,
+            return_token_counts=True,
         )
+        if isinstance(gen_out, tuple) and len(gen_out) == 2:
+            batch_codes, batch_toks = gen_out
+        else:
+            batch_codes = list(gen_out)
+            batch_toks = [max(1, int(round(len(c or "") / 3.6))) for c in batch_codes]
 
         def _exec_item(pair):
             prob_idx, cand_code = pair
-            return _execute(cand_code, test_cases_list[prob_idx], sandbox, problem=problems[prob_idx], timeout=exec_timeout)
+            if use_split:
+                fb_res = _execute(
+                    cand_code,
+                    feedback_tests_list[prob_idx],
+                    sandbox,
+                    problem=problems[prob_idx],
+                    timeout=exec_timeout,
+                )
+                hid_res = _execute(
+                    cand_code,
+                    hidden_tests_list[prob_idx],
+                    sandbox,
+                    problem=problems[prob_idx],
+                    timeout=exec_timeout,
+                )
+                full_res = _combine_partition_results(fb_res, hid_res)
+                return (fb_res, hid_res, full_res)
+            single_res = _execute(
+                cand_code, test_cases_list[prob_idx], sandbox, problem=problems[prob_idx], timeout=exec_timeout
+            )
+            return (single_res, None, single_res)
 
         if len(active) > 1 and workers > 1:
             with ThreadPoolExecutor(max_workers=min(workers, len(active))) as pool:
@@ -420,19 +585,39 @@ def batch_agentic_debug_loop(
             results = [_exec_item(pair) for pair in zip(active, batch_codes)]
 
         next_active: List[int] = []
-        for idx, prompt, cand_code, res in zip(active, prompts, batch_codes, results):
+        for idx, prompt, cand_code, tok_cnt, (fb_res, hid_res, full_res) in zip(
+            active, prompts, batch_codes, batch_toks, results
+        ):
             codes[idx] = cand_code
-            entry = {
+            entry: Dict[str, Any] = {
                 "turn": turn + 1,
                 "prompt": prompt,
                 "code": cand_code,
-                "feedback_mode": "FAKE" if fake_feedback else feedback_mode,
-                "result": res.to_dict(),
+                "tokens": int(tok_cnt),
+                "token_count_source": "measured_tokenizer",
+                "feedback_mode": norm_mode,
+                "stopping_policy": stopping_policy,
+                "result": full_res.to_dict(),
             }
+            if use_split and hid_res is not None:
+                entry["feedback_result"] = fb_res.to_dict()
+                entry["hidden_result"] = hid_res.to_dict()
             histories[idx].append(entry)
-            if res.status != ExecutionStatus.AC:
-                errors[idx] = format_feedback_by_mode(res, feedback_mode=feedback_mode, max_chars=512)
-                next_active.append(idx)
+
+            if enforce_fixed_k:
+                # F0 fixed-budget rule: never stop early on feedback or hidden tests; never expose feedback.
+                errors[idx] = ""
+                if turn + 1 < K:
+                    next_active.append(idx)
+            elif use_split:
+                # Feedback condition rule: stop iff visible feedback tests pass (zero hidden-test stopping leak).
+                if fb_res.status != ExecutionStatus.AC:
+                    errors[idx] = format_feedback_by_mode(fb_res, feedback_mode=feedback_mode, max_chars=512)
+                    next_active.append(idx)
+            else:
+                if full_res.status != ExecutionStatus.AC:
+                    errors[idx] = format_feedback_by_mode(full_res, feedback_mode=feedback_mode, max_chars=512)
+                    next_active.append(idx)
         active = next_active
 
     return histories

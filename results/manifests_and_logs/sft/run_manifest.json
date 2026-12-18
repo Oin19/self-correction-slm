@@ -1,8 +1,17 @@
 {
   "run_id": "sft_deepseek1.3b_apps2k_seed42",
-  "git_commit": "36c8055b19891eb279317d187acb5cc53e1848e5",
+  "manifest_source": "reconstructed_from_kaggle_execution_log",
+  "git_commit": null,
+  "code_provenance": "Mounted Kaggle Dataset /kaggle/input/datasets/rajdeepbhowmick/self-correction-src/src (datasetVersionId=19613568)",
+  "kaggle_kernel_version_id": 349584545,
+  "kaggle_source_dataset_version_id": 19613568,
   "model_id": "deepseek-ai/deepseek-coder-1.3b-instruct",
   "parent_checkpoint": "deepseek-ai/deepseek-coder-1.3b-instruct",
+  "saved_checkpoints": [
+    "./checkpoints/sft/checkpoint-250",
+    "./checkpoints/sft/final"
+  ],
+  "checkpoint_identity_note": "global_step=250 was the final step of Epoch 1.0; checkpoint-250 and final contain identical trained LoRA weights from kernelVersionId=349584545.",
   "dataset_version": "codeparrot/apps@refs/convert/parquet:train[:2000]",
   "seed": 42,
   "method": "SFT",
@@ -10,12 +19,19 @@
   "feedback_mode": "N/A (single-turn SFT)",
   "turn_budget_K": 1,
   "context_budget": 1024,
-  "decoding_config": {
+  "training_hyperparameters": {
     "lr": 2e-05,
     "epochs": 1,
     "per_device_batch_size": 2,
     "grad_accum": 4,
-    "global_steps": 250
+    "global_steps": 250,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ]
   },
   "kaggle_url": "https://www.kaggle.com/code/rajdeepbhowmick/notebook4"
 }

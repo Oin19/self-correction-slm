@@ -1,0 +1,424 @@
+{
+  "note": "Non-destructive reclassification of preserved v1 HumanEval & HumanEval-ablation JSONL files where run_code() mapped AssertionError -> RE instead of WA. Original v1 JSONL/CSV files remain untouched.",
+  "files_analyzed": 11,
+  "summaries": [
+    {
+      "file": "ablation_f0_repeated_sampling.jsonl",
+      "total_problems": 164,
+      "total_turns": 275,
+      "turns_reclassified_RE_to_WA": 120,
+      "raw_v1_turn_counts": {
+        "AC": 120,
+        "WA": 0,
+        "RE": 141,
+        "CE": 13,
+        "TLE": 1,
+        "MLE": 0
+      },
+      "corrected_turn_counts": {
+        "AC": 120,
+        "WA": 120,
+        "RE": 21,
+        "CE": 13,
+        "TLE": 1,
+        "MLE": 0
+      },
+      "raw_v1_final_status_counts": {
+        "AC": 120,
+        "WA": 0,
+        "RE": 40,
+        "CE": 3,
+        "TLE": 1,
+        "MLE": 0
+      },
+      "corrected_final_status_counts": {
+        "AC": 120,
+        "WA": 35,
+        "RE": 5,
+        "CE": 3,
+        "TLE": 1,
+        "MLE": 0
+      }
+    },
+    {
+      "file": "ablation_f1_status_only.jsonl",
+      "total_problems": 164,
+      "total_turns": 281,
+      "turns_reclassified_RE_to_WA": 131,
+      "raw_v1_turn_counts": {
+        "AC": 111,
+        "WA": 0,
+        "RE": 156,
+        "CE": 13,
+        "TLE": 1,
+        "MLE": 0
+      },
+      "corrected_turn_counts": {
+        "AC": 111,
+        "WA": 131,
+        "RE": 25,
+        "CE": 13,
+        "TLE": 1,
+        "MLE": 0
+      },
+      "raw_v1_final_status_counts": {
+        "AC": 111,
+        "WA": 0,
+        "RE": 50,
+        "CE": 3,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_final_status_counts": {
+        "AC": 111,
+        "WA": 41,
+        "RE": 9,
+        "CE": 3,
+        "TLE": 0,
+        "MLE": 0
+      }
+    },
+    {
+      "file": "ablation_f2_traceback.jsonl",
+      "total_problems": 164,
+      "total_turns": 280,
+      "turns_reclassified_RE_to_WA": 138,
+      "raw_v1_turn_counts": {
+        "AC": 108,
+        "WA": 0,
+        "RE": 161,
+        "CE": 11,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_turn_counts": {
+        "AC": 108,
+        "WA": 138,
+        "RE": 23,
+        "CE": 11,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "raw_v1_final_status_counts": {
+        "AC": 108,
+        "WA": 0,
+        "RE": 51,
+        "CE": 5,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_final_status_counts": {
+        "AC": 108,
+        "WA": 45,
+        "RE": 6,
+        "CE": 5,
+        "TLE": 0,
+        "MLE": 0
+      }
+    },
+    {
+      "file": "ablation_f3_structured.jsonl",
+      "total_problems": 164,
+      "total_turns": 282,
+      "turns_reclassified_RE_to_WA": 132,
+      "raw_v1_turn_counts": {
+        "AC": 107,
+        "WA": 0,
+        "RE": 159,
+        "CE": 16,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_turn_counts": {
+        "AC": 107,
+        "WA": 132,
+        "RE": 27,
+        "CE": 16,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "raw_v1_final_status_counts": {
+        "AC": 107,
+        "WA": 0,
+        "RE": 51,
+        "CE": 6,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_final_status_counts": {
+        "AC": 107,
+        "WA": 42,
+        "RE": 9,
+        "CE": 6,
+        "TLE": 0,
+        "MLE": 0
+      }
+    },
+    {
+      "file": "ablation_fake_feedback.jsonl",
+      "total_problems": 164,
+      "total_turns": 283,
+      "turns_reclassified_RE_to_WA": 130,
+      "raw_v1_turn_counts": {
+        "AC": 111,
+        "WA": 0,
+        "RE": 163,
+        "CE": 9,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_turn_counts": {
+        "AC": 111,
+        "WA": 130,
+        "RE": 33,
+        "CE": 9,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "raw_v1_final_status_counts": {
+        "AC": 111,
+        "WA": 0,
+        "RE": 51,
+        "CE": 2,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_final_status_counts": {
+        "AC": 111,
+        "WA": 40,
+        "RE": 11,
+        "CE": 2,
+        "TLE": 0,
+        "MLE": 0
+      }
+    },
+    {
+      "file": "ablation_k7_trajectory.jsonl",
+      "total_problems": 164,
+      "total_turns": 497,
+      "turns_reclassified_RE_to_WA": 302,
+      "raw_v1_turn_counts": {
+        "AC": 112,
+        "WA": 0,
+        "RE": 357,
+        "CE": 28,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_turn_counts": {
+        "AC": 112,
+        "WA": 302,
+        "RE": 55,
+        "CE": 28,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "raw_v1_final_status_counts": {
+        "AC": 112,
+        "WA": 0,
+        "RE": 46,
+        "CE": 6,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_final_status_counts": {
+        "AC": 112,
+        "WA": 37,
+        "RE": 9,
+        "CE": 6,
+        "TLE": 0,
+        "MLE": 0
+      }
+    },
+    {
+      "file": "dpo_model_humaneval_k5.jsonl",
+      "total_problems": 164,
+      "total_turns": 388,
+      "turns_reclassified_RE_to_WA": 213,
+      "raw_v1_turn_counts": {
+        "AC": 113,
+        "WA": 0,
+        "RE": 248,
+        "CE": 26,
+        "TLE": 1,
+        "MLE": 0
+      },
+      "corrected_turn_counts": {
+        "AC": 113,
+        "WA": 213,
+        "RE": 35,
+        "CE": 26,
+        "TLE": 1,
+        "MLE": 0
+      },
+      "raw_v1_final_status_counts": {
+        "AC": 113,
+        "WA": 0,
+        "RE": 46,
+        "CE": 5,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_final_status_counts": {
+        "AC": 113,
+        "WA": 40,
+        "RE": 6,
+        "CE": 5,
+        "TLE": 0,
+        "MLE": 0
+      }
+    },
+    {
+      "file": "ppo_binary_model_humaneval_k5.jsonl",
+      "total_problems": 164,
+      "total_turns": 400,
+      "turns_reclassified_RE_to_WA": 237,
+      "raw_v1_turn_counts": {
+        "AC": 109,
+        "WA": 0,
+        "RE": 268,
+        "CE": 23,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_turn_counts": {
+        "AC": 109,
+        "WA": 237,
+        "RE": 31,
+        "CE": 23,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "raw_v1_final_status_counts": {
+        "AC": 109,
+        "WA": 0,
+        "RE": 51,
+        "CE": 4,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_final_status_counts": {
+        "AC": 109,
+        "WA": 45,
+        "RE": 6,
+        "CE": 4,
+        "TLE": 0,
+        "MLE": 0
+      }
+    },
+    {
+      "file": "ppo_dense_model_humaneval_k5.jsonl",
+      "total_problems": 164,
+      "total_turns": 401,
+      "turns_reclassified_RE_to_WA": 237,
+      "raw_v1_turn_counts": {
+        "AC": 108,
+        "WA": 0,
+        "RE": 267,
+        "CE": 25,
+        "TLE": 1,
+        "MLE": 0
+      },
+      "corrected_turn_counts": {
+        "AC": 108,
+        "WA": 237,
+        "RE": 30,
+        "CE": 25,
+        "TLE": 1,
+        "MLE": 0
+      },
+      "raw_v1_final_status_counts": {
+        "AC": 108,
+        "WA": 0,
+        "RE": 52,
+        "CE": 4,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_final_status_counts": {
+        "AC": 108,
+        "WA": 44,
+        "RE": 8,
+        "CE": 4,
+        "TLE": 0,
+        "MLE": 0
+      }
+    },
+    {
+      "file": "sft_baseline_humaneval_k5.jsonl",
+      "total_problems": 164,
+      "total_turns": 408,
+      "turns_reclassified_RE_to_WA": 244,
+      "raw_v1_turn_counts": {
+        "AC": 108,
+        "WA": 0,
+        "RE": 273,
+        "CE": 27,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_turn_counts": {
+        "AC": 108,
+        "WA": 244,
+        "RE": 29,
+        "CE": 27,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "raw_v1_final_status_counts": {
+        "AC": 108,
+        "WA": 0,
+        "RE": 51,
+        "CE": 5,
+        "TLE": 0,
+        "MLE": 0
+      },
+      "corrected_final_status_counts": {
+        "AC": 108,
+        "WA": 44,
+        "RE": 7,
+        "CE": 5,
+        "TLE": 0,
+        "MLE": 0
+      }
+    },
+    {
+      "file": "zero_shot_base_humaneval_k5.jsonl",
+      "total_problems": 164,
+      "total_turns": 369,
+      "turns_reclassified_RE_to_WA": 205,
+      "raw_v1_turn_counts": {
+        "AC": 118,
+        "WA": 0,
+        "RE": 235,
+        "CE": 12,
+        "TLE": 4,
+        "MLE": 0
+      },
+      "corrected_turn_counts": {
+        "AC": 118,
+        "WA": 205,
+        "RE": 30,
+        "CE": 12,
+        "TLE": 4,
+        "MLE": 0
+      },
+      "raw_v1_final_status_counts": {
+        "AC": 118,
+        "WA": 0,
+        "RE": 42,
+        "CE": 3,
+        "TLE": 1,
+        "MLE": 0
+      },
+      "corrected_final_status_counts": {
+        "AC": 118,
+        "WA": 38,
+        "RE": 4,
+        "CE": 3,
+        "TLE": 1,
+        "MLE": 0
+      }
+    }
+  ]
+}
