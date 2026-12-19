@@ -646,6 +646,7 @@ def run_dpo_training(
     )
 
     cfg_sig = inspect.signature(DPOConfig.__init__)
+    cfg_has_varkw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in cfg_sig.parameters.values())
     cfg_kwargs: Dict[str, Any] = {
         "learning_rate": learning_rate,
         "num_train_epochs": num_train_epochs,
@@ -655,36 +656,68 @@ def run_dpo_training(
         "seed": seed,
         "report_to": "none",
     }
-    if "remove_unused_columns" in cfg_sig.parameters:
+    if "remove_unused_columns" in cfg_sig.parameters or cfg_has_varkw:
         cfg_kwargs["remove_unused_columns"] = False
-    if "beta" in cfg_sig.parameters:
+    if "beta" in cfg_sig.parameters or cfg_has_varkw:
         cfg_kwargs["beta"] = beta
-    if "max_length" in cfg_sig.parameters:
+    if "max_length" in cfg_sig.parameters or cfg_has_varkw:
         cfg_kwargs["max_length"] = max_length
-    if "max_prompt_length" in cfg_sig.parameters:
+    if "max_prompt_length" in cfg_sig.parameters or cfg_has_varkw:
         cfg_kwargs["max_prompt_length"] = max_prompt_length
     dpo_config = DPOConfig(**cfg_kwargs)
 
+    # On multi-GPU hosts (e.g. Kaggle T4 x2) when the model sits on a single GPU (device_map={'': 0}),
+    # prevent transformers.Trainer from wrapping PeftModel in nn.DataParallel (which breaks PEFT disable_adapter in DPO).
+    try:
+        import torch
+
+        if torch.cuda.is_available() and torch.cuda.device_count() > 1:
+            hf_map = getattr(model, "hf_device_map", None)
+            active_devs = [d for d in set(hf_map.values()) if d not in ("cpu", "disk")] if isinstance(hf_map, dict) else []
+            if len(active_devs) <= 1:
+                _ = dpo_config.device  # Trigger cached _setup_devices first
+                dpo_config._n_gpu = 1
+    except Exception:
+        pass
+
     trainer_sig = inspect.signature(DPOTrainer.__init__)
+    trainer_has_varkw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in trainer_sig.parameters.values())
     trainer_kwargs: Dict[str, Any] = {
         "model": model,
         "args": dpo_config,
         "train_dataset": preference_data,
     }
-    if "ref_model" in trainer_sig.parameters:
+    if "ref_model" in trainer_sig.parameters or trainer_has_varkw:
         trainer_kwargs["ref_model"] = None
-    if "beta" in trainer_sig.parameters and "beta" not in cfg_kwargs:
+    if ("beta" in trainer_sig.parameters or trainer_has_varkw) and "beta" not in cfg_kwargs:
         trainer_kwargs["beta"] = beta
-    if "max_length" in trainer_sig.parameters and "max_length" not in cfg_kwargs:
+    if ("max_length" in trainer_sig.parameters or trainer_has_varkw) and "max_length" not in cfg_kwargs:
         trainer_kwargs["max_length"] = max_length
-    if "max_prompt_length" in trainer_sig.parameters and "max_prompt_length" not in cfg_kwargs:
+    if ("max_prompt_length" in trainer_sig.parameters or trainer_has_varkw) and "max_prompt_length" not in cfg_kwargs:
         trainer_kwargs["max_prompt_length"] = max_prompt_length
+
     if "processing_class" in trainer_sig.parameters:
         trainer_kwargs["processing_class"] = tokenizer
+        dpo_trainer = DPOTrainer(**trainer_kwargs)
     elif "tokenizer" in trainer_sig.parameters:
         trainer_kwargs["tokenizer"] = tokenizer
+        dpo_trainer = DPOTrainer(**trainer_kwargs)
+    else:
+        try:
+            dpo_trainer = DPOTrainer(**trainer_kwargs, tokenizer=tokenizer)
+        except TypeError:
+            dpo_trainer = DPOTrainer(**trainer_kwargs, processing_class=tokenizer)
 
-    dpo_trainer = DPOTrainer(**trainer_kwargs)
+    try:
+        import torch
+
+        if torch.cuda.is_available() and torch.cuda.device_count() > 1:
+            hf_map = getattr(model, "hf_device_map", None)
+            active_devs = [d for d in set(hf_map.values()) if d not in ("cpu", "disk")] if isinstance(hf_map, dict) else []
+            if len(active_devs) <= 1 and getattr(dpo_trainer.args, "_n_gpu", 1) > 1:
+                dpo_trainer.args._n_gpu = 1
+    except Exception:
+        pass
 
     dpo_trainer.train()
     final_dir = f"{output_dir}/final"
