@@ -59,7 +59,7 @@ Implemented in `build_seeded_50_50_split` / `build_seeded_feedback_hidden_split`
    - Implemented in `resolve_strict_dpo_v2_checkpoint` (`src/utils/repro.py`) and enforced in `notebooks/07_evaluation_and_ablations_v2.ipynb` for both the main 5-arm evaluation grid (Step 2) and the feedback/trajectory ablations (Step 3).
    - Matches only exact directory segment `dpo_v2` (never `dpo`), rejects any directory carrying `v1` DPO manifest/metadata signatures, and raises `FileNotFoundError` immediately if `checkpoints/dpo_v2/final` is missing rather than falling back to `checkpoints/dpo/final` or skipping the arm.
 2. **Exact 40-Character Commit SHA Pinning in Both v2 Notebooks**:
-   - Both `notebooks/06_dpo_training_v2.ipynb` and `notebooks/07_evaluation_and_ablations_v2.ipynb` pin an explicit `PINNED_COMMIT_SHA`, execute `git -C temp_repo checkout {PINNED_COMMIT_SHA}`, and verify `git rev-parse HEAD == PINNED_COMMIT_SHA` (raising `RuntimeError` on any mismatch) rather than floating on `Rajdeep` branch `HEAD`.
+   - Both `notebooks/06_dpo_training_v2.ipynb` and `notebooks/07_evaluation_and_ablations_v2.ipynb` pin `PINNED_COMMIT_SHA = "bf6ce812088c4b7cdd33d93fd7f114251c6577c1"` (which supersedes pre-review commit `43fe5fafceaeb7d0059cc86872fcc0728cd80cda` with all 4 pre-approval corrections), execute `git -C temp_repo checkout {PINNED_COMMIT_SHA}`, and verify `git rev-parse HEAD == PINNED_COMMIT_SHA` (raising `RuntimeError` on any mismatch) rather than floating on `Rajdeep` branch `HEAD`.
 
 ---
 
