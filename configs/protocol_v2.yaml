@@ -1,5 +1,5 @@
 protocol_version: "v2"
-pinned_src_commit_sha: "bf6ce812088c4b7cdd33d93fd7f114251c6577c1"
+pinned_src_commit_sha: "003e0040f30777ae68d25bbf487f8023f75fd19f"
 supersedes_pre_review_commit_sha: "43fe5fafceaeb7d0059cc86872fcc0728cd80cda"
 preserve_v1_artifacts: true
 v1_preserved_paths:
