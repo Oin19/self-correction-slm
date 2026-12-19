@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import torch
 
-from src.debugging.debug_loop import _execute, batch_agentic_debug_loop
+from src.debugging.debug_loop import _execute, batch_agentic_debug_loop, format_feedback_by_mode
 from src.evaluation.metrics import evaluate_v2
 from src.execution.executor import PythonSandbox, run_code
 from src.training.dpo import (
@@ -17,7 +17,12 @@ from src.training.dpo import (
     is_severed_snippet,
     validate_and_deduplicate_dpo_pairs,
 )
-from src.utils.repro import collect_checkpoint_lineage, write_runtime_manifest
+from src.utils.repro import (
+    collect_checkpoint_lineage,
+    resolve_checkpoint_path,
+    resolve_strict_dpo_v2_checkpoint,
+    write_runtime_manifest,
+)
 from src.utils.test_cases import build_seeded_50_50_split
 
 
@@ -112,6 +117,8 @@ class TestProtocolV2(unittest.TestCase):
         }
         sp1 = build_seeded_50_50_split(ex, split_seed=42)
         sp2 = build_seeded_50_50_split(ex, split_seed=42)
+        self.assertEqual(sp1["partition_ratio"], "1:2")
+        self.assertEqual(sp1["partition_source"], "seeded_1_to_2_mbpp_test_list_with_setup")
         self.assertEqual(sp1["feedback_test_ids"], sp2["feedback_test_ids"])
         self.assertEqual(sp1["hidden_test_ids"], sp2["hidden_test_ids"])
         self.assertEqual(len(sp1["feedback_tests"]), 1)
@@ -161,7 +168,7 @@ class TestProtocolV2(unittest.TestCase):
         self.assertEqual(fb_isolated.status, "AC")
         self.assertEqual(hid_caught.status, "RE")
 
-    def test_humaneval_34_single_assert_curated_supplement(self):
+    def test_humaneval_34_single_assert_curated_supplement_and_non_leakage(self):
         ex = {
             "task_id": "HumanEval/34",
             "entry_point": "unique",
@@ -169,12 +176,73 @@ class TestProtocolV2(unittest.TestCase):
             "test": "def check(candidate):\n    assert candidate([5, 3, 5, 2, 3, 3, 9, 0, 123]) == [0, 2, 3, 5, 9, 123]\n",
         }
         sp = build_seeded_50_50_split(ex, split_seed=42)
+        self.assertEqual(sp["partition_ratio"], "2:1 (curated_visible:official_hidden)")
         self.assertEqual(sp["partition_source"], "curated_visible_supplement_single_official_assert")
         self.assertTrue(len(sp["feedback_test_ids"]) == 2 and len(sp["hidden_test_ids"]) == 1)
         self.assertTrue(set(sp["feedback_test_ids"]).isdisjoint(sp["hidden_test_ids"]))
+
+        # Verify hidden expected output and hidden input vector never appear in feedback script or runtime feedback
+        fb_script_text = "\n".join(sp["feedback_tests"])
+        self.assertNotIn("[0, 2, 3, 5, 9, 123]", fb_script_text)
+        self.assertNotIn("[5, 3, 5, 2, 3, 3, 9, 0, 123]", fb_script_text)
+        self.assertNotIn("123", fb_script_text)
+
+        wrong_res = _execute("def unique(l: list):\n    return list(l)\n", sp["feedback_tests"])
+        for mode in ("F1", "F2", "F3"):
+            fb_msg = format_feedback_by_mode(wrong_res, mode)
+            self.assertNotIn("[0, 2, 3, 5, 9, 123]", fb_msg)
+            self.assertNotIn("123", fb_msg)
+
+        # Verify lookup-table cheat passing both curated assertions still fails hidden official scorer
+        lookup_cheat = (
+            "def unique(l: list):\n"
+            "    if l == [3, 1, 2, 1, 3]:\n"
+            "        return [1, 2, 3]\n"
+            "    if l == [-2, 4, -2, 0]:\n"
+            "        return [-2, 0, 4]\n"
+            "    return []\n"
+        )
+        self.assertEqual(_execute(lookup_cheat, sp["feedback_tests"]).status, "AC")
+        self.assertEqual(_execute(lookup_cheat, sp["hidden_tests"]).status, "WA")
+
+        # Verify single-case constant fails second curated feedback assertion (1/2 passed)
+        one_const = _execute("def unique(l: list):\n    return [1, 2, 3]\n", sp["feedback_tests"])
+        self.assertEqual(one_const.status, "WA")
+        self.assertEqual((one_const.passed_tests, one_const.total_tests), (1, 2))
+
         canon = "def unique(l: list):\n    return sorted(list(set(l)))\n"
         self.assertEqual(_execute(canon, sp["feedback_tests"]).status, "AC")
         self.assertEqual(_execute(canon, sp["hidden_tests"]).status, "AC")
+
+    def test_strict_dpo_v2_checkpoint_refuses_v1_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            # Create ONLY v1 checkpoints/dpo/final
+            v1_dir = os.path.join(tmp, "checkpoints", "dpo", "final")
+            os.makedirs(v1_dir, exist_ok=True)
+            with open(os.path.join(v1_dir, "adapter_config.json"), "w", encoding="utf-8") as f:
+                json.dump({"r": 16, "lora_alpha": 32}, f)
+
+            # Must fail loudly with FileNotFoundError rather than falling back to v1 'dpo'
+            with self.assertRaises(FileNotFoundError):
+                resolve_strict_dpo_v2_checkpoint(search_roots=[tmp, os.path.join(tmp, "checkpoints")])
+
+            # Also ensure ppo_dense query does not match ppo_binary via substring prefix
+            ppo_bin_dir = os.path.join(tmp, "checkpoints", "ppo_binary", "final")
+            os.makedirs(ppo_bin_dir, exist_ok=True)
+            with open(os.path.join(ppo_bin_dir, "adapter_config.json"), "w", encoding="utf-8") as f:
+                json.dump({"r": 16}, f)
+            self.assertIsNone(resolve_checkpoint_path("ppo", search_roots=[os.path.join(tmp, "checkpoints")]))
+
+            # Create genuine checkpoints/dpo_v2/final -> must resolve strictly to dpo_v2
+            v2_dir = os.path.join(tmp, "checkpoints", "dpo_v2", "final")
+            os.makedirs(v2_dir, exist_ok=True)
+            with open(os.path.join(v2_dir, "adapter_config.json"), "w", encoding="utf-8") as f:
+                json.dump({"r": 16, "lora_alpha": 32}, f)
+            with open(os.path.join(v2_dir, "run_manifest.json"), "w", encoding="utf-8") as f:
+                json.dump({"protocol_version": "v2", "stage": "dpo"}, f)
+
+            resolved = resolve_strict_dpo_v2_checkpoint(search_roots=[tmp, os.path.join(tmp, "checkpoints")])
+            self.assertEqual(os.path.normpath(resolved), os.path.normpath(v2_dir))
 
     def test_f0_fixed_budget_vs_visible_feedback_stopping_policies(self):
         tok = _DummyTokenizer()

@@ -140,3 +140,100 @@ def write_runtime_manifest(
     with open(manifest_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
     return manifest
+
+
+def resolve_checkpoint_path(
+    name_tags,
+    search_roots=None,
+    strict: bool = False,
+    forbid_v1_dpo: bool = False,
+) -> Optional[str]:
+    """Resolve an exact LoRA checkpoint directory without substring collisions across checkpoint families.
+
+    When ``strict=True``, raises ``FileNotFoundError`` if no matching checkpoint is found.
+    When ``forbid_v1_dpo=True``, refuses any directory whose path segments or metadata identify it as v1 DPO.
+    """
+    if isinstance(name_tags, str):
+        tags = [name_tags]
+    else:
+        tags = list(name_tags)
+
+    roots = (
+        list(search_roots)
+        if search_roots is not None
+        else ["./checkpoints", "/kaggle/working/checkpoints", "/content/checkpoints", "/kaggle/input"]
+    )
+
+    def _is_valid_candidate(cand_dir: str, expected_tag_l: str) -> bool:
+        if not os.path.isdir(cand_dir) or not os.path.isfile(os.path.join(cand_dir, "adapter_config.json")):
+            return False
+        norm_parts = [pt.lower() for pt in os.path.normpath(cand_dir).split(os.sep) if pt]
+        # Exact path-segment match only (never startswith, so 'dpo' != 'dpo_v2' and 'ppo' != 'ppo_binary')
+        if expected_tag_l not in norm_parts[-3:]:
+            return False
+        if forbid_v1_dpo:
+            # Never allow a plain 'dpo' folder unless 'dpo_v2' is explicitly one of the directory segments
+            if "dpo_v2" not in norm_parts:
+                return False
+            manifest_file = os.path.join(cand_dir, "run_manifest.json")
+            if os.path.isfile(manifest_file):
+                try:
+                    with open(manifest_file, "r", encoding="utf-8") as mf:
+                        mdata = json.load(mf)
+                    if str(mdata.get("protocol_version", "")).startswith("v1") or mdata.get("run_id") == "dpo_deepseek1.3b_apps500_pairs22_seed42":
+                        return False
+                except Exception:
+                    pass
+            meta_file = os.path.join(cand_dir, "dpo_metadata.json")
+            if os.path.isfile(meta_file):
+                try:
+                    with open(meta_file, "r", encoding="utf-8") as df:
+                        ddata = json.load(df)
+                    if ddata.get("num_preference_pairs") == 22 and ddata.get("preference_split") == "train[:500]":
+                        return False
+                except Exception:
+                    pass
+        return True
+
+    for tag in tags:
+        tag_l = tag.lower()
+        direct_candidates = [
+            os.path.join(r, tag, "final") if os.path.basename(os.path.normpath(r)).lower() == "checkpoints" else os.path.join(r, "checkpoints", tag, "final")
+            for r in roots
+        ] + [f"./checkpoints/{tag}/final", f"/kaggle/working/checkpoints/{tag}/final", f"/content/checkpoints/{tag}/final"]
+        for dc in direct_candidates:
+            if _is_valid_candidate(dc, tag_l):
+                return dc
+
+        matches = []
+        for sr in roots:
+            if not os.path.exists(sr):
+                continue
+            for root, _dirs, files in os.walk(sr):
+                if "adapter_config.json" in files and _is_valid_candidate(root, tag_l):
+                    matches.append(root)
+        if matches:
+            finals = [m for m in matches if os.path.basename(m).lower() == "final"]
+            return sorted(finals)[0] if finals else sorted(matches)[-1]
+
+    if strict:
+        raise FileNotFoundError(
+            f"Strict checkpoint resolution failed: required checkpoint for {tags!r} not found in {roots!r}."
+        )
+    return None
+
+
+def resolve_strict_dpo_v2_checkpoint(search_roots=None) -> str:
+    """Strictly resolve ``checkpoints/dpo_v2/final``; NEVER fall back to v1 ``checkpoints/dpo/final``."""
+    found = resolve_checkpoint_path(
+        ["dpo_v2"],
+        search_roots=search_roots,
+        strict=False,
+        forbid_v1_dpo=True,
+    )
+    if not found:
+        raise FileNotFoundError(
+            "Strict Protocol v2 requirement: DPO v2 checkpoint 'checkpoints/dpo_v2/final' is unavailable! "
+            "Refusing to fall back to v1 'checkpoints/dpo/final' or silently evaluate the wrong model."
+        )
+    return found

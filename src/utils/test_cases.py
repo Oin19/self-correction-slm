@@ -1,4 +1,4 @@
-"""Benchmark test-case normalization and seeded 50/50 feedback-hidden partitioning (no heavy ML deps)."""
+"""Benchmark test-case normalization and seeded feedback-hidden partitioning (HumanEval 50/50; MBPP seeded 1:2)."""
 import ast
 import copy
 import json
@@ -305,7 +305,18 @@ def _build_instrumented_humaneval_script(
 
 
 def _build_curated_humaneval_34_feedback_script(entry_point: str) -> str:
-    """Curated visible feedback assertions for HumanEval/34 (the single 1-assert problem in HumanEval)."""
+    """Curated visible feedback assertions for HumanEval/34 (the single 1-assert problem in HumanEval).
+
+    Rationale & non-leakage design:
+      - OpenAI's official ``check(unique)`` contains only 1 assertion:
+        ``assert candidate([5, 3, 5, 2, 3, 3, 9, 0, 123]) == [0, 2, 3, 5, 9, 123]``.
+      - That official assertion is reserved exclusively for ``hidden_tests`` so final scoring remains held-out.
+      - Two curated visible assertions are constructed directly from the natural-language specification
+        ("Return sorted unique elements in a list") using small integer inputs disjoint from the hidden test:
+          1. ``[3, 1, 2, 1, 3] -> [1, 2, 3]`` (verifies duplicate removal and ascending sort on positive ints)
+          2. ``[-2, 4, -2, 0] -> [-2, 0, 4]`` (verifies negative integers and zero; prevents 1-case constant return)
+      - Neither the hidden input vector nor the hidden expected answer ``[0, 2, 3, 5, 9, 123]`` appears in this script.
+    """
     curated_src = (
         "METADATA = {'source': 'curated_visible_supplement_single_official_assert'}\n\n"
         "def check(candidate):\n"
@@ -316,12 +327,20 @@ def _build_curated_humaneval_34_feedback_script(entry_point: str) -> str:
 
 
 def build_seeded_50_50_split(ex: Dict[str, Any], split_seed: int = 42) -> Dict[str, Any]:
-    """Build a deterministic, disjoint 50/50 feedback vs. hidden test partition for HumanEval, MBPP, or APPS.
+    """Build a deterministic, disjoint feedback vs. hidden test partition (HumanEval 50/50; MBPP seeded 1:2).
+
+    Partition ratios:
+      - **HumanEval** (163 problems with M >= 2 assertions): ``floor(M/2)`` visible feedback assertions and
+        ``M - floor(M/2)`` disjoint hidden scoring assertions (50/50 split; ``HumanEval/34`` uses 2 curated visible
+        feedback assertions + 1 reserved official hidden assertion).
+      - **MBPP** (500 problems with 3 ``test_list`` assertions each): deterministic seeded ``1:2`` partition
+        (1 visible feedback assertion and 2 disjoint hidden scoring assertions per problem, eliminating assertion-order bias).
 
     Returns a dictionary containing:
       - ``task_id``: problem identifier
       - ``benchmark``: ``"humaneval"`` | ``"mbpp"`` | ``"io"``
       - ``split_seed``: integer seed used for deterministic partitioning
+      - ``partition_ratio``: ``"<n_feedback>:<n_hidden>"`` (e.g. ``"1:2"`` for MBPP)
       - ``partition_source``: provenance string describing the split method
       - ``total_official_tests``: total assertion/case count before splitting
       - ``feedback_tests``: executor-ready visible feedback test list (non-empty)
@@ -343,19 +362,23 @@ def build_seeded_50_50_split(ex: Dict[str, Any], split_seed: int = 42) -> Dict[s
         cases = [{"assertion": f"{setup}\n{a}" if setup else a} for a in raw_assertions]
         n = len(cases)
         if n < 2:
-            raise ValueError(f"MBPP item {task_id} has fewer than 2 assertions ({n}); cannot split 50/50.")
+            raise ValueError(f"MBPP item {task_id} has fewer than 2 assertions ({n}); cannot partition feedback vs hidden.")
         indices = list(range(n))
         rng = random.Random(f"mbpp:{int(split_seed)}:{task_id}")
         rng.shuffle(indices)
         n_fb = max(1, n // 2)
         fb_idx = sorted(indices[:n_fb])
         hid_idx = sorted(indices[n_fb:])
+        ratio_tag = f"{len(fb_idx)}_to_{len(hid_idx)}"
         return {
             "task_id": task_id,
             "benchmark": "mbpp",
             "split_seed": int(split_seed),
+            "partition_ratio": f"{len(fb_idx)}:{len(hid_idx)}",
             "partition_source": (
-                "seeded_50_50_mbpp_test_list_with_setup" if setup else "seeded_50_50_mbpp_test_list"
+                f"seeded_{ratio_tag}_mbpp_test_list_with_setup"
+                if setup
+                else f"seeded_{ratio_tag}_mbpp_test_list"
             ),
             "has_setup_code": bool(setup),
             "total_official_tests": n,
@@ -390,6 +413,7 @@ def build_seeded_50_50_split(ex: Dict[str, Any], split_seed: int = 42) -> Dict[s
                 "task_id": task_id,
                 "benchmark": "humaneval",
                 "split_seed": int(split_seed),
+                "partition_ratio": "2:1 (curated_visible:official_hidden)",
                 "partition_source": "curated_visible_supplement_single_official_assert",
                 "has_setup_code": False,
                 "total_official_tests": 1,
@@ -420,6 +444,7 @@ def build_seeded_50_50_split(ex: Dict[str, Any], split_seed: int = 42) -> Dict[s
             "task_id": task_id,
             "benchmark": "humaneval",
             "split_seed": int(split_seed),
+            "partition_ratio": f"{len(fb_idx)}:{len(hid_idx)}",
             "partition_source": "seeded_50_50_ast_instrumented_check",
             "has_setup_code": has_non_assert_setup,
             "total_official_tests": m_total,
@@ -434,7 +459,7 @@ def build_seeded_50_50_split(ex: Dict[str, Any], split_seed: int = 42) -> Dict[s
     cases = normalize_tests(ex)
     n = len(cases)
     if n < 2:
-        raise ValueError(f"Item {task_id} has fewer than 2 normalized cases ({n}); cannot split 50/50.")
+        raise ValueError(f"Item {task_id} has fewer than 2 normalized cases ({n}); cannot partition feedback vs hidden.")
     indices = list(range(n))
     rng = random.Random(f"io:{int(split_seed)}:{task_id}")
     rng.shuffle(indices)
@@ -445,6 +470,7 @@ def build_seeded_50_50_split(ex: Dict[str, Any], split_seed: int = 42) -> Dict[s
         "task_id": task_id,
         "benchmark": "io",
         "split_seed": int(split_seed),
+        "partition_ratio": f"{len(fb_idx)}:{len(hid_idx)}",
         "partition_source": "seeded_50_50_io_cases",
         "has_setup_code": False,
         "total_official_tests": n,
@@ -454,3 +480,6 @@ def build_seeded_50_50_split(ex: Dict[str, Any], split_seed: int = 42) -> Dict[s
         "feedback_test_ids": [f"{task_id}#case_{i}" for i in fb_idx],
         "hidden_test_ids": [f"{task_id}#case_{i}" for i in hid_idx],
     }
+
+
+build_seeded_feedback_hidden_split = build_seeded_50_50_split

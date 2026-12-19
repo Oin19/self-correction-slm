@@ -45,3 +45,11 @@ All trained arms use `deepseek-ai/deepseek-coder-1.3b-instruct` with LoRA (`r=16
 - **`ConditionalRepair@K`**: Fraction of Turn-1 failures subsequently repaired to `AC` by Turn $K$:
   $$\text{ConditionalRepair@}K = \frac{\text{Fix@}K - \text{Pass@}1}{1 - \text{Pass@}1}$$
 - **Per-Problem Trace Persistence**: Every run streams resumable JSONL trajectories (`problem_id`, `pass_at_1`, `solved_turn`, `statuses`, `latency_sec`, `history`) for paired statistical tests and failure-transition analysis.
+
+## Protocol v2 Feedback-Hidden Test Separation (`docs/protocol_v2.md`)
+
+In **Experimental Protocol v2** (`evaluate_v2`, `notebooks/06_dpo_training_v2.ipynb`, `notebooks/07_evaluation_and_ablations_v2.ipynb`), tests used to generate in-loop repair feedback (`feedback_tests`) are strictly disjoint from held-out tests reserved for final benchmark scoring (`hidden_tests`, `split_seed = 42`):
+
+- **HumanEval ($N = 164$)**: Deterministic seeded **50/50 partition** ($\lfloor M/2 \rfloor$ visible feedback assertions and $M - \lfloor M/2 \rfloor$ disjoint hidden assertions via AST instrumentation of `def check(candidate):`; `HumanEval/34`, whose official check contains 1 assertion, reserves the official assertion for `hidden_tests` and uses 2 verified non-leaking curated visible assertions for `feedback_tests`).
+- **MBPP ($N = 500$)**: Deterministic seeded **`1:2` partition** (`1` randomly seeded visible feedback assertion and `2` disjoint held-out hidden assertions per problem from the 3-assertion `test_list`, prepending `test_setup_code` where present).
+- **Stopping Protocol Distinction**: `F0` (repeated sampling) runs a fixed $K$-attempt budget with no feedback and no early stopping (`fixed_k_no_feedback_stopping`), whereas feedback-guided conditions (`F1`–`F3`, `FAKE`) stop early exclusively when visible `feedback_tests` pass (`visible_feedback_ac`), with final benchmark `AC` requiring passing both `feedback_tests` and `hidden_tests`.

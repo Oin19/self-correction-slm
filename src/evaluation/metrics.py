@@ -292,7 +292,7 @@ def evaluate_v2(
     manifest_path: Optional[str] = None,
     commit_sha: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Protocol v2 benchmark evaluation with deterministic 50/50 feedback-hidden test separation.
+    """Protocol v2 benchmark evaluation with deterministic feedback-hidden test separation (HumanEval 50/50; MBPP seeded 1:2).
 
     Key guarantees:
       - Feedback conditions (``F1``, ``F2``, ``F3``, ``FAKE``) receive diagnostic feedback strictly from
@@ -451,6 +451,7 @@ def evaluate_v2(
                 "label": label,
                 "K": K,
                 "split_seed": split["split_seed"],
+                "partition_ratio": split.get("partition_ratio"),
                 "partition_source": split["partition_source"],
                 "feedback_test_ids": split["feedback_test_ids"],
                 "hidden_test_ids": split["hidden_test_ids"],

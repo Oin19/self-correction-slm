@@ -10,6 +10,8 @@ v2_output_paths:
   results_dir: "results_v2"
   validation_dir: "results_v2/protocol_validation"
   dpo_checkpoint_dir: "checkpoints/dpo_v2/final"
+  strict_dpo_v2_checkpoint_required: true
+  forbid_v1_dpo_fallback: true
   dpo_notebook: "notebooks/06_dpo_training_v2.ipynb"
   eval_notebook: "notebooks/07_evaluation_and_ablations_v2.ipynb"
   partition_manifest: "configs/test_partitions_v2_seed42.json"
@@ -29,18 +31,27 @@ test_partitioning:
     dataset: "openai/openai_humaneval"
     split: "test"
     num_problems: 164
+    partition_scheme: "seeded_50_50_partition (floor(M/2) visible feedback : M - floor(M/2) hidden assertions)"
     method: "seeded_50_50_ast_instrumented_check"
     rng_key_template: "humaneval:{split_seed}:{task_id}"
     single_assert_exception:
       task_id: "HumanEval/34"
       entry_point: "unique"
+      partition_ratio: "2:1 (curated_visible:official_hidden)"
       hidden_tests: ["HumanEval/34#assert_0"]
       feedback_tests: ["HumanEval/34#curated_fb_0", "HumanEval/34#curated_fb_1"]
+      curated_assertions:
+        - "assert candidate([3, 1, 2, 1, 3]) == [1, 2, 3]"
+        - "assert candidate([-2, 4, -2, 0]) == [-2, 0, 4]"
+      hidden_official_assertion: "assert candidate([5, 3, 5, 2, 3, 3, 9, 0, 123]) == [0, 2, 3, 5, 9, 123]"
+      non_leakage_verified: true
   mbpp:
     dataset: "google-research-datasets/mbpp"
     split: "test"
     num_problems: 500
-    method: "seeded_50_50_mbpp_test_list"
+    partition_scheme: "seeded_1_to_2_partition (1 visible feedback assertion : 2 held-out hidden assertions)"
+    partition_ratio: "1:2"
+    method: "seeded_1_to_2_mbpp_test_list"
     rng_key_template: "mbpp:{split_seed}:{task_id}"
     prepend_test_setup_code: true
     feedback_assertions_per_problem: 1

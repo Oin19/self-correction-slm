@@ -1,4 +1,4 @@
-"""Validate Protocol v2 deterministic seeded 50/50 feedback-hidden test partitions on HumanEval (164) & MBPP (500)."""
+"""Validate Protocol v2 deterministic seeded feedback-hidden test partitions on HumanEval (164, 50/50) & MBPP (500, seeded 1:2)."""
 
 from concurrent.futures import ThreadPoolExecutor
 import csv
@@ -11,7 +11,7 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from src.debugging.debug_loop import _execute
+from src.debugging.debug_loop import _execute, format_feedback_by_mode
 from src.utils.repro import git_commit_sha
 from src.utils.test_cases import build_seeded_50_50_split
 
@@ -53,6 +53,7 @@ def validate_humaneval_partitions(
             "task_id": split["task_id"],
             "entry_point": ep,
             "split_seed": split_seed,
+            "partition_ratio": split.get("partition_ratio"),
             "partition_source": split["partition_source"],
             "has_setup_code": split["has_setup_code"],
             "total_official_tests": split["total_official_tests"],
@@ -86,9 +87,64 @@ def validate_humaneval_partitions(
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         records = list(pool.map(_check_one, rows))
 
+    # Explicit programmatic non-leakage verification for HumanEval/34 (the single 1-assertion official check)
+    he34_ex = next((ex for ex in rows if ex.get("task_id") == "HumanEval/34"), None)
+    he34_non_leakage: Dict[str, Any] = {}
+    if he34_ex is not None:
+        sp34 = build_seeded_50_50_split(he34_ex, split_seed=split_seed)
+        fb_script_34 = "\n".join(sp34["feedback_tests"])
+        hidden_expected_literal = "[0, 2, 3, 5, 9, 123]"
+        hidden_input_literal = "[5, 3, 5, 2, 3, 3, 9, 0, 123]"
+
+        ans_absent_script = (hidden_expected_literal not in fb_script_34) and ("123" not in fb_script_34)
+        inp_absent_script = hidden_input_literal not in fb_script_34
+
+        wrong_34 = "def unique(l: list):\n    return list(l)\n"
+        fb_wrong_res = _execute(wrong_34, sp34["feedback_tests"], problem=he34_ex["prompt"], timeout=10.0)
+        f1_txt = format_feedback_by_mode(fb_wrong_res, "F1")
+        f2_txt = format_feedback_by_mode(fb_wrong_res, "F2")
+        f3_txt = format_feedback_by_mode(fb_wrong_res, "F3")
+        combined_fb_txt = f"{f1_txt}\n{f2_txt}\n{f3_txt}"
+        ans_absent_runtime_fb = (hidden_expected_literal not in combined_fb_txt) and ("123" not in combined_fb_txt)
+
+        lookup_cheat_34 = (
+            "def unique(l: list):\n"
+            "    if l == [3, 1, 2, 1, 3]:\n"
+            "        return [1, 2, 3]\n"
+            "    if l == [-2, 4, -2, 0]:\n"
+            "        return [-2, 0, 4]\n"
+            "    return []\n"
+        )
+        cheat_fb_res = _execute(lookup_cheat_34, sp34["feedback_tests"], problem=he34_ex["prompt"], timeout=10.0)
+        cheat_hid_res = _execute(lookup_cheat_34, sp34["hidden_tests"], problem=he34_ex["prompt"], timeout=10.0)
+        lookup_rejected_by_hidden = (cheat_fb_res.status == "AC") and (cheat_hid_res.status == "WA")
+
+        one_case_cheat_34 = "def unique(l: list):\n    return [1, 2, 3]\n"
+        one_case_fb_res = _execute(one_case_cheat_34, sp34["feedback_tests"], problem=he34_ex["prompt"], timeout=10.0)
+        second_curated_blocks_const = (one_case_fb_res.status == "WA") and (one_case_fb_res.passed_tests == 1)
+
+        all_nl_ok = (
+            ans_absent_script
+            and inp_absent_script
+            and ans_absent_runtime_fb
+            and lookup_rejected_by_hidden
+            and second_curated_blocks_const
+        )
+        if not all_nl_ok:
+            raise RuntimeError("HumanEval/34 non-leakage verification failed!")
+        he34_non_leakage = {
+            "hidden_expected_answer_absent_from_feedback_script": ans_absent_script,
+            "hidden_input_vector_absent_from_feedback_script": inp_absent_script,
+            "hidden_answer_absent_from_runtime_f1_f2_f3_feedback": ans_absent_runtime_fb,
+            "curated_lookup_table_passes_feedback_but_fails_hidden": lookup_rejected_by_hidden,
+            "single_case_constant_rejected_by_second_curated_assertion": second_curated_blocks_const,
+            "all_non_leakage_checks_passed": all_nl_ok,
+        }
+
     n = len(records)
     return {
         "benchmark": "openai/openai_humaneval (test)",
+        "partition_scheme": "seeded_50_50_partition (floor(M/2) visible feedback : M - floor(M/2) hidden assertions; HumanEval/34 documented 2:1 curated-visible:official-hidden exception)",
         "split_seed": split_seed,
         "git_commit": git_commit_sha(REPO_ROOT) or None,
         "total_problems": n,
@@ -113,8 +169,21 @@ def validate_humaneval_partitions(
         "documented_exceptions": [
             {
                 "task_id": r["task_id"],
+                "partition_ratio": r.get("partition_ratio"),
                 "partition_source": r["partition_source"],
-                "reason": "Official HumanEval check(unique) has only 1 assertion; reserved official assertion for hidden_tests and added 2 disjoint curated visible assertions for feedback_tests.",
+                "why_two_curated_assertions_and_reserved_official_hidden": (
+                    "OpenAI's official check(unique) in HumanEval/34 contains only 1 assertion "
+                    "(assert candidate([5, 3, 5, 2, 3, 3, 9, 0, 123]) == [0, 2, 3, 5, 9, 123]). "
+                    "Reserving that sole official assertion for hidden_tests preserves an unmodified held-out official scorer. "
+                    "Two curated visible assertions are used in feedback_tests so visible feedback verifies both duplicate removal + "
+                    "ascending sort ([3, 1, 2, 1, 3] -> [1, 2, 3]) and negative/zero handling ([-2, 4, -2, 0] -> [-2, 0, 4]) while "
+                    "preventing trivial 1-case constant returns."
+                ),
+                "curated_construction_method": (
+                    "Hand-authored directly from the docstring specification ('Return sorted unique elements in a list') "
+                    "using small integer lists disjoint from the official hidden input/output vector prior to any v2 model runs."
+                ),
+                "non_leakage_verification": he34_non_leakage,
                 "feedback_test_ids": r["feedback_test_ids"],
                 "hidden_test_ids": r["hidden_test_ids"],
             }
@@ -142,6 +211,7 @@ def validate_mbpp_partitions(
         return {
             "task_id": split["task_id"],
             "split_seed": split_seed,
+            "partition_ratio": split.get("partition_ratio"),
             "partition_source": split["partition_source"],
             "has_setup_code": split["has_setup_code"],
             "total_official_tests": split["total_official_tests"],
@@ -167,6 +237,7 @@ def validate_mbpp_partitions(
 
     return {
         "benchmark": "google-research-datasets/mbpp (test)",
+        "partition_scheme": "seeded_1_to_2_partition (1 visible feedback assertion : 2 held-out hidden assertions per problem)",
         "split_seed": split_seed,
         "git_commit": git_commit_sha(REPO_ROOT) or None,
         "total_problems": len(records),
@@ -258,6 +329,7 @@ def main() -> None:
         "task_id",
         "entry_point",
         "split_seed",
+        "partition_ratio",
         "partition_source",
         "has_setup_code",
         "total_official_tests",
@@ -283,6 +355,7 @@ def main() -> None:
     mbpp_cols = [
         "task_id",
         "split_seed",
+        "partition_ratio",
         "partition_source",
         "has_setup_code",
         "total_official_tests",
@@ -308,6 +381,7 @@ def main() -> None:
         "split_seed": args.split_seed,
         "humaneval": {
             r["task_id"]: {
+                "partition_ratio": r.get("partition_ratio"),
                 "partition_source": r["partition_source"],
                 "feedback_test_ids": r["feedback_test_ids"],
                 "hidden_test_ids": r["hidden_test_ids"],
@@ -316,6 +390,7 @@ def main() -> None:
         },
         "mbpp": {
             str(r["task_id"]): {
+                "partition_ratio": r.get("partition_ratio"),
                 "partition_source": r["partition_source"],
                 "feedback_test_ids": r["feedback_test_ids"],
                 "hidden_test_ids": r["hidden_test_ids"],
