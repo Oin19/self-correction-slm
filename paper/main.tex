@@ -81,7 +81,7 @@ To eliminate oracle leakage during multi-turn repair, we enforce strict dataset-
 \textbf{Category} & \textbf{Variable} & \textbf{Frozen v2 Specification} \\
 \midrule
 Source Pin & Commit SHA & \texttt{003e0040f307} (verified runtime) \\
-Backbone & Model & DeepSeek-Coder-1.3B-Instruct \\
+Backbone & Model & DeepSeek-Coder-1.3B-Instruct (Qwen2.5-1.5B pending) \\
 LoRA & Adapters & $r=16, \alpha=32$, \texttt{[q\_proj, v\_proj]} \\
 Decoding & T1 / T2..K & Greedy / $T=1.0$, top-$p=0.95$, 320 tok \\
 Runtime & Cutoff/Tokens & \texttt{max\_gen\_time=None}, \texttt{measured\_tokenizer} \\
@@ -238,7 +238,7 @@ These controls demonstrate that at the 1.3B scale, apparent multi-turn ``self-co
 \toprule
 \textbf{Paired Comparison (Arm A vs.\ Arm B)} & \textbf{$N$} & \textbf{$b$} & \textbf{$c$} & \textbf{$\chi^2$} & \textbf{Raw $p$} & \textbf{Holm $p$ (10-test)} \\
 \midrule
-HE Ablation: \texttt{F0} vs.\ \texttt{F3} ($K=3$) & 164 & 16 & 1 & 11.53 & 0.0007 & \textbf{0.0069 *} \\
+HE Ablation: \texttt{F0} vs.\ \texttt{F3} ($K=3$) & 164 & 16 & 1 & 11.53 & 0.0007 & \textbf{0.0069 **} \\
 HE Ablation: \texttt{F0} vs.\ \texttt{F2} ($K=3$) & 164 & 15 & 4 & 5.26 & 0.0218 & 0.1743 (ns) \\
 HE Ablation: \texttt{F2} vs.\ \texttt{Fake} ($K=3$) & 164 & 5 & 5 & 0.00 & 1.0000 & 1.0000 (ns) \\
 HE Main: Base vs.\ PPO-Dense ($K=5$) & 164 & 17 & 5 & 5.50 & 0.0190 & 0.1711 (ns) \\
@@ -267,15 +267,16 @@ On the standalone HumanEval $K=7$ trajectory study (\texttt{F2}), cumulative suc
 \section{Failure Dynamics \& Qualitative Error Taxonomy}
 \label{sec:failure_analysis}
 
-Applying our automated trajectory classifier (\texttt{scripts/extract\_case\_studies.py}) across all 4,304 per-problem traces in \texttt{results\_v2/} (Figure~\ref{fig:transitions}) quantifies the empirical error distribution:
+Applying our automated trajectory classifier (\texttt{scripts/extract\_case\_studies.py}) across all 4,304 problem-level traces in \texttt{results\_v2/} (Figure~\ref{fig:transitions}) quantifies six mutually exclusive outcomes ($5 \text{ arms} \times 664 + 6 \text{ ablations} \times 164 = 4{,}304$; by contrast, the 796-row \texttt{natural\_failures\_1.3b.jsonl} archive stores Turn-1 failures strictly from the three baseline/reference arms: Zero-Shot Base [360], SFT [373], and \texttt{B2} [63]):
 \begin{enumerate}
-    \item \textbf{Resistant Plateau}: \textbf{3,772 traces (87.6\%)} remain unresolved across all turns, reflecting algorithmic limitations of 1.3B models on multi-step logic.
-    \item \textbf{Regression (Negative Repair)}: \textbf{353 traces (8.2\%)} pass partial tests or achieve \text{WA} on an early turn, then degrade to fewer passing tests or syntax/runtime errors after revision.
-    \item \textbf{Semantic Recovery ($\text{WA} \to \text{AC}$)}: \textbf{134 traces (3.1\%)} convert an initial wrong answer into an accepted solution.
-    \item \textbf{Runtime Recovery ($\text{RE}/\text{CE} \to \text{AC}$)}: \textbf{45 traces (1.0\%)} recover from initial syntax or runtime exceptions.
+    \item \textbf{First-Turn Pass (\text{AC})}: \textbf{2,086 traces (48.5\%)} solved immediately on greedy Turn 1.
+    \item \textbf{Resistant Plateau}: \textbf{1,740 traces (40.4\%)} remain unresolved across all turns, reflecting algorithmic limitations of 1.3B models on multi-step logic.
+    \item \textbf{Regression (Negative Repair)}: \textbf{305 traces (7.1\%)} pass partial tests or an intermediate turn before degrading to a non-\text{AC} final state.
+    \item \textbf{Semantic Recovery ($\text{WA} \to \text{AC}$)}: \textbf{130 traces (3.0\%)} convert an initial wrong answer into a verified final \text{AC}.
+    \item \textbf{Runtime Recovery ($\text{RE}/\text{CE} \to \text{AC}$)}: \textbf{43 traces (1.0\%)} recover from initial syntax or runtime exceptions to a verified final \text{AC}.
 \end{enumerate}
 
-Notably, regressions ($8.2\%$) outnumber total successful recoveries ($4.1\%$) by a 2:1 margin. Representative Python listings for each observed mode are exported directly into \texttt{FINAL\_RESULTS\_v2/case\_studies\_qualitative.tex}. Together with the \texttt{F0} vs.\ \texttt{F3} and \texttt{F2} vs.\ \texttt{Fake} controls, these findings establish that small code models require substantially stronger error-diagnosis grounding before execution feedback reliably surpasses repeated stochastic sampling.
+Notably, regressions ($7.1\%$) outnumber total verified recoveries ($4.0\%$) by nearly 1.8:1. Representative Python listings verified against their source JSONL traces are exported into \texttt{FINAL\_RESULTS\_v2/case\_studies\_qualitative.tex} (preferring feedback-guided traces over fixed-$K$ \texttt{F0}). Together with the \texttt{F0} vs.\ \texttt{F3} and \texttt{F2} vs.\ \texttt{Fake} controls, these findings establish that small code models require substantially stronger error-diagnosis grounding before execution feedback reliably surpasses repeated stochastic sampling.
 
 \bibliography{references}
 

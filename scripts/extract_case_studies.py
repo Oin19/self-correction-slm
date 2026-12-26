@@ -27,67 +27,69 @@ from typing import Any, Dict, List, Optional, Tuple
 # ==============================================================================
 
 def classify_trajectory(record: Dict[str, Any]) -> str:
-    """Classifies a multi-turn evaluation trace into one of 5 behavioral modes.
+    """Classifies a multi-turn evaluation trace into one of 6 mutually exclusive modes.
 
     Returns:
-        One of: 'SEMANTIC_RECOVERY', 'RUNTIME_RECOVERY', 'REGRESSION',
-                'FEEDBACK_MISINTERPRETATION', 'RESISTANT_PLATEAU'.
+        One of: 'FIRST_TURN_PASS', 'SEMANTIC_RECOVERY', 'RUNTIME_RECOVERY',
+                'REGRESSION', 'FEEDBACK_MISINTERPRETATION', 'RESISTANT_PLATEAU'.
     """
     history = record.get("turn_history", [])
     if not isinstance(history, list) or len(history) == 0:
-        # Fallback if no history
+        if record.get("pass_at_1"):
+            return "FIRST_TURN_PASS"
         if record.get("solved_turn") and record["solved_turn"] > 1:
             return "SEMANTIC_RECOVERY"
         return "RESISTANT_PLATEAU"
 
     statuses = [(h.get("final_status") or h.get("status") or "") for h in history]
     t0_status = statuses[0] if statuses else ""
-    is_solved = any(s == "AC" for s in statuses)
+    final_status = statuses[-1] if statuses else ""
 
-    # 1. Recovery Cases (Failed Turn 0 -> Solved Turn >= 1)
-    if is_solved and t0_status != "AC":
+    # 0. Solved on Turn 1 (never a failure plateau or regression)
+    if t0_status == "AC":
+        return "FIRST_TURN_PASS"
+
+    # 1. Verified Recovery Cases (Failed Turn 1 -> Final turn is strictly AC)
+    if t0_status != "AC" and final_status == "AC":
         if t0_status in ("RE", "CE"):
             return "RUNTIME_RECOVERY"
-        elif t0_status == "WA":
-            return "SEMANTIC_RECOVERY"
-        else:
-            return "SEMANTIC_RECOVERY"
+        return "SEMANTIC_RECOVERY"
+
+    # 1b. Intermediate turn passed AC, but final turn ended non-AC -> true regression
+    if t0_status != "AC" and final_status != "AC" and any(s == "AC" for s in statuses):
+        return "REGRESSION"
 
     # 2. Regression Cases: Early turn had partial passes, later turn degraded
     pass_counts = []
     for h in history:
-        # Check passed count or test pass fraction
         passed = h.get("tests_passed") or h.get("passed")
         if passed is not None and isinstance(passed, (int, float)):
             pass_counts.append(float(passed))
-        elif h.get("status") == "AC":
+        elif (h.get("final_status") or h.get("status")) == "AC":
             pass_counts.append(10.0)
-        elif h.get("status") == "WA":
+        elif (h.get("final_status") or h.get("status")) == "WA":
             pass_counts.append(1.0)
         else:
             pass_counts.append(0.0)
 
     for i in range(len(pass_counts) - 1):
-        if pass_counts[i] > 0 and pass_counts[i+1] < pass_counts[i]:
+        if pass_counts[i] > 0 and pass_counts[i + 1] < pass_counts[i]:
             return "REGRESSION"
-        if statuses[i] == "WA" and statuses[i+1] in ("CE", "RE", "TLE"):
+        if statuses[i] == "WA" and statuses[i + 1] in ("CE", "RE", "TLE"):
             return "REGRESSION"
 
     # 3. Feedback Misinterpretation:
-    # Model received specific error feedback but output completely broke or hallucinated
     for i in range(len(history) - 1):
         curr_fb = history[i].get("feedback", "")
-        next_code = history[i+1].get("code", "")
-        # If traceback mentioned a line, but code truncated or syntax error resulted
+        next_code = history[i + 1].get("code", "")
         if "Traceback" in curr_fb or "Error" in curr_fb:
-            if statuses[i+1] == "CE":
+            if statuses[i + 1] == "CE":
                 return "FEEDBACK_MISINTERPRETATION"
-            # If code became drastically shorter (accidental deletion)
             curr_code = history[i].get("code", "")
             if len(curr_code) > 80 and len(next_code) < len(curr_code) * 0.3:
                 return "FEEDBACK_MISINTERPRETATION"
 
-    # 4. Resistant Plateau: Never solved, stagnant failure
+    # 4. Resistant Plateau: Never solved across all turns
     return "RESISTANT_PLATEAU"
 
 
@@ -128,12 +130,19 @@ def generate_latex_case_study_block(
     final_turn = len(history)
     final_code = _latex_clean_code(t_last.get("code", ""))
     final_status = t_last.get("final_status") or t_last.get("status", "WA")
+    source_file = record.get("_source_file", "")
 
     category_title = category.replace("_", " ").title()
+    outcome_phrase = (
+        f"repaired at Turn {final_turn} with final status \\texttt{{{final_status}}}"
+        if final_status == "AC"
+        else f"ended at Turn {final_turn} with final status \\texttt{{{final_status}}}"
+    )
+    src_note = f" (source: \\texttt{{{source_file.replace('_', chr(92) + '_')}}})" if source_file else ""
 
-    block = f"""% --- Case Study: {category_title} ({pid}) ---
+    block = f"""% --- Case Study: {category_title} ({pid}) [{source_file}] ---
 \\begin{{listing}}[t]
-\\caption{{{category_title}: Problem \\texttt{{{pid}}}. Initial attempt encountered \\texttt{{{t0_status}}}; repaired at Turn {final_turn} with final status \\texttt{{{final_status}}}.}}
+\\caption{{{category_title}: Problem \\texttt{{{pid}}}{src_note}. Initial attempt encountered \\texttt{{{t0_status}}}; {outcome_phrase}.}}
 \\label{{lst:case_{label}}}
 \\begin{{lstlisting}}[language=Python]
 # --- Turn 0 Initial Code (Status: {t0_status}) ---
@@ -175,7 +184,7 @@ def analyze_and_extract_case_studies(
                     except Exception:
                         pass
     elif os.path.isdir(input_source):
-        for fname in os.listdir(input_source):
+        for fname in sorted(os.listdir(input_source)):
             if fname.endswith(".jsonl"):
                 p = os.path.join(input_source, fname)
                 with open(p, "r", encoding="utf-8") as f:
@@ -183,7 +192,9 @@ def analyze_and_extract_case_studies(
                         line = line.strip()
                         if line:
                             try:
-                                records.append(json.loads(line))
+                                rec = json.loads(line)
+                                rec["_source_file"] = fname
+                                records.append(rec)
                             except Exception:
                                 pass
 
@@ -191,6 +202,7 @@ def analyze_and_extract_case_studies(
 
     # Categorize traces
     category_counts = {
+        "FIRST_TURN_PASS": 0,
         "SEMANTIC_RECOVERY": 0,
         "RUNTIME_RECOVERY": 0,
         "REGRESSION": 0,
@@ -212,11 +224,12 @@ def analyze_and_extract_case_studies(
             "Count": count,
             "Percentage": f"{(count / total) * 100:.1f}%",
             "Description": {
-                "SEMANTIC_RECOVERY": "Initial WA resolved to AC via execution feedback",
-                "RUNTIME_RECOVERY": "Initial RE/CE resolved to AC via exception feedback",
-                "REGRESSION": "Negative repair: edit broke previously passing tests",
+                "FIRST_TURN_PASS": "Solved immediately on greedy Turn 1 (AC)",
+                "SEMANTIC_RECOVERY": "Initial WA resolved to final AC via feedback/retry",
+                "RUNTIME_RECOVERY": "Initial RE/CE resolved to final AC via feedback/retry",
+                "REGRESSION": "Negative repair: edit degraded passing tests or status",
                 "FEEDBACK_MISINTERPRETATION": "Feedback misread: syntax corruption or code wipe",
-                "RESISTANT_PLATEAU": "Unresolved complex failure persisting across all turns",
+                "RESISTANT_PLATEAU": "Unresolved failure persisting across all turns",
             }.get(cat, ""),
         })
 
@@ -237,7 +250,7 @@ def analyze_and_extract_case_studies(
             "proportions": {k: v / total for k, v in category_counts.items()},
         }, f, indent=2)
 
-    # Export LaTeX Case Studies
+    # Export LaTeX Case Studies (prefer feedback-guided traces over fixed-K F0)
     latex_blocks = []
     if export_latex:
         tex_path = latex_output_path or os.path.join(output_dir, "case_studies_qualitative.tex")
@@ -247,8 +260,9 @@ def analyze_and_extract_case_studies(
         for cat_name in ["SEMANTIC_RECOVERY", "RUNTIME_RECOVERY", "REGRESSION", "FEEDBACK_MISINTERPRETATION", "RESISTANT_PLATEAU"]:
             pool = categorized_records.get(cat_name, [])
             if pool:
-                # Select a representative sample with non-empty code
-                sample = next((r for r in pool if r.get("turn_history") and len(r["turn_history"]) > 1), pool[0])
+                preferred = [r for r in pool if "ablation_f0_" not in r.get("_source_file", "")]
+                search_pool = preferred or pool
+                sample = next((r for r in search_pool if r.get("turn_history") and len(r["turn_history"]) > 1), search_pool[0])
                 latex_blocks.append(generate_latex_case_study_block(cat_name, sample, cat_name.lower()))
 
         with open(tex_path, "w", encoding="utf-8") as f:

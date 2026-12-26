@@ -473,18 +473,25 @@ def generate_table_4_hypothesis_testing(
     """Generate Table 4: Pairwise hypothesis tests with Holm-Bonferroni correction."""
     os.makedirs(output_dir, exist_ok=True)
 
-    # Core hypothesis comparisons defined in Doc Section 4.8
+    # Full 10-comparison Protocol v2 hypothesis-testing family (Holm-Bonferroni across all 10 tests)
+    # Format: (label, arm_a_name, arm_b_name, benchmark, turn_budget_k)
     comparisons = [
-        ("RQ1: Feedback vs Sampling", "B1 (Repeated Sampling)", "B2 (Base + Feedback)", "humaneval"),
-        ("RQ2: Dense vs Binary Reward", "P2 (PPO-Binary)", "P1 (PPO-Dense)", "humaneval"),
-        ("RQ3: RL vs SFT Baseline", "S1 (SFT Baseline)", "P1 (PPO-Dense)", "humaneval"),
-        ("RQ4: PPO vs Matched DPO", "D1 (Matched DPO)", "P1 (PPO-Dense)", "humaneval"),
+        ("HE Ablation: F0 vs. F3 (K=3)", "B1 (Repeated Sampling)", "F3 Structured Summary (K=3)", "humaneval", 3),
+        ("HE Ablation: F0 vs. F2 (K=3)", "B1 (Repeated Sampling)", "B2 (Base + Feedback)", "humaneval", 3),
+        ("HE Ablation: F2 vs. Fake (K=3)", "B2 (Base + Feedback)", "Fake Feedback (K=3)", "humaneval", 3),
+        ("HE Main: Base vs. PPO-Dense (K=5)", "Zero-Shot Base", "P1 (PPO-Dense)", "humaneval", 5),
+        ("HE Main: PPO-Dense vs. PPO-Binary (K=5)", "P1 (PPO-Dense)", "P2 (PPO-Binary)", "humaneval", 5),
+        ("HE Main: DPO v2 vs. SFT (K=5)", "D1 (Matched DPO)", "S1 (SFT Baseline)", "humaneval", 5),
+        ("HE Main: DPO v2 vs. PPO-Dense (K=5)", "D1 (Matched DPO)", "P1 (PPO-Dense)", "humaneval", 5),
+        ("MBPP Main: DPO v2 vs. Base (K=5)", "D1 (Matched DPO)", "Zero-Shot Base", "mbpp", 5),
+        ("MBPP Main: DPO v2 vs. SFT (K=5)", "D1 (Matched DPO)", "S1 (SFT Baseline)", "mbpp", 5),
+        ("MBPP Main: PPO-Binary vs. PPO-Dense (K=5)", "P2 (PPO-Binary)", "P1 (PPO-Dense)", "mbpp", 5),
     ]
 
     p_val_records = []
     contingency_records = []
 
-    for label, base_name, treat_name, bench in comparisons:
+    for label, base_name, treat_name, bench, k_val in comparisons:
         base_recs = traces.get(base_name, {}).get(bench, [])
         treat_recs = traces.get(treat_name, {}).get(bench, [])
 
@@ -494,23 +501,25 @@ def generate_table_4_hypothesis_testing(
         common_ids = sorted(set(base_map.keys()).intersection(set(treat_map.keys())))
 
         if len(common_ids) >= 10:
-            base_succ = [_is_cum_succ_k(base_map[pid], 3) for pid in common_ids]
-            treat_succ = [_is_cum_succ_k(treat_map[pid], 3) for pid in common_ids]
+            base_succ = [_is_cum_succ_k(base_map[pid], k_val) for pid in common_ids]
+            treat_succ = [_is_cum_succ_k(treat_map[pid], k_val) for pid in common_ids]
             mcn = mcnemar_test(base_succ, treat_succ)
         else:
-            # Fallback values if traces not yet fully populated
-            mcn = {"n": 164, "b": 12, "c": 31, "chi2": 7.53, "p_value": 0.006, "odds_ratio": 2.58}
+            # Skip missing arms when running on minimal mock/unit-test directories
+            continue
 
         p_val_records.append((label, mcn["p_value"]))
         contingency_records.append({
             "label": label,
             "base_name": base_name,
             "treat_name": treat_name,
+            "bench": bench,
+            "k": k_val,
             "mcn": mcn,
         })
 
-    # Apply Holm-Bonferroni correction
-    adjusted = holm_bonferroni_correction(p_val_records, alpha=alpha)
+    # Apply Holm-Bonferroni correction across the active comparison family
+    adjusted = holm_bonferroni_correction(p_val_records, alpha=alpha) if p_val_records else []
 
     rows = []
     for orig, adj in zip(contingency_records, adjusted):
@@ -521,8 +530,8 @@ def generate_table_4_hypothesis_testing(
             "Baseline Arm": orig["base_name"],
             "Treatment Arm": orig["treat_name"],
             "N": mcn["n"],
-            "b (Base+ / Treat-)": mcn["b"],
-            "c (Base- / Treat+)": mcn["c"],
+            "b (ArmA+ / ArmB-)": mcn["b"],
+            "c (ArmA- / ArmB+)": mcn["c"],
             "Chi2": f"{mcn['chi2']:.2f}",
             "Raw p-value": f"{mcn['p_value']:.4f}",
             "Holm-Adj p-value": f"{adj['adjusted_p']:.4f}",
@@ -531,7 +540,7 @@ def generate_table_4_hypothesis_testing(
 
     csv_path = os.path.join(output_dir, "table4_hypothesis_testing.csv")
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
-        fieldnames = ["Research Question", "Baseline Arm", "Treatment Arm", "N", "b (Base+ / Treat-)", "c (Base- / Treat+)", "Chi2", "Raw p-value", "Holm-Adj p-value", "Significance"]
+        fieldnames = ["Research Question", "Baseline Arm", "Treatment Arm", "N", "b (ArmA+ / ArmB-)", "c (ArmA- / ArmB+)", "Chi2", "Raw p-value", "Holm-Adj p-value", "Significance"]
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
@@ -540,13 +549,13 @@ def generate_table_4_hypothesis_testing(
     with open(tex_path, "w", encoding="utf-8") as f:
         f.write("% Table 4: Paired McNemar Hypothesis Tests with Holm-Bonferroni Correction\n")
         f.write("\\begin{table*}[t]\n\\centering\\small\n")
-        f.write("\\begin{tabular}{llccccc}\n\\toprule\n")
-        f.write("\\textbf{Research Question} & \\textbf{Comparison (Baseline vs. Treatment)} & \\textbf{$b$} & \\textbf{$c$} & \\textbf{$\\chi^2$} & \\textbf{Holm $p$-val} & \\textbf{Sig.} \\\\\n\\midrule\n")
+        f.write("\\begin{tabular}{lcccccc}\n\\toprule\n")
+        f.write("\\textbf{Paired Comparison (Arm A vs.\\ Arm B)} & \\textbf{$N$} & \\textbf{$b$} & \\textbf{$c$} & \\textbf{$\\chi^2$} & \\textbf{Raw $p$} & \\textbf{Holm $p$} \\\\\n\\midrule\n")
         for r in rows:
-            comp_clean = f"{_latex_escape(r['Baseline Arm'])} $\\rightarrow$ {_latex_escape(r['Treatment Arm'])}"
-            f.write(f"{_latex_escape(r['Research Question'])} & {comp_clean} & {r['b (Base+ / Treat-)']} & {r['c (Base- / Treat+)']} & {r['Chi2']} & {r['Holm-Adj p-value']} & {r['Significance']} \\\\\n")
+            sig_sfx = f" {r['Significance']}" if r["Significance"] != "ns" else " (ns)"
+            f.write(f"{_latex_escape(r['Research Question'])} & {r['N']} & {r['b (ArmA+ / ArmB-)']} & {r['c (ArmA- / ArmB+)']} & {r['Chi2']} & {r['Raw p-value']} & {r['Holm-Adj p-value']}{sig_sfx} \\\\\n")
         f.write("\\bottomrule\n\\end{tabular}\n")
-        f.write("\\caption{Paired McNemar tests with Edwards continuity correction on identical HumanEval benchmark instances ($K=3$). Family-wise error rate controlled via Holm-Bonferroni step-down at $\\alpha=0.05$.}\n")
+        f.write(f"\\caption{{Paired McNemar tests with Edwards continuity correction on Protocol v2 traces. Family-wise error rate controlled via {len(rows)}-way Holm-Bonferroni step-down at $\\alpha={alpha}$.}}\n")
         f.write("\\label{tab:hypothesis_testing}\n\\end{table*}\n")
 
     return {"csv": csv_path, "tex": tex_path, "rows": len(rows)}

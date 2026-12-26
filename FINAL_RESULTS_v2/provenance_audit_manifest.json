@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26T04:24:19Z",
+  "timestamp": "2026-12-26T05:22:57Z",
   "results_dir": "./results_v2",
   "output_dir": "./FINAL_RESULTS_v2",
   "model_arms": [
@@ -36,7 +36,7 @@
     "table_4": {
       "csv": "./FINAL_RESULTS_v2\\table4_hypothesis_testing.csv",
       "tex": "./FINAL_RESULTS_v2\\table4_hypothesis_testing.tex",
-      "rows": 4
+      "rows": 10
     },
     "figure_1": {
       "csv": "./FINAL_RESULTS_v2\\figure1_repair_curves.csv",
@@ -52,5 +52,5 @@
     },
     "natural_failures_count": 796
   },
-  "elapsed_seconds": 10.226920366287231
+  "elapsed_seconds": 10.205665111541748
 }

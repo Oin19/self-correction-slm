@@ -1,16 +1,22 @@
 % Table 4: Paired McNemar Hypothesis Tests with Holm-Bonferroni Correction
 \begin{table*}[t]
 \centering\small
-\begin{tabular}{llccccc}
+\begin{tabular}{lcccccc}
 \toprule
-\textbf{Research Question} & \textbf{Comparison (Baseline vs. Treatment)} & \textbf{$b$} & \textbf{$c$} & \textbf{$\chi^2$} & \textbf{Holm $p$-val} & \textbf{Sig.} \\
+\textbf{Paired Comparison (Arm A vs.\ Arm B)} & \textbf{$N$} & \textbf{$b$} & \textbf{$c$} & \textbf{$\chi^2$} & \textbf{Raw $p$} & \textbf{Holm $p$} \\
 \midrule
-RQ1: Feedback vs Sampling & B1 (Repeated Sampling) $\rightarrow$ B2 (Base + Feedback) & 15 & 4 & 5.26 & 0.0871 & ns \\
-RQ2: Dense vs Binary Reward & P2 (PPO-Binary) $\rightarrow$ P1 (PPO-Dense) & 1 & 5 & 1.50 & 0.4413 & ns \\
-RQ3: RL vs SFT Baseline & S1 (SFT Baseline) $\rightarrow$ P1 (PPO-Dense) & 0 & 5 & 3.20 & 0.2209 & ns \\
-RQ4: PPO vs Matched DPO & D1 (Matched DPO) $\rightarrow$ P1 (PPO-Dense) & 9 & 11 & 0.05 & 0.8231 & ns \\
+HE Ablation: F0 vs. F3 (K=3) & 164 & 16 & 1 & 11.53 & 0.0007 & 0.0069 ** \\
+HE Ablation: F0 vs. F2 (K=3) & 164 & 15 & 4 & 5.26 & 0.0218 & 0.1743 (ns) \\
+HE Ablation: F2 vs. Fake (K=3) & 164 & 5 & 5 & 0.00 & 1.0000 & 1.0000 (ns) \\
+HE Main: Base vs. PPO-Dense (K=5) & 164 & 17 & 5 & 5.50 & 0.0190 & 0.1711 (ns) \\
+HE Main: PPO-Dense vs. PPO-Binary (K=5) & 164 & 4 & 2 & 0.17 & 0.6831 & 1.0000 (ns) \\
+HE Main: DPO v2 vs. SFT (K=5) & 164 & 10 & 8 & 0.06 & 0.8137 & 1.0000 (ns) \\
+HE Main: DPO v2 vs. PPO-Dense (K=5) & 164 & 9 & 11 & 0.05 & 0.8231 & 1.0000 (ns) \\
+MBPP Main: DPO v2 vs. Base (K=5) & 500 & 30 & 26 & 0.16 & 0.6885 & 1.0000 (ns) \\
+MBPP Main: DPO v2 vs. SFT (K=5) & 500 & 24 & 19 & 0.37 & 0.5419 & 1.0000 (ns) \\
+MBPP Main: PPO-Binary vs. PPO-Dense (K=5) & 500 & 20 & 14 & 0.74 & 0.3912 & 1.0000 (ns) \\
 \bottomrule
 \end{tabular}
-\caption{Paired McNemar tests with Edwards continuity correction on identical HumanEval benchmark instances ($K=3$). Family-wise error rate controlled via Holm-Bonferroni step-down at $\alpha=0.05$.}
+\caption{Paired McNemar tests with Edwards continuity correction on Protocol v2 traces. Family-wise error rate controlled via 10-way Holm-Bonferroni step-down at $\alpha=0.05$.}
 \label{tab:hypothesis_testing}
 \end{table*}
