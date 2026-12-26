@@ -44,19 +44,21 @@ def _is_pass_at_1(r: Dict[str, Any]) -> bool:
     if isinstance(r.get("solved_turn"), (int, float)) and r["solved_turn"] == 1:
         return True
     hist = r.get("turn_history", [])
-    if isinstance(hist, list) and len(hist) > 0 and hist[0].get("status") == "AC":
-        return True
+    if isinstance(hist, list) and len(hist) > 0:
+        st = hist[0].get("final_status") or hist[0].get("status")
+        if st == "AC":
+            return True
     return False
 
 
 def _is_cum_succ_k(r: Dict[str, Any], k: int) -> bool:
     """Helper to uniformly determine if a problem was solved at or before turn k."""
-    if r.get(f"cumulative_success_at_{k}"):
+    if r.get(f"cumulative_success_at_{k}") or r.get(f"fix_at_{k}"):
         return True
     if isinstance(r.get("solved_turn"), (int, float)) and r["solved_turn"] <= k:
         return True
     hist = r.get("turn_history", [])
-    if isinstance(hist, list) and any(h.get("status") == "AC" for h in hist[:k]):
+    if isinstance(hist, list) and any((h.get("final_status") or h.get("status")) == "AC" for h in hist[:k]):
         return True
     return False
 
@@ -198,22 +200,28 @@ def discover_evaluation_traces(results_dir: str) -> Dict[str, Dict[str, List[Dic
         if not records:
             continue
 
-        # Extract benchmark
+        # Extract benchmark (prefer explicit filename match, else inspect record metadata)
         if "he" in base or "humaneval" in base:
             benchmark = "humaneval"
         elif "mbpp" in base:
             benchmark = "mbpp"
         elif "apps" in base:
             benchmark = "apps"
+        elif isinstance(records[0].get("benchmark"), str) and records[0]["benchmark"].strip():
+            benchmark = records[0]["benchmark"].strip().lower()
+        elif "ablation_" in base:
+            benchmark = "humaneval"
         else:
             benchmark = "general"
 
-        # Extract model arm
+        # Extract model arm (check fake_feedback before generic feedback!)
         if "b0" in base or "greedy" in base:
             arm = "B0 (Base Greedy)"
         elif "b1" in base or "repeated" in base or "f0" in base:
             arm = "B1 (Repeated Sampling)"
-        elif "b2" in base or "feedback" in base:
+        elif "fake_feedback" in base or "fake" in base:
+            arm = "Fake Feedback (K=3)"
+        elif "b2" in base or "ablation_f2" in base or ("feedback" in base and "fake" not in base):
             arm = "B2 (Base + Feedback)"
         elif "sft" in base:
             arm = "S1 (SFT Baseline)"
@@ -406,13 +414,16 @@ def generate_table_3_feedback_ablation(
 ) -> Dict[str, Any]:
     """Generate Table 3: Feedback granularity ablation (RQ3)."""
     os.makedirs(output_dir, exist_ok=True)
-    ablation_csv = os.path.join(results_dir, "ablation_feedback_modes.csv")
+    ablation_csv_v2 = os.path.join(results_dir, "ablation_feedback_modes_v2.csv")
+    ablation_csv = ablation_csv_v2 if os.path.isfile(ablation_csv_v2) else os.path.join(results_dir, "ablation_feedback_modes.csv")
     rows = []
 
     if os.path.isfile(ablation_csv):
         with open(ablation_csv, "r", encoding="utf-8") as f:
             reader = csv.DictReader(f)
             for r in reader:
+                if "Fix@3 (Best-of-3)" in r and "Fix@3" not in r:
+                    r["Fix@3"] = r["Fix@3 (Best-of-3)"]
                 rows.append(r)
     else:
         # Fallback to standard definitions if run is pending

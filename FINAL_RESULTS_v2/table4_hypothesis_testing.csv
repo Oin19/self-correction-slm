@@ -1,0 +1,5 @@
+Research Question,Baseline Arm,Treatment Arm,N,b (Base+ / Treat-),c (Base- / Treat+),Chi2,Raw p-value,Holm-Adj p-value,Significance
+RQ1: Feedback vs Sampling,B1 (Repeated Sampling),B2 (Base + Feedback),164,15,4,5.26,0.0218,0.0871,ns
+RQ2: Dense vs Binary Reward,P2 (PPO-Binary),P1 (PPO-Dense),164,1,5,1.50,0.2207,0.4413,ns
+RQ3: RL vs SFT Baseline,S1 (SFT Baseline),P1 (PPO-Dense),164,0,5,3.20,0.0736,0.2209,ns
+RQ4: PPO vs Matched DPO,D1 (Matched DPO),P1 (PPO-Dense),164,9,11,0.05,0.8231,0.8231,ns

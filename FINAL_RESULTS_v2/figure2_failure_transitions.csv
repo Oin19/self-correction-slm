@@ -1,0 +1,5 @@
+Initial_Status,To_AC,To_WA,To_RE,To_CE,To_TLE,Repair_Rate
+WA,3,44,1,1,0,6.1%
+RE,0,3,3,1,0,0.0%
+CE,0,1,1,1,0,0.0%
+TLE,0,0,0,0,0,0.0%

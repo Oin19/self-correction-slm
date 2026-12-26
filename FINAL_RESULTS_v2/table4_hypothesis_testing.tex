@@ -1,0 +1,16 @@
+% Table 4: Paired McNemar Hypothesis Tests with Holm-Bonferroni Correction
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Research Question} & \textbf{Comparison (Baseline vs. Treatment)} & \textbf{$b$} & \textbf{$c$} & \textbf{$\chi^2$} & \textbf{Holm $p$-val} & \textbf{Sig.} \\
+\midrule
+RQ1: Feedback vs Sampling & B1 (Repeated Sampling) $\rightarrow$ B2 (Base + Feedback) & 15 & 4 & 5.26 & 0.0871 & ns \\
+RQ2: Dense vs Binary Reward & P2 (PPO-Binary) $\rightarrow$ P1 (PPO-Dense) & 1 & 5 & 1.50 & 0.4413 & ns \\
+RQ3: RL vs SFT Baseline & S1 (SFT Baseline) $\rightarrow$ P1 (PPO-Dense) & 0 & 5 & 3.20 & 0.2209 & ns \\
+RQ4: PPO vs Matched DPO & D1 (Matched DPO) $\rightarrow$ P1 (PPO-Dense) & 9 & 11 & 0.05 & 0.8231 & ns \\
+\bottomrule
+\end{tabular}
+\caption{Paired McNemar tests with Edwards continuity correction on identical HumanEval benchmark instances ($K=3$). Family-wise error rate controlled via Holm-Bonferroni step-down at $\alpha=0.05$.}
+\label{tab:hypothesis_testing}
+\end{table*}

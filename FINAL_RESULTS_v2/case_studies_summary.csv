@@ -1,0 +1,6 @@
+Failure Category,Count,Percentage,Description
+SEMANTIC_RECOVERY,134,3.1%,Initial WA resolved to AC via execution feedback
+RUNTIME_RECOVERY,45,1.0%,Initial RE/CE resolved to AC via exception feedback
+REGRESSION,353,8.2%,Negative repair: edit broke previously passing tests
+FEEDBACK_MISINTERPRETATION,0,0.0%,Feedback misread: syntax corruption or code wipe
+RESISTANT_PLATEAU,3772,87.6%,Unresolved complex failure persisting across all turns

@@ -40,7 +40,7 @@ def classify_trajectory(record: Dict[str, Any]) -> str:
             return "SEMANTIC_RECOVERY"
         return "RESISTANT_PLATEAU"
 
-    statuses = [h.get("status", "") for h in history]
+    statuses = [(h.get("final_status") or h.get("status") or "") for h in history]
     t0_status = statuses[0] if statuses else ""
     is_solved = any(s == "AC" for s in statuses)
 
@@ -121,13 +121,13 @@ def generate_latex_case_study_block(
     t_last = history[-1] if len(history) > 1 else t0
 
     t0_code = _latex_clean_code(t0.get("code", ""))
-    t0_status = t0.get("status", "WA")
+    t0_status = t0.get("final_status") or t0.get("status", "WA")
     feedback = t0.get("feedback", "AssertionError: test failed") or "No feedback recorded"
     feedback = feedback[:200]  # truncate feedback
 
     final_turn = len(history)
     final_code = _latex_clean_code(t_last.get("code", ""))
-    final_status = t_last.get("status", "WA")
+    final_status = t_last.get("final_status") or t_last.get("status", "WA")
 
     category_title = category.replace("_", " ").title()
 

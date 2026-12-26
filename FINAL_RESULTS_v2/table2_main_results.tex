@@ -1,0 +1,24 @@
+% Table 2: Headline Full-Benchmark Results with 95% Bootstrap CIs
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Model / Arm} & \textbf{Dataset} & \textbf{Pass@1} & \textbf{CumSucc@3} & \textbf{CumSucc@5} & \textbf{CondRepair@3} & \textbf{CondRepair@5} & \textbf{Mean Turn} \\
+\midrule
+B1 (Repeated Sampling) & HUMANEVAL & 61.6\% & 72.0\% & 72.0\% & 27.0\% & 27.0\% & 2.53 \\
+B2 (Base + Feedback) & HUMANEVAL & 61.6\% & 65.2\% & 65.2\% & 9.5\% & 9.5\% & 2.00 \\
+Zero-Shot Base & HUMANEVAL & 66.5\% & 70.7\% & 73.2\% & 12.7\% & 20.0\% & 3.27 \\
+Zero-Shot Base & MBPP & 39.0\% & 41.0\% & 42.8\% & 3.3\% & 6.2\% & 3.32 \\
+S1 (SFT Baseline) & HUMANEVAL & 62.2\% & 62.8\% & 63.4\% & 1.6\% & 3.2\% & 3.00 \\
+S1 (SFT Baseline) & MBPP & 37.8\% & 40.8\% & 42.6\% & 4.8\% & 7.7\% & 3.21 \\
+P1 (PPO-Dense) & HUMANEVAL & 64.0\% & 65.9\% & 65.9\% & 5.1\% & 5.1\% & 2.00 \\
+P1 (PPO-Dense) & MBPP & 38.0\% & 40.8\% & 41.6\% & 4.5\% & 5.8\% & 2.83 \\
+P2 (PPO-Binary) & HUMANEVAL & 61.6\% & 63.4\% & 64.6\% & 4.8\% & 7.9\% & 3.20 \\
+P2 (PPO-Binary) & MBPP & 38.2\% & 41.0\% & 42.8\% & 4.5\% & 7.4\% & 3.26 \\
+D1 (Matched DPO) & HUMANEVAL & 61.6\% & 64.6\% & 64.6\% & 7.9\% & 7.9\% & 2.40 \\
+D1 (Matched DPO) & MBPP & 39.4\% & 42.4\% & 43.6\% & 5.0\% & 6.9\% & 3.00 \\
+\bottomrule
+\end{tabular}
+\caption{Main benchmark results on HumanEval and MBPP across all evaluation arms. Bracketed ranges in CSV indicate 95\% non-parametric bootstrap confidence intervals (1,000 resamples).}
+\label{tab:main_results}
+\end{table*}

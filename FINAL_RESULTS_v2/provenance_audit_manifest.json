@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-12-26T04:24:19Z",
+  "results_dir": "./results_v2",
+  "output_dir": "./FINAL_RESULTS_v2",
+  "model_arms": [
+    "B1 (Repeated Sampling)",
+    "F1 Status-Only (K=3)",
+    "B2 (Base + Feedback)",
+    "F3 Structured Summary (K=3)",
+    "Fake Feedback (K=3)",
+    "F2 Trajectory (K=7)",
+    "D1 (Matched DPO)",
+    "P2 (PPO-Binary)",
+    "P1 (PPO-Dense)",
+    "S1 (SFT Baseline)",
+    "Zero-Shot Base"
+  ],
+  "confidence_interval": 0.95,
+  "alpha_family_wise": 0.05,
+  "generated_artifacts": {
+    "table_1": {
+      "csv": "./FINAL_RESULTS_v2\\table1_protocol.csv",
+      "tex": "./FINAL_RESULTS_v2\\table1_protocol.tex",
+      "rows": 12
+    },
+    "table_2": {
+      "csv": "./FINAL_RESULTS_v2\\table2_main_results.csv",
+      "tex": "./FINAL_RESULTS_v2\\table2_main_results.tex",
+      "rows": 12
+    },
+    "table_3": {
+      "csv": "./FINAL_RESULTS_v2\\table3_feedback_ablation.csv",
+      "tex": "./FINAL_RESULTS_v2\\table3_feedback_ablation.tex",
+      "rows": 5
+    },
+    "table_4": {
+      "csv": "./FINAL_RESULTS_v2\\table4_hypothesis_testing.csv",
+      "tex": "./FINAL_RESULTS_v2\\table4_hypothesis_testing.tex",
+      "rows": 4
+    },
+    "figure_1": {
+      "csv": "./FINAL_RESULTS_v2\\figure1_repair_curves.csv",
+      "svg": "./FINAL_RESULTS_v2\\figure1_repair_curves.svg"
+    },
+    "figure_2": {
+      "csv": "./FINAL_RESULTS_v2\\figure2_failure_transitions.csv",
+      "svg": "./FINAL_RESULTS_v2\\figure2_failure_transitions.svg"
+    },
+    "figure_3": {
+      "csv": "./FINAL_RESULTS_v2\\figure3_efficiency_pareto.csv",
+      "svg": "./FINAL_RESULTS_v2\\figure3_efficiency_pareto.svg"
+    },
+    "natural_failures_count": 796
+  },
+  "elapsed_seconds": 10.226920366287231
+}

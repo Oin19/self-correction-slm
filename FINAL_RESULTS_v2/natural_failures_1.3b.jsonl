@@ -1,0 +1,796 @@
+{"problem_id": "HumanEval/1", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 4, "tokens": 139, "repaired_eventually": false}
+{"problem_id": "HumanEval/10", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 5, "tokens": 270, "repaired_eventually": false}
+{"problem_id": "HumanEval/26", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 131, "repaired_eventually": false}
+{"problem_id": "HumanEval/32", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 100, "tokens": 320, "repaired_eventually": false}
+{"problem_id": "HumanEval/36", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 8, "tokens": 103, "repaired_eventually": false}
+{"problem_id": "HumanEval/41", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 5, "tokens": 28, "repaired_eventually": false}
+{"problem_id": "HumanEval/42", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 35, "repaired_eventually": false}
+{"problem_id": "HumanEval/54", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 7, "tokens": 38, "repaired_eventually": true}
+{"problem_id": "HumanEval/64", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 5, "total_tests": 8, "tokens": 67, "repaired_eventually": false}
+{"problem_id": "HumanEval/65", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 5, "tokens": 52, "repaired_eventually": false}
+{"problem_id": "HumanEval/67", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 7, "tokens": 58, "repaired_eventually": true}
+{"problem_id": "HumanEval/69", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "RE", "passed_tests": 11, "total_tests": 25, "tokens": 72, "repaired_eventually": false}
+{"problem_id": "HumanEval/74", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 10, "total_tests": 11, "tokens": 94, "repaired_eventually": true}
+{"problem_id": "HumanEval/75", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 10, "tokens": 55, "repaired_eventually": false}
+{"problem_id": "HumanEval/76", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 9, "total_tests": 10, "tokens": 54, "repaired_eventually": false}
+{"problem_id": "HumanEval/78", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 7, "tokens": 141, "repaired_eventually": false}
+{"problem_id": "HumanEval/83", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 7, "tokens": 133, "repaired_eventually": false}
+{"problem_id": "HumanEval/84", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 7, "tokens": 18, "repaired_eventually": false}
+{"problem_id": "HumanEval/86", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 8, "tokens": 52, "repaired_eventually": true}
+{"problem_id": "HumanEval/89", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 8, "tokens": 122, "repaired_eventually": false}
+{"problem_id": "HumanEval/90", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 78, "repaired_eventually": false}
+{"problem_id": "HumanEval/91", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 7, "tokens": 131, "repaired_eventually": false}
+{"problem_id": "HumanEval/92", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 9, "total_tests": 10, "tokens": 72, "repaired_eventually": false}
+{"problem_id": "HumanEval/93", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 5, "tokens": 201, "repaired_eventually": false}
+{"problem_id": "HumanEval/95", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "RE", "passed_tests": 6, "total_tests": 7, "tokens": 77, "repaired_eventually": false}
+{"problem_id": "HumanEval/97", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 8, "tokens": 69, "repaired_eventually": false}
+{"problem_id": "HumanEval/100", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 6, "tokens": 70, "repaired_eventually": false}
+{"problem_id": "HumanEval/102", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 8, "tokens": 68, "repaired_eventually": false}
+{"problem_id": "HumanEval/103", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 12, "tokens": 52, "repaired_eventually": false}
+{"problem_id": "HumanEval/104", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 5, "tokens": 99, "repaired_eventually": false}
+{"problem_id": "HumanEval/108", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 8, "total_tests": 9, "tokens": 90, "repaired_eventually": false}
+{"problem_id": "HumanEval/109", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 5, "tokens": 65, "repaired_eventually": false}
+{"problem_id": "HumanEval/110", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 2, "tokens": 320, "repaired_eventually": false}
+{"problem_id": "HumanEval/111", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "RE", "passed_tests": 7, "total_tests": 8, "tokens": 86, "repaired_eventually": false}
+{"problem_id": "HumanEval/113", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 4, "tokens": 90, "repaired_eventually": false}
+{"problem_id": "HumanEval/115", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 2, "tokens": 320, "repaired_eventually": false}
+{"problem_id": "HumanEval/117", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 7, "tokens": 77, "repaired_eventually": false}
+{"problem_id": "HumanEval/119", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 12, "tokens": 142, "repaired_eventually": false}
+{"problem_id": "HumanEval/120", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 10, "total_tests": 11, "tokens": 24, "repaired_eventually": false}
+{"problem_id": "HumanEval/122", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 5, "tokens": 77, "repaired_eventually": false}
+{"problem_id": "HumanEval/126", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 12, "total_tests": 13, "tokens": 70, "repaired_eventually": false}
+{"problem_id": "HumanEval/127", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 140, "repaired_eventually": false}
+{"problem_id": "HumanEval/128", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 5, "total_tests": 10, "tokens": 78, "repaired_eventually": false}
+{"problem_id": "HumanEval/129", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 2, "tokens": 320, "repaired_eventually": false}
+{"problem_id": "HumanEval/130", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 2, "tokens": 320, "repaired_eventually": false}
+{"problem_id": "HumanEval/131", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 7, "tokens": 58, "repaired_eventually": false}
+{"problem_id": "HumanEval/132", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 10, "total_tests": 14, "tokens": 82, "repaired_eventually": false}
+{"problem_id": "HumanEval/133", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 10, "total_tests": 12, "tokens": 32, "repaired_eventually": false}
+{"problem_id": "HumanEval/134", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 9, "total_tests": 11, "tokens": 61, "repaired_eventually": false}
+{"problem_id": "HumanEval/137", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "RE", "passed_tests": 1, "total_tests": 9, "tokens": 113, "repaired_eventually": false}
+{"problem_id": "HumanEval/138", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 69, "repaired_eventually": false}
+{"problem_id": "HumanEval/140", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 5, "tokens": 48, "repaired_eventually": false}
+{"problem_id": "HumanEval/141", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 23, "total_tests": 26, "tokens": 140, "repaired_eventually": false}
+{"problem_id": "HumanEval/142", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 11, "tokens": 41, "repaired_eventually": false}
+{"problem_id": "HumanEval/144", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 13, "tokens": 64, "repaired_eventually": false}
+{"problem_id": "HumanEval/145", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "RE", "passed_tests": 4, "total_tests": 7, "tokens": 70, "repaired_eventually": false}
+{"problem_id": "HumanEval/148", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "RE", "passed_tests": 6, "total_tests": 7, "tokens": 145, "repaired_eventually": false}
+{"problem_id": "HumanEval/151", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 7, "tokens": 66, "repaired_eventually": true}
+{"problem_id": "HumanEval/153", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 9, "tokens": 320, "repaired_eventually": false}
+{"problem_id": "HumanEval/158", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 8, "total_tests": 10, "tokens": 89, "repaired_eventually": true}
+{"problem_id": "HumanEval/160", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 4, "tokens": 164, "repaired_eventually": false}
+{"problem_id": "HumanEval/161", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 90, "repaired_eventually": false}
+{"problem_id": "HumanEval/163", "benchmark": "humaneval", "model_arm": "B2 (Base + Feedback)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 5, "tokens": 143, "repaired_eventually": false}
+{"problem_id": "HumanEval/9", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 3, "total_tests": 4, "tokens": 75, "repaired_eventually": false}
+{"problem_id": "HumanEval/10", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 5, "tokens": 215, "repaired_eventually": false}
+{"problem_id": "HumanEval/20", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 5, "tokens": 129, "repaired_eventually": false}
+{"problem_id": "HumanEval/26", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 131, "repaired_eventually": false}
+{"problem_id": "HumanEval/32", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 100, "tokens": 312, "repaired_eventually": false}
+{"problem_id": "HumanEval/41", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 5, "tokens": 31, "repaired_eventually": false}
+{"problem_id": "HumanEval/54", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 7, "tokens": 38, "repaired_eventually": false}
+{"problem_id": "HumanEval/57", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 54, "repaired_eventually": false}
+{"problem_id": "HumanEval/64", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 70, "repaired_eventually": true}
+{"problem_id": "HumanEval/65", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 5, "tokens": 51, "repaired_eventually": false}
+{"problem_id": "HumanEval/69", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 20, "total_tests": 25, "tokens": 50, "repaired_eventually": false}
+{"problem_id": "HumanEval/74", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 10, "total_tests": 11, "tokens": 91, "repaired_eventually": true}
+{"problem_id": "HumanEval/75", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 10, "tokens": 55, "repaired_eventually": false}
+{"problem_id": "HumanEval/76", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 4, "total_tests": 10, "tokens": 51, "repaired_eventually": false}
+{"problem_id": "HumanEval/78", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 7, "tokens": 69, "repaired_eventually": false}
+{"problem_id": "HumanEval/83", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 7, "tokens": 176, "repaired_eventually": false}
+{"problem_id": "HumanEval/84", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 7, "tokens": 18, "repaired_eventually": false}
+{"problem_id": "HumanEval/86", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 36, "repaired_eventually": false}
+{"problem_id": "HumanEval/88", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 7, "total_tests": 9, "tokens": 65, "repaired_eventually": false}
+{"problem_id": "HumanEval/89", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 8, "tokens": 122, "repaired_eventually": false}
+{"problem_id": "HumanEval/90", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 106, "repaired_eventually": false}
+{"problem_id": "HumanEval/91", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 5, "total_tests": 7, "tokens": 54, "repaired_eventually": false}
+{"problem_id": "HumanEval/93", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 5, "tokens": 201, "repaired_eventually": false}
+{"problem_id": "HumanEval/95", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 6, "total_tests": 7, "tokens": 77, "repaired_eventually": false}
+{"problem_id": "HumanEval/97", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 8, "tokens": 102, "repaired_eventually": false}
+{"problem_id": "HumanEval/100", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 6, "tokens": 72, "repaired_eventually": false}
+{"problem_id": "HumanEval/102", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 8, "tokens": 68, "repaired_eventually": false}
+{"problem_id": "HumanEval/103", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 12, "tokens": 52, "repaired_eventually": false}
+{"problem_id": "HumanEval/104", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 5, "tokens": 58, "repaired_eventually": false}
+{"problem_id": "HumanEval/105", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 7, "tokens": 123, "repaired_eventually": false}
+{"problem_id": "HumanEval/108", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 5, "total_tests": 9, "tokens": 80, "repaired_eventually": false}
+{"problem_id": "HumanEval/109", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 5, "tokens": 65, "repaired_eventually": false}
+{"problem_id": "HumanEval/110", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 7, "tokens": 166, "repaired_eventually": false}
+{"problem_id": "HumanEval/113", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 4, "tokens": 100, "repaired_eventually": false}
+{"problem_id": "HumanEval/114", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 12, "tokens": 96, "repaired_eventually": false}
+{"problem_id": "HumanEval/115", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 2, "total_tests": 7, "tokens": 320, "repaired_eventually": false}
+{"problem_id": "HumanEval/117", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 7, "tokens": 75, "repaired_eventually": false}
+{"problem_id": "HumanEval/119", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 9, "total_tests": 12, "tokens": 141, "repaired_eventually": false}
+{"problem_id": "HumanEval/120", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 10, "total_tests": 11, "tokens": 24, "repaired_eventually": false}
+{"problem_id": "HumanEval/122", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 5, "tokens": 77, "repaired_eventually": false}
+{"problem_id": "HumanEval/126", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 9, "total_tests": 13, "tokens": 42, "repaired_eventually": false}
+{"problem_id": "HumanEval/127", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 140, "repaired_eventually": false}
+{"problem_id": "HumanEval/128", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 5, "total_tests": 10, "tokens": 54, "repaired_eventually": false}
+{"problem_id": "HumanEval/129", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 11, "tokens": 223, "repaired_eventually": false}
+{"problem_id": "HumanEval/130", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 2, "tokens": 320, "repaired_eventually": false}
+{"problem_id": "HumanEval/131", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 7, "tokens": 58, "repaired_eventually": false}
+{"problem_id": "HumanEval/132", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 10, "total_tests": 14, "tokens": 65, "repaired_eventually": false}
+{"problem_id": "HumanEval/133", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 10, "total_tests": 12, "tokens": 32, "repaired_eventually": false}
+{"problem_id": "HumanEval/134", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 8, "total_tests": 11, "tokens": 60, "repaired_eventually": false}
+{"problem_id": "HumanEval/137", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 1, "total_tests": 9, "tokens": 113, "repaired_eventually": false}
+{"problem_id": "HumanEval/138", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 69, "repaired_eventually": false}
+{"problem_id": "HumanEval/140", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 5, "tokens": 58, "repaired_eventually": false}
+{"problem_id": "HumanEval/141", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 23, "total_tests": 26, "tokens": 137, "repaired_eventually": false}
+{"problem_id": "HumanEval/142", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 11, "tokens": 42, "repaired_eventually": false}
+{"problem_id": "HumanEval/144", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 10, "total_tests": 13, "tokens": 67, "repaired_eventually": false}
+{"problem_id": "HumanEval/145", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 4, "total_tests": 7, "tokens": 70, "repaired_eventually": false}
+{"problem_id": "HumanEval/148", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 6, "total_tests": 7, "tokens": 145, "repaired_eventually": false}
+{"problem_id": "HumanEval/151", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 5, "total_tests": 7, "tokens": 74, "repaired_eventually": false}
+{"problem_id": "HumanEval/158", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 8, "total_tests": 10, "tokens": 54, "repaired_eventually": false}
+{"problem_id": "HumanEval/160", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 4, "tokens": 152, "repaired_eventually": false}
+{"problem_id": "HumanEval/161", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 66, "repaired_eventually": false}
+{"problem_id": "HumanEval/163", "benchmark": "humaneval", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 5, "tokens": 56, "repaired_eventually": false}
+{"problem_id": 11, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 72, "repaired_eventually": false}
+{"problem_id": 12, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 61, "repaired_eventually": false}
+{"problem_id": 13, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 78, "repaired_eventually": false}
+{"problem_id": 14, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 23, "repaired_eventually": false}
+{"problem_id": 15, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 79, "repaired_eventually": false}
+{"problem_id": 16, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 34, "repaired_eventually": false}
+{"problem_id": 20, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 42, "repaired_eventually": false}
+{"problem_id": 24, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 24, "repaired_eventually": false}
+{"problem_id": 25, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 130, "repaired_eventually": true}
+{"problem_id": 26, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 69, "repaired_eventually": false}
+{"problem_id": 31, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 91, "repaired_eventually": false}
+{"problem_id": 33, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 64, "repaired_eventually": false}
+{"problem_id": 35, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 148, "repaired_eventually": false}
+{"problem_id": 36, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 133, "repaired_eventually": false}
+{"problem_id": 37, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 27, "repaired_eventually": true}
+{"problem_id": 39, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 71, "repaired_eventually": false}
+{"problem_id": 42, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 141, "repaired_eventually": false}
+{"problem_id": 43, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 41, "repaired_eventually": false}
+{"problem_id": 44, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 37, "repaired_eventually": false}
+{"problem_id": 47, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 86, "repaired_eventually": false}
+{"problem_id": 48, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 118, "repaired_eventually": false}
+{"problem_id": 49, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 45, "repaired_eventually": false}
+{"problem_id": 50, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 33, "repaired_eventually": false}
+{"problem_id": 51, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 47, "repaired_eventually": false}
+{"problem_id": 53, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 54, "repaired_eventually": false}
+{"problem_id": 56, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 94, "repaired_eventually": false}
+{"problem_id": 57, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 56, "repaired_eventually": false}
+{"problem_id": 59, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 70, "repaired_eventually": false}
+{"problem_id": 60, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 157, "repaired_eventually": false}
+{"problem_id": 63, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 103, "repaired_eventually": false}
+{"problem_id": 65, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 67, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 76, "repaired_eventually": false}
+{"problem_id": 68, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 3, "tokens": 70, "repaired_eventually": true}
+{"problem_id": 69, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 20, "repaired_eventually": false}
+{"problem_id": 70, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 52, "repaired_eventually": false}
+{"problem_id": 71, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 134, "repaired_eventually": false}
+{"problem_id": 72, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 63, "repaired_eventually": false}
+{"problem_id": 73, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 33, "repaired_eventually": false}
+{"problem_id": 74, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 69, "repaired_eventually": false}
+{"problem_id": 75, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 76, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 21, "repaired_eventually": false}
+{"problem_id": 77, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 84, "repaired_eventually": false}
+{"problem_id": 78, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 79, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 40, "repaired_eventually": true}
+{"problem_id": 80, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 24, "repaired_eventually": false}
+{"problem_id": 81, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 46, "repaired_eventually": false}
+{"problem_id": 83, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 34, "repaired_eventually": false}
+{"problem_id": 84, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 74, "repaired_eventually": false}
+{"problem_id": 86, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 27, "repaired_eventually": false}
+{"problem_id": 87, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 46, "repaired_eventually": false}
+{"problem_id": 89, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 88, "repaired_eventually": false}
+{"problem_id": 91, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 26, "repaired_eventually": false}
+{"problem_id": 92, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 90, "repaired_eventually": false}
+{"problem_id": 94, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 36, "repaired_eventually": false}
+{"problem_id": 95, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 117, "repaired_eventually": false}
+{"problem_id": 100, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "TLE", "passed_tests": 0, "total_tests": 3, "tokens": 127, "repaired_eventually": true}
+{"problem_id": 101, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 31, "repaired_eventually": true}
+{"problem_id": 102, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 113, "repaired_eventually": true}
+{"problem_id": 103, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 49, "repaired_eventually": false}
+{"problem_id": 106, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 32, "repaired_eventually": false}
+{"problem_id": 107, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 53, "repaired_eventually": false}
+{"problem_id": 108, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 101, "repaired_eventually": true}
+{"problem_id": 109, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 23, "repaired_eventually": false}
+{"problem_id": 110, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 68, "repaired_eventually": false}
+{"problem_id": 111, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 3, "tokens": 24, "repaired_eventually": true}
+{"problem_id": 112, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 146, "repaired_eventually": false}
+{"problem_id": 114, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 78, "repaired_eventually": false}
+{"problem_id": 117, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 30, "repaired_eventually": false}
+{"problem_id": 118, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 20, "repaired_eventually": false}
+{"problem_id": 119, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 120, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 89, "repaired_eventually": false}
+{"problem_id": 121, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 135, "repaired_eventually": false}
+{"problem_id": 122, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 318, "repaired_eventually": false}
+{"problem_id": 123, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 166, "repaired_eventually": false}
+{"problem_id": 124, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 106, "repaired_eventually": false}
+{"problem_id": 125, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 302, "repaired_eventually": false}
+{"problem_id": 126, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 85, "repaired_eventually": false}
+{"problem_id": 128, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 30, "repaired_eventually": false}
+{"problem_id": 129, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 24, "repaired_eventually": false}
+{"problem_id": 130, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 43, "repaired_eventually": false}
+{"problem_id": 134, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 97, "repaired_eventually": false}
+{"problem_id": 135, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 23, "repaired_eventually": false}
+{"problem_id": 136, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 114, "repaired_eventually": false}
+{"problem_id": 137, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 22, "repaired_eventually": false}
+{"problem_id": 138, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 66, "repaired_eventually": false}
+{"problem_id": 139, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 40, "repaired_eventually": false}
+{"problem_id": 140, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 52, "repaired_eventually": false}
+{"problem_id": 141, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 183, "repaired_eventually": false}
+{"problem_id": 142, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 66, "repaired_eventually": false}
+{"problem_id": 143, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 42, "repaired_eventually": false}
+{"problem_id": 144, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 57, "repaired_eventually": false}
+{"problem_id": 146, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 31, "repaired_eventually": false}
+{"problem_id": 147, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 134, "repaired_eventually": false}
+{"problem_id": 148, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 140, "repaired_eventually": false}
+{"problem_id": 149, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 94, "repaired_eventually": true}
+{"problem_id": 150, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 27, "repaired_eventually": false}
+{"problem_id": 153, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 123, "repaired_eventually": false}
+{"problem_id": 154, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 71, "repaired_eventually": false}
+{"problem_id": 155, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 115, "repaired_eventually": false}
+{"problem_id": 156, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 32, "repaired_eventually": false}
+{"problem_id": 157, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 84, "repaired_eventually": false}
+{"problem_id": 158, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 88, "repaired_eventually": false}
+{"problem_id": 159, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 210, "repaired_eventually": false}
+{"problem_id": 160, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 59, "repaired_eventually": false}
+{"problem_id": 163, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 55, "repaired_eventually": false}
+{"problem_id": 165, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 100, "repaired_eventually": false}
+{"problem_id": 167, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 73, "repaired_eventually": false}
+{"problem_id": 177, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 149, "repaired_eventually": false}
+{"problem_id": 178, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 46, "repaired_eventually": false}
+{"problem_id": 179, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 102, "repaired_eventually": false}
+{"problem_id": 180, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 182, "repaired_eventually": false}
+{"problem_id": 182, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 122, "repaired_eventually": false}
+{"problem_id": 184, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 28, "repaired_eventually": false}
+{"problem_id": 185, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 129, "repaired_eventually": false}
+{"problem_id": 186, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 44, "repaired_eventually": false}
+{"problem_id": 187, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 271, "repaired_eventually": false}
+{"problem_id": 188, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 101, "repaired_eventually": false}
+{"problem_id": 189, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 116, "repaired_eventually": false}
+{"problem_id": 190, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 85, "repaired_eventually": false}
+{"problem_id": 191, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 55, "repaired_eventually": false}
+{"problem_id": 197, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 96, "repaired_eventually": true}
+{"problem_id": 198, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 137, "repaired_eventually": false}
+{"problem_id": 199, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 68, "repaired_eventually": false}
+{"problem_id": 202, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 53, "repaired_eventually": false}
+{"problem_id": 205, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 84, "repaired_eventually": false}
+{"problem_id": 206, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 39, "repaired_eventually": false}
+{"problem_id": 207, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 184, "repaired_eventually": false}
+{"problem_id": 209, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 152, "repaired_eventually": false}
+{"problem_id": 210, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 50, "repaired_eventually": false}
+{"problem_id": 211, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 76, "repaired_eventually": false}
+{"problem_id": 213, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 87, "repaired_eventually": false}
+{"problem_id": 214, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 27, "repaired_eventually": true}
+{"problem_id": 215, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 216, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 34, "repaired_eventually": false}
+{"problem_id": 217, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 57, "repaired_eventually": false}
+{"problem_id": 218, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 120, "repaired_eventually": false}
+{"problem_id": 219, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 86, "repaired_eventually": false}
+{"problem_id": 220, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 116, "repaired_eventually": false}
+{"problem_id": 225, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 147, "repaired_eventually": false}
+{"problem_id": 228, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 67, "repaired_eventually": false}
+{"problem_id": 229, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 104, "repaired_eventually": false}
+{"problem_id": 231, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 124, "repaired_eventually": true}
+{"problem_id": 233, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 235, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 68, "repaired_eventually": false}
+{"problem_id": 236, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 25, "repaired_eventually": false}
+{"problem_id": 237, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 127, "repaired_eventually": false}
+{"problem_id": 239, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 140, "repaired_eventually": false}
+{"problem_id": 240, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 30, "repaired_eventually": false}
+{"problem_id": 241, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 37, "repaired_eventually": false}
+{"problem_id": 243, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 85, "repaired_eventually": false}
+{"problem_id": 244, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 67, "repaired_eventually": false}
+{"problem_id": 245, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 164, "repaired_eventually": false}
+{"problem_id": 246, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 80, "repaired_eventually": false}
+{"problem_id": 248, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 30, "repaired_eventually": false}
+{"problem_id": 251, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 26, "repaired_eventually": false}
+{"problem_id": 252, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 69, "repaired_eventually": false}
+{"problem_id": 253, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 20, "repaired_eventually": false}
+{"problem_id": 254, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 56, "repaired_eventually": false}
+{"problem_id": 255, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 60, "repaired_eventually": false}
+{"problem_id": 259, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 41, "repaired_eventually": false}
+{"problem_id": 260, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 320, "repaired_eventually": false}
+{"problem_id": 262, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 31, "repaired_eventually": false}
+{"problem_id": 264, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 56, "repaired_eventually": false}
+{"problem_id": 265, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 38, "repaired_eventually": false}
+{"problem_id": 266, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 25, "repaired_eventually": false}
+{"problem_id": 268, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 54, "repaired_eventually": false}
+{"problem_id": 272, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 23, "repaired_eventually": false}
+{"problem_id": 275, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 52, "repaired_eventually": false}
+{"problem_id": 276, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 139, "repaired_eventually": false}
+{"problem_id": 277, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 34, "repaired_eventually": true}
+{"problem_id": 278, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 62, "repaired_eventually": false}
+{"problem_id": 279, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 105, "repaired_eventually": false}
+{"problem_id": 280, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 48, "repaired_eventually": false}
+{"problem_id": 285, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 47, "repaired_eventually": false}
+{"problem_id": 286, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 121, "repaired_eventually": false}
+{"problem_id": 288, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 57, "repaired_eventually": false}
+{"problem_id": 289, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 258, "repaired_eventually": false}
+{"problem_id": 290, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 107, "repaired_eventually": false}
+{"problem_id": 292, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 294, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 20, "repaired_eventually": false}
+{"problem_id": 295, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 47, "repaired_eventually": false}
+{"problem_id": 298, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 123, "repaired_eventually": false}
+{"problem_id": 299, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 29, "repaired_eventually": false}
+{"problem_id": 300, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 301, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 2, "total_tests": 3, "tokens": 47, "repaired_eventually": false}
+{"problem_id": 302, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 41, "repaired_eventually": false}
+{"problem_id": 303, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 21, "repaired_eventually": false}
+{"problem_id": 304, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 136, "repaired_eventually": false}
+{"problem_id": 305, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 31, "repaired_eventually": false}
+{"problem_id": 306, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 175, "repaired_eventually": false}
+{"problem_id": 307, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 30, "repaired_eventually": false}
+{"problem_id": 308, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 140, "repaired_eventually": false}
+{"problem_id": 310, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 23, "repaired_eventually": false}
+{"problem_id": 311, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 27, "repaired_eventually": false}
+{"problem_id": 312, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 128, "repaired_eventually": false}
+{"problem_id": 313, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 33, "repaired_eventually": false}
+{"problem_id": 314, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 311, "repaired_eventually": false}
+{"problem_id": 315, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 145, "repaired_eventually": false}
+{"problem_id": 317, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 66, "repaired_eventually": false}
+{"problem_id": 318, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 169, "repaired_eventually": false}
+{"problem_id": 320, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 72, "repaired_eventually": false}
+{"problem_id": 321, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 39, "repaired_eventually": false}
+{"problem_id": 323, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 97, "repaired_eventually": false}
+{"problem_id": 324, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 46, "repaired_eventually": false}
+{"problem_id": 326, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 49, "repaired_eventually": false}
+{"problem_id": 328, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 37, "repaired_eventually": false}
+{"problem_id": 331, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 42, "repaired_eventually": false}
+{"problem_id": 336, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 55, "repaired_eventually": true}
+{"problem_id": 337, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 82, "repaired_eventually": false}
+{"problem_id": 339, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 23, "repaired_eventually": false}
+{"problem_id": 340, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 35, "repaired_eventually": true}
+{"problem_id": 342, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 77, "repaired_eventually": false}
+{"problem_id": 343, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 52, "repaired_eventually": false}
+{"problem_id": 346, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 41, "repaired_eventually": false}
+{"problem_id": 347, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 21, "repaired_eventually": false}
+{"problem_id": 348, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 123, "repaired_eventually": false}
+{"problem_id": 349, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 37, "repaired_eventually": false}
+{"problem_id": 350, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 47, "repaired_eventually": false}
+{"problem_id": 351, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 46, "repaired_eventually": false}
+{"problem_id": 355, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 254, "repaired_eventually": false}
+{"problem_id": 357, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 22, "repaired_eventually": false}
+{"problem_id": 358, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 71, "repaired_eventually": false}
+{"problem_id": 359, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 162, "repaired_eventually": false}
+{"problem_id": 360, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 101, "repaired_eventually": false}
+{"problem_id": 362, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 41, "repaired_eventually": true}
+{"problem_id": 363, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 32, "repaired_eventually": false}
+{"problem_id": 364, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 119, "repaired_eventually": false}
+{"problem_id": 367, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 154, "repaired_eventually": false}
+{"problem_id": 369, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 38, "repaired_eventually": false}
+{"problem_id": 370, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 30, "repaired_eventually": false}
+{"problem_id": 371, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 156, "repaired_eventually": false}
+{"problem_id": 374, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 123, "repaired_eventually": false}
+{"problem_id": 375, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 23, "repaired_eventually": false}
+{"problem_id": 376, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 128, "repaired_eventually": false}
+{"problem_id": 380, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 32, "repaired_eventually": false}
+{"problem_id": 382, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 109, "repaired_eventually": false}
+{"problem_id": 383, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 106, "repaired_eventually": false}
+{"problem_id": 384, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 55, "repaired_eventually": false}
+{"problem_id": 385, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 142, "repaired_eventually": false}
+{"problem_id": 386, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 198, "repaired_eventually": false}
+{"problem_id": 387, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 80, "repaired_eventually": false}
+{"problem_id": 388, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 68, "repaired_eventually": false}
+{"problem_id": 390, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 27, "repaired_eventually": false}
+{"problem_id": 391, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 49, "repaired_eventually": false}
+{"problem_id": 392, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 135, "repaired_eventually": false}
+{"problem_id": 393, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 33, "repaired_eventually": false}
+{"problem_id": 396, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 67, "repaired_eventually": false}
+{"problem_id": 398, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "TLE", "passed_tests": 0, "total_tests": 3, "tokens": 75, "repaired_eventually": false}
+{"problem_id": 400, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 78, "repaired_eventually": false}
+{"problem_id": 401, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 286, "repaired_eventually": true}
+{"problem_id": 402, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 107, "repaired_eventually": false}
+{"problem_id": 406, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 39, "repaired_eventually": false}
+{"problem_id": 407, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 143, "repaired_eventually": false}
+{"problem_id": 408, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 141, "repaired_eventually": false}
+{"problem_id": 410, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 20, "repaired_eventually": true}
+{"problem_id": 411, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 153, "repaired_eventually": false}
+{"problem_id": 415, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 268, "repaired_eventually": false}
+{"problem_id": 416, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 78, "repaired_eventually": false}
+{"problem_id": 417, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 57, "repaired_eventually": false}
+{"problem_id": 418, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 110, "repaired_eventually": false}
+{"problem_id": 419, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 39, "repaired_eventually": false}
+{"problem_id": 421, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 28, "repaired_eventually": false}
+{"problem_id": 423, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 216, "repaired_eventually": false}
+{"problem_id": 424, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 32, "repaired_eventually": false}
+{"problem_id": 425, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 47, "repaired_eventually": false}
+{"problem_id": 430, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 146, "repaired_eventually": false}
+{"problem_id": 431, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 39, "repaired_eventually": false}
+{"problem_id": 432, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 35, "repaired_eventually": false}
+{"problem_id": 433, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 36, "repaired_eventually": false}
+{"problem_id": 434, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 52, "repaired_eventually": false}
+{"problem_id": 436, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 33, "repaired_eventually": false}
+{"problem_id": 437, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 33, "repaired_eventually": false}
+{"problem_id": 438, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 77, "repaired_eventually": false}
+{"problem_id": 440, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 84, "repaired_eventually": false}
+{"problem_id": 442, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 41, "repaired_eventually": false}
+{"problem_id": 443, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 45, "repaired_eventually": false}
+{"problem_id": 444, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 31, "repaired_eventually": false}
+{"problem_id": 445, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 69, "repaired_eventually": false}
+{"problem_id": 446, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 79, "repaired_eventually": false}
+{"problem_id": 448, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 40, "repaired_eventually": false}
+{"problem_id": 449, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 116, "repaired_eventually": false}
+{"problem_id": 450, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 28, "repaired_eventually": false}
+{"problem_id": 452, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 46, "repaired_eventually": false}
+{"problem_id": 454, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 46, "repaired_eventually": false}
+{"problem_id": 457, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 112, "repaired_eventually": false}
+{"problem_id": 461, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 43, "repaired_eventually": false}
+{"problem_id": 462, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 76, "repaired_eventually": false}
+{"problem_id": 466, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 66, "repaired_eventually": true}
+{"problem_id": 467, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 144, "repaired_eventually": false}
+{"problem_id": 468, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 222, "repaired_eventually": false}
+{"problem_id": 472, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 57, "repaired_eventually": false}
+{"problem_id": 473, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 99, "repaired_eventually": false}
+{"problem_id": 475, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 90, "repaired_eventually": false}
+{"problem_id": 478, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 55, "repaired_eventually": true}
+{"problem_id": 480, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 3, "tokens": 320, "repaired_eventually": true}
+{"problem_id": 482, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 42, "repaired_eventually": false}
+{"problem_id": 483, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 94, "repaired_eventually": false}
+{"problem_id": 484, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 96, "repaired_eventually": false}
+{"problem_id": 485, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 99, "repaired_eventually": false}
+{"problem_id": 488, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 41, "repaired_eventually": false}
+{"problem_id": 490, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 93, "repaired_eventually": false}
+{"problem_id": 493, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 125, "repaired_eventually": false}
+{"problem_id": 494, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 44, "repaired_eventually": false}
+{"problem_id": 496, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 82, "repaired_eventually": true}
+{"problem_id": 497, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 47, "repaired_eventually": false}
+{"problem_id": 500, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 23, "repaired_eventually": false}
+{"problem_id": 501, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 132, "repaired_eventually": false}
+{"problem_id": 505, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 21, "repaired_eventually": true}
+{"problem_id": 506, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 65, "repaired_eventually": false}
+{"problem_id": 508, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 70, "repaired_eventually": false}
+{"problem_id": 510, "benchmark": "mbpp", "model_arm": "S1 (SFT Baseline)", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 90, "repaired_eventually": false}
+{"problem_id": "HumanEval/9", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 3, "total_tests": 4, "tokens": 97, "repaired_eventually": true}
+{"problem_id": "HumanEval/10", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 5, "tokens": 212, "repaired_eventually": true}
+{"problem_id": "HumanEval/11", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 91, "repaired_eventually": true}
+{"problem_id": "HumanEval/26", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 76, "repaired_eventually": false}
+{"problem_id": "HumanEval/32", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 2, "tokens": 320, "repaired_eventually": false}
+{"problem_id": "HumanEval/39", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "TLE", "passed_tests": 0, "total_tests": 2, "tokens": 250, "repaired_eventually": false}
+{"problem_id": "HumanEval/54", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 7, "tokens": 38, "repaired_eventually": false}
+{"problem_id": "HumanEval/55", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 5, "tokens": 93, "repaired_eventually": true}
+{"problem_id": "HumanEval/57", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 99, "repaired_eventually": true}
+{"problem_id": "HumanEval/64", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 69, "repaired_eventually": true}
+{"problem_id": "HumanEval/65", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 5, "tokens": 101, "repaired_eventually": false}
+{"problem_id": "HumanEval/67", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 7, "tokens": 110, "repaired_eventually": false}
+{"problem_id": "HumanEval/75", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 10, "tokens": 185, "repaired_eventually": false}
+{"problem_id": "HumanEval/76", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 9, "total_tests": 10, "tokens": 41, "repaired_eventually": false}
+{"problem_id": "HumanEval/78", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 7, "tokens": 141, "repaired_eventually": false}
+{"problem_id": "HumanEval/84", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 7, "tokens": 18, "repaired_eventually": false}
+{"problem_id": "HumanEval/88", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 3, "total_tests": 9, "tokens": 77, "repaired_eventually": false}
+{"problem_id": "HumanEval/89", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 8, "tokens": 122, "repaired_eventually": false}
+{"problem_id": "HumanEval/90", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 8, "tokens": 91, "repaired_eventually": true}
+{"problem_id": "HumanEval/91", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 7, "tokens": 58, "repaired_eventually": false}
+{"problem_id": "HumanEval/93", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 5, "tokens": 121, "repaired_eventually": false}
+{"problem_id": "HumanEval/94", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 2, "tokens": 134, "repaired_eventually": true}
+{"problem_id": "HumanEval/95", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 6, "total_tests": 7, "tokens": 79, "repaired_eventually": false}
+{"problem_id": "HumanEval/97", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 8, "tokens": 51, "repaired_eventually": false}
+{"problem_id": "HumanEval/100", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "TLE", "passed_tests": 0, "total_tests": 2, "tokens": 51, "repaired_eventually": false}
+{"problem_id": "HumanEval/104", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 5, "tokens": 58, "repaired_eventually": true}
+{"problem_id": "HumanEval/108", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 5, "total_tests": 9, "tokens": 69, "repaired_eventually": false}
+{"problem_id": "HumanEval/110", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 7, "tokens": 102, "repaired_eventually": false}
+{"problem_id": "HumanEval/113", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 4, "tokens": 98, "repaired_eventually": false}
+{"problem_id": "HumanEval/114", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 12, "tokens": 98, "repaired_eventually": true}
+{"problem_id": "HumanEval/117", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 7, "tokens": 142, "repaired_eventually": false}
+{"problem_id": "HumanEval/118", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 13, "total_tests": 14, "tokens": 91, "repaired_eventually": false}
+{"problem_id": "HumanEval/119", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 9, "total_tests": 12, "tokens": 94, "repaired_eventually": false}
+{"problem_id": "HumanEval/120", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 11, "tokens": 25, "repaired_eventually": false}
+{"problem_id": "HumanEval/122", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 5, "tokens": 42, "repaired_eventually": false}
+{"problem_id": "HumanEval/126", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 12, "total_tests": 13, "tokens": 70, "repaired_eventually": false}
+{"problem_id": "HumanEval/128", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 5, "total_tests": 10, "tokens": 47, "repaired_eventually": false}
+{"problem_id": "HumanEval/129", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 11, "tokens": 290, "repaired_eventually": false}
+{"problem_id": "HumanEval/130", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 10, "tokens": 124, "repaired_eventually": false}
+{"problem_id": "HumanEval/131", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 7, "tokens": 61, "repaired_eventually": false}
+{"problem_id": "HumanEval/132", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 10, "total_tests": 14, "tokens": 146, "repaired_eventually": false}
+{"problem_id": "HumanEval/133", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 10, "total_tests": 12, "tokens": 32, "repaired_eventually": false}
+{"problem_id": "HumanEval/134", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 9, "total_tests": 11, "tokens": 61, "repaired_eventually": false}
+{"problem_id": "HumanEval/135", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 5, "tokens": 51, "repaired_eventually": false}
+{"problem_id": "HumanEval/137", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 1, "total_tests": 9, "tokens": 113, "repaired_eventually": false}
+{"problem_id": "HumanEval/138", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 8, "tokens": 66, "repaired_eventually": false}
+{"problem_id": "HumanEval/140", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 5, "tokens": 48, "repaired_eventually": false}
+{"problem_id": "HumanEval/141", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 20, "total_tests": 26, "tokens": 91, "repaired_eventually": false}
+{"problem_id": "HumanEval/142", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 6, "total_tests": 11, "tokens": 52, "repaired_eventually": false}
+{"problem_id": "HumanEval/144", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 10, "total_tests": 13, "tokens": 68, "repaired_eventually": false}
+{"problem_id": "HumanEval/145", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 4, "total_tests": 7, "tokens": 52, "repaired_eventually": false}
+{"problem_id": "HumanEval/151", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 5, "total_tests": 7, "tokens": 74, "repaired_eventually": false}
+{"problem_id": "HumanEval/158", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 8, "total_tests": 10, "tokens": 89, "repaired_eventually": true}
+{"problem_id": "HumanEval/160", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 3, "total_tests": 4, "tokens": 152, "repaired_eventually": false}
+{"problem_id": "HumanEval/163", "benchmark": "humaneval", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 5, "tokens": 88, "repaired_eventually": false}
+{"problem_id": 11, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 88, "repaired_eventually": false}
+{"problem_id": 12, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 67, "repaired_eventually": true}
+{"problem_id": 13, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 44, "repaired_eventually": false}
+{"problem_id": 14, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 40, "repaired_eventually": false}
+{"problem_id": 15, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 38, "repaired_eventually": false}
+{"problem_id": 16, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 55, "repaired_eventually": false}
+{"problem_id": 20, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 53, "repaired_eventually": false}
+{"problem_id": 22, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 52, "repaired_eventually": false}
+{"problem_id": 23, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 45, "repaired_eventually": false}
+{"problem_id": 26, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 71, "repaired_eventually": false}
+{"problem_id": 31, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 89, "repaired_eventually": false}
+{"problem_id": 33, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 68, "repaired_eventually": false}
+{"problem_id": 34, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 117, "repaired_eventually": false}
+{"problem_id": 35, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 108, "repaired_eventually": true}
+{"problem_id": 36, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 320, "repaired_eventually": false}
+{"problem_id": 37, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 104, "repaired_eventually": true}
+{"problem_id": 39, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 201, "repaired_eventually": false}
+{"problem_id": 43, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 54, "repaired_eventually": false}
+{"problem_id": 44, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 24, "repaired_eventually": false}
+{"problem_id": 47, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 112, "repaired_eventually": false}
+{"problem_id": 48, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 82, "repaired_eventually": false}
+{"problem_id": 49, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 45, "repaired_eventually": false}
+{"problem_id": 50, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 33, "repaired_eventually": false}
+{"problem_id": 51, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 64, "repaired_eventually": false}
+{"problem_id": 53, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 54, "repaired_eventually": false}
+{"problem_id": 55, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 26, "repaired_eventually": true}
+{"problem_id": 56, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 115, "repaired_eventually": true}
+{"problem_id": 59, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 229, "repaired_eventually": false}
+{"problem_id": 60, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 168, "repaired_eventually": false}
+{"problem_id": 63, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 116, "repaired_eventually": true}
+{"problem_id": 65, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 67, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 89, "repaired_eventually": false}
+{"problem_id": 69, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 20, "repaired_eventually": false}
+{"problem_id": 70, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 72, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "TLE", "passed_tests": 0, "total_tests": 3, "tokens": 122, "repaired_eventually": false}
+{"problem_id": 73, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 69, "repaired_eventually": false}
+{"problem_id": 74, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 120, "repaired_eventually": false}
+{"problem_id": 75, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 76, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 77, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 84, "repaired_eventually": false}
+{"problem_id": 78, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 79, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 40, "repaired_eventually": true}
+{"problem_id": 80, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 24, "repaired_eventually": false}
+{"problem_id": 81, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 100, "repaired_eventually": false}
+{"problem_id": 83, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 34, "repaired_eventually": false}
+{"problem_id": 84, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 94, "repaired_eventually": false}
+{"problem_id": 86, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 102, "repaired_eventually": false}
+{"problem_id": 87, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 46, "repaired_eventually": false}
+{"problem_id": 89, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 171, "repaired_eventually": false}
+{"problem_id": 91, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 68, "repaired_eventually": false}
+{"problem_id": 92, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 154, "repaired_eventually": false}
+{"problem_id": 94, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 91, "repaired_eventually": false}
+{"problem_id": 95, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 108, "repaired_eventually": false}
+{"problem_id": 101, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 31, "repaired_eventually": false}
+{"problem_id": 103, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 187, "repaired_eventually": false}
+{"problem_id": 106, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 81, "repaired_eventually": false}
+{"problem_id": 107, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 73, "repaired_eventually": false}
+{"problem_id": 108, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 96, "repaired_eventually": false}
+{"problem_id": 109, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 164, "repaired_eventually": false}
+{"problem_id": 110, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 52, "repaired_eventually": false}
+{"problem_id": 111, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 71, "repaired_eventually": false}
+{"problem_id": 112, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 55, "repaired_eventually": false}
+{"problem_id": 114, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 78, "repaired_eventually": false}
+{"problem_id": 115, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 27, "repaired_eventually": false}
+{"problem_id": 117, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 30, "repaired_eventually": false}
+{"problem_id": 118, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 20, "repaired_eventually": true}
+{"problem_id": 119, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 53, "repaired_eventually": false}
+{"problem_id": 120, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 97, "repaired_eventually": false}
+{"problem_id": 121, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 135, "repaired_eventually": false}
+{"problem_id": 122, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "TLE", "passed_tests": 0, "total_tests": 3, "tokens": 138, "repaired_eventually": false}
+{"problem_id": 123, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 157, "repaired_eventually": false}
+{"problem_id": 124, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 83, "repaired_eventually": false}
+{"problem_id": 125, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 152, "repaired_eventually": false}
+{"problem_id": 126, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 85, "repaired_eventually": false}
+{"problem_id": 129, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 3, "tokens": 320, "repaired_eventually": false}
+{"problem_id": 130, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 45, "repaired_eventually": false}
+{"problem_id": 134, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 62, "repaired_eventually": false}
+{"problem_id": 135, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 102, "repaired_eventually": false}
+{"problem_id": 136, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 159, "repaired_eventually": false}
+{"problem_id": 137, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 22, "repaired_eventually": false}
+{"problem_id": 138, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 62, "repaired_eventually": false}
+{"problem_id": 139, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 48, "repaired_eventually": false}
+{"problem_id": 140, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 55, "repaired_eventually": false}
+{"problem_id": 142, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 66, "repaired_eventually": false}
+{"problem_id": 143, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 42, "repaired_eventually": false}
+{"problem_id": 146, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 31, "repaired_eventually": false}
+{"problem_id": 147, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 90, "repaired_eventually": false}
+{"problem_id": 148, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 208, "repaired_eventually": false}
+{"problem_id": 149, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 162, "repaired_eventually": true}
+{"problem_id": 150, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 27, "repaired_eventually": false}
+{"problem_id": 153, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 252, "repaired_eventually": false}
+{"problem_id": 154, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 54, "repaired_eventually": false}
+{"problem_id": 155, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 106, "repaired_eventually": false}
+{"problem_id": 156, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 32, "repaired_eventually": false}
+{"problem_id": 157, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 104, "repaired_eventually": false}
+{"problem_id": 158, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 138, "repaired_eventually": false}
+{"problem_id": 159, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 199, "repaired_eventually": false}
+{"problem_id": 160, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 55, "repaired_eventually": false}
+{"problem_id": 163, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 60, "repaired_eventually": false}
+{"problem_id": 164, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 91, "repaired_eventually": false}
+{"problem_id": 165, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 75, "repaired_eventually": false}
+{"problem_id": 177, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 137, "repaired_eventually": false}
+{"problem_id": 178, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 46, "repaired_eventually": false}
+{"problem_id": 179, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 129, "repaired_eventually": false}
+{"problem_id": 180, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 199, "repaired_eventually": false}
+{"problem_id": 182, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 125, "repaired_eventually": false}
+{"problem_id": 184, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 30, "repaired_eventually": false}
+{"problem_id": 185, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 188, "repaired_eventually": false}
+{"problem_id": 186, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 113, "repaired_eventually": false}
+{"problem_id": 187, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 271, "repaired_eventually": false}
+{"problem_id": 188, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 116, "repaired_eventually": false}
+{"problem_id": 189, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 161, "repaired_eventually": false}
+{"problem_id": 190, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 85, "repaired_eventually": false}
+{"problem_id": 191, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 3, "tokens": 320, "repaired_eventually": false}
+{"problem_id": 197, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 156, "repaired_eventually": false}
+{"problem_id": 198, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 95, "repaired_eventually": false}
+{"problem_id": 199, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 91, "repaired_eventually": true}
+{"problem_id": 202, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 66, "repaired_eventually": false}
+{"problem_id": 205, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 84, "repaired_eventually": false}
+{"problem_id": 206, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 78, "repaired_eventually": false}
+{"problem_id": 207, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 189, "repaired_eventually": false}
+{"problem_id": 209, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 65, "repaired_eventually": false}
+{"problem_id": 210, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 60, "repaired_eventually": false}
+{"problem_id": 211, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 76, "repaired_eventually": false}
+{"problem_id": 213, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 90, "repaired_eventually": false}
+{"problem_id": 214, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 27, "repaired_eventually": true}
+{"problem_id": 215, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 67, "repaired_eventually": false}
+{"problem_id": 216, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 34, "repaired_eventually": false}
+{"problem_id": 217, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 60, "repaired_eventually": false}
+{"problem_id": 218, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 111, "repaired_eventually": false}
+{"problem_id": 219, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 129, "repaired_eventually": false}
+{"problem_id": 220, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 77, "repaired_eventually": false}
+{"problem_id": 225, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 205, "repaired_eventually": false}
+{"problem_id": 228, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 69, "repaired_eventually": false}
+{"problem_id": 229, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 52, "repaired_eventually": false}
+{"problem_id": 231, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 88, "repaired_eventually": false}
+{"problem_id": 233, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 235, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 174, "repaired_eventually": false}
+{"problem_id": 236, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 166, "repaired_eventually": false}
+{"problem_id": 237, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 125, "repaired_eventually": false}
+{"problem_id": 239, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 111, "repaired_eventually": false}
+{"problem_id": 240, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 30, "repaired_eventually": false}
+{"problem_id": 241, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 37, "repaired_eventually": false}
+{"problem_id": 243, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 134, "repaired_eventually": false}
+{"problem_id": 245, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 119, "repaired_eventually": false}
+{"problem_id": 246, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 67, "repaired_eventually": false}
+{"problem_id": 248, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 50, "repaired_eventually": false}
+{"problem_id": 251, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 25, "repaired_eventually": false}
+{"problem_id": 252, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 89, "repaired_eventually": false}
+{"problem_id": 254, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 56, "repaired_eventually": false}
+{"problem_id": 255, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 79, "repaired_eventually": false}
+{"problem_id": 259, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 128, "repaired_eventually": false}
+{"problem_id": 260, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 98, "repaired_eventually": false}
+{"problem_id": 262, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 31, "repaired_eventually": false}
+{"problem_id": 264, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 56, "repaired_eventually": false}
+{"problem_id": 265, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 38, "repaired_eventually": false}
+{"problem_id": 266, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 25, "repaired_eventually": false}
+{"problem_id": 268, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 144, "repaired_eventually": false}
+{"problem_id": 272, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 35, "repaired_eventually": false}
+{"problem_id": 274, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 3, "tokens": 150, "repaired_eventually": false}
+{"problem_id": 275, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 31, "repaired_eventually": false}
+{"problem_id": 276, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 73, "repaired_eventually": false}
+{"problem_id": 278, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 105, "repaired_eventually": true}
+{"problem_id": 279, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 96, "repaired_eventually": false}
+{"problem_id": 280, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 48, "repaired_eventually": false}
+{"problem_id": 283, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 102, "repaired_eventually": false}
+{"problem_id": 285, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 56, "repaired_eventually": false}
+{"problem_id": 286, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 282, "repaired_eventually": false}
+{"problem_id": 288, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 57, "repaired_eventually": false}
+{"problem_id": 289, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 204, "repaired_eventually": false}
+{"problem_id": 290, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 37, "repaired_eventually": false}
+{"problem_id": 292, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 59, "repaired_eventually": false}
+{"problem_id": 294, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 20, "repaired_eventually": false}
+{"problem_id": 295, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 47, "repaired_eventually": false}
+{"problem_id": 298, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 147, "repaired_eventually": false}
+{"problem_id": 299, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 29, "repaired_eventually": false}
+{"problem_id": 300, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 82, "repaired_eventually": false}
+{"problem_id": 301, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 2, "total_tests": 3, "tokens": 51, "repaired_eventually": false}
+{"problem_id": 302, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 113, "repaired_eventually": false}
+{"problem_id": 303, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 136, "repaired_eventually": false}
+{"problem_id": 304, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 88, "repaired_eventually": false}
+{"problem_id": 305, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 31, "repaired_eventually": false}
+{"problem_id": 306, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 173, "repaired_eventually": false}
+{"problem_id": 307, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 30, "repaired_eventually": false}
+{"problem_id": 308, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 122, "repaired_eventually": false}
+{"problem_id": 310, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 23, "repaired_eventually": false}
+{"problem_id": 311, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 105, "repaired_eventually": false}
+{"problem_id": 312, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 79, "repaired_eventually": false}
+{"problem_id": 313, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 33, "repaired_eventually": false}
+{"problem_id": 314, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 3, "tokens": 320, "repaired_eventually": false}
+{"problem_id": 315, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 135, "repaired_eventually": false}
+{"problem_id": 317, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 72, "repaired_eventually": false}
+{"problem_id": 318, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 179, "repaired_eventually": false}
+{"problem_id": 320, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 74, "repaired_eventually": false}
+{"problem_id": 321, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 197, "repaired_eventually": false}
+{"problem_id": 323, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 114, "repaired_eventually": false}
+{"problem_id": 324, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 99, "repaired_eventually": false}
+{"problem_id": 325, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 120, "repaired_eventually": false}
+{"problem_id": 326, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 115, "repaired_eventually": false}
+{"problem_id": 327, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 102, "repaired_eventually": false}
+{"problem_id": 328, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 85, "repaired_eventually": false}
+{"problem_id": 331, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 42, "repaired_eventually": false}
+{"problem_id": 336, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 233, "repaired_eventually": true}
+{"problem_id": 337, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 81, "repaired_eventually": false}
+{"problem_id": 339, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 124, "repaired_eventually": false}
+{"problem_id": 340, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 35, "repaired_eventually": false}
+{"problem_id": 342, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 78, "repaired_eventually": false}
+{"problem_id": 343, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 52, "repaired_eventually": false}
+{"problem_id": 344, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 110, "repaired_eventually": false}
+{"problem_id": 346, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 108, "repaired_eventually": false}
+{"problem_id": 347, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 348, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 123, "repaired_eventually": false}
+{"problem_id": 349, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 36, "repaired_eventually": false}
+{"problem_id": 350, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 47, "repaired_eventually": false}
+{"problem_id": 351, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 46, "repaired_eventually": false}
+{"problem_id": 355, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 153, "repaired_eventually": false}
+{"problem_id": 357, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 22, "repaired_eventually": true}
+{"problem_id": 359, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 174, "repaired_eventually": false}
+{"problem_id": 360, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 145, "repaired_eventually": false}
+{"problem_id": 362, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 220, "repaired_eventually": false}
+{"problem_id": 363, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 96, "repaired_eventually": false}
+{"problem_id": 364, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 236, "repaired_eventually": false}
+{"problem_id": 367, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 154, "repaired_eventually": false}
+{"problem_id": 369, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 39, "repaired_eventually": false}
+{"problem_id": 370, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 62, "repaired_eventually": false}
+{"problem_id": 371, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 86, "repaired_eventually": false}
+{"problem_id": 374, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 123, "repaired_eventually": false}
+{"problem_id": 375, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 23, "repaired_eventually": false}
+{"problem_id": 376, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 208, "repaired_eventually": false}
+{"problem_id": 380, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 32, "repaired_eventually": false}
+{"problem_id": 382, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 114, "repaired_eventually": false}
+{"problem_id": 383, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 106, "repaired_eventually": false}
+{"problem_id": 384, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 57, "repaired_eventually": false}
+{"problem_id": 385, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 78, "repaired_eventually": false}
+{"problem_id": 386, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 174, "repaired_eventually": false}
+{"problem_id": 387, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 76, "repaired_eventually": false}
+{"problem_id": 388, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 67, "repaired_eventually": false}
+{"problem_id": 390, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 27, "repaired_eventually": false}
+{"problem_id": 391, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 114, "repaired_eventually": false}
+{"problem_id": 392, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 143, "repaired_eventually": true}
+{"problem_id": 393, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 33, "repaired_eventually": false}
+{"problem_id": 396, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 71, "repaired_eventually": false}
+{"problem_id": 398, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 39, "repaired_eventually": false}
+{"problem_id": 400, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 78, "repaired_eventually": false}
+{"problem_id": 401, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "CE", "passed_tests": 0, "total_tests": 3, "tokens": 320, "repaired_eventually": false}
+{"problem_id": 402, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 105, "repaired_eventually": false}
+{"problem_id": 406, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 39, "repaired_eventually": false}
+{"problem_id": 407, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 223, "repaired_eventually": false}
+{"problem_id": 408, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 86, "repaired_eventually": false}
+{"problem_id": 409, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 96, "repaired_eventually": false}
+{"problem_id": 410, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 20, "repaired_eventually": true}
+{"problem_id": 411, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 49, "repaired_eventually": false}
+{"problem_id": 413, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 50, "repaired_eventually": false}
+{"problem_id": 415, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 240, "repaired_eventually": false}
+{"problem_id": 416, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 78, "repaired_eventually": false}
+{"problem_id": 417, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 48, "repaired_eventually": false}
+{"problem_id": 418, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 112, "repaired_eventually": false}
+{"problem_id": 419, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 39, "repaired_eventually": false}
+{"problem_id": 421, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 95, "repaired_eventually": false}
+{"problem_id": 423, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 238, "repaired_eventually": false}
+{"problem_id": 424, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 32, "repaired_eventually": false}
+{"problem_id": 425, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 47, "repaired_eventually": false}
+{"problem_id": 427, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 146, "repaired_eventually": false}
+{"problem_id": 429, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 104, "repaired_eventually": true}
+{"problem_id": 430, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 146, "repaired_eventually": false}
+{"problem_id": 431, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 39, "repaired_eventually": false}
+{"problem_id": 432, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 69, "repaired_eventually": false}
+{"problem_id": 433, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 36, "repaired_eventually": false}
+{"problem_id": 434, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 41, "repaired_eventually": false}
+{"problem_id": 436, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 33, "repaired_eventually": false}
+{"problem_id": 437, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 58, "repaired_eventually": false}
+{"problem_id": 438, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 77, "repaired_eventually": false}
+{"problem_id": 440, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 93, "repaired_eventually": false}
+{"problem_id": 442, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 41, "repaired_eventually": false}
+{"problem_id": 443, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 49, "repaired_eventually": false}
+{"problem_id": 444, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 31, "repaired_eventually": false}
+{"problem_id": 445, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 70, "repaired_eventually": false}
+{"problem_id": 446, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 109, "repaired_eventually": false}
+{"problem_id": 448, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 40, "repaired_eventually": false}
+{"problem_id": 449, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 283, "repaired_eventually": false}
+{"problem_id": 450, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 30, "repaired_eventually": false}
+{"problem_id": 452, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 46, "repaired_eventually": false}
+{"problem_id": 454, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 46, "repaired_eventually": false}
+{"problem_id": 461, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 40, "repaired_eventually": false}
+{"problem_id": 462, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 86, "repaired_eventually": false}
+{"problem_id": 466, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 64, "repaired_eventually": false}
+{"problem_id": 467, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 160, "repaired_eventually": false}
+{"problem_id": 468, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 283, "repaired_eventually": false}
+{"problem_id": 469, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 206, "repaired_eventually": true}
+{"problem_id": 472, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 61, "repaired_eventually": false}
+{"problem_id": 473, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 123, "repaired_eventually": false}
+{"problem_id": 475, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 70, "repaired_eventually": false}
+{"problem_id": 482, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 47, "repaired_eventually": false}
+{"problem_id": 483, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 143, "repaired_eventually": false}
+{"problem_id": 484, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 96, "repaired_eventually": false}
+{"problem_id": 485, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 185, "repaired_eventually": false}
+{"problem_id": 488, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 62, "repaired_eventually": false}
+{"problem_id": 490, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 93, "repaired_eventually": false}
+{"problem_id": 493, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 119, "repaired_eventually": false}
+{"problem_id": 494, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 130, "repaired_eventually": false}
+{"problem_id": 500, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 0, "total_tests": 3, "tokens": 23, "repaired_eventually": false}
+{"problem_id": 501, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 2, "total_tests": 3, "tokens": 59, "repaired_eventually": false}
+{"problem_id": 506, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "RE", "passed_tests": 0, "total_tests": 3, "tokens": 68, "repaired_eventually": true}
+{"problem_id": 508, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 70, "repaired_eventually": false}
+{"problem_id": 510, "benchmark": "mbpp", "model_arm": "Zero-Shot Base", "first_attempt_status": "WA", "passed_tests": 1, "total_tests": 3, "tokens": 80, "repaired_eventually": false}
