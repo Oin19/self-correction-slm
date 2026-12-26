@@ -1,0 +1,296 @@
+% Springer Nature LaTeX Template (sn-jnl.cls)
+% Note: Place sn-jnl.cls and sn-mathphys-num.bst in this directory (or use Overleaf's
+% official "Springer Nature LaTeX Template").
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{listings}
+
+\lstset{
+  basicstyle=\footnotesize\ttfamily,
+  numbers=left,
+  numberstyle=\tiny,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  frame=single
+}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Self-Correction in Small Code LLMs: Data, Execution \& Evaluation]{Self-Correction in Small Code Language Models: Data, Execution Sandbox, Evaluation Harness, and Statistical Analysis}
+
+\author*[1]{\fnm{Aihik} \sur{Basu}}\email{aihikbasu@gmail.com}
+\author[1]{\fnm{Rajdeep} \sur{Bhowmick}}\email{rajdeepbhowmick70@gmail.com}
+\equalcont{These authors contributed equally to this work.}
+
+\affil*[1]{\orgdiv{Department of Computer Science and Engineering}, \orgname{Institute of Engineering and Management (IEM-UEM)}, \orgaddress{\city{Kolkata}, \state{West Bengal}, \country{India}}}
+
+\abstract{This manuscript presents the Data, Execution Sandbox, Evaluation Harness, and Statistical Analysis track for our controlled study on execution-guided self-correction in compact code language models ($\le 1.5\text{B}$ parameters). Under Experimental Protocol v2 (pinned commit \texttt{003e0040f307}), we specify: (1) benchmark curation, test normalization, and leakage-safe partitioning---an AST-instrumented 50/50 split on HumanEval ($N=164$, with documented non-leakage handling for \texttt{HumanEval/34}) and a deterministic seeded 1:2 split on MBPP ($N=500$, \texttt{split\_seed=42}); (2) an isolated OS subprocess execution sandbox with deterministic status classification ($\text{AC}, \text{WA}, \text{RE}, \text{TLE}, \text{CE}$, labeling \texttt{AssertionError} natively as $\text{WA}$); (3) a multi-turn debugging harness separating fixed-$K$ repeated sampling (\texttt{F0}) from visible-feedback early stopping (\texttt{F1--F3}, \texttt{Fake}) using exact \texttt{measured\_tokenizer} token counts and \texttt{max\_gen\_time=None}; and (4) paired Edwards continuity-corrected McNemar hypothesis tests with 10-way Holm-Bonferroni correction and 95\% bootstrap confidence intervals. On HumanEval ($K=3$, shared $\text{Pass@1}=61.59\%$), unconditioned repeated sampling (\texttt{F0}, $\text{Fix@3}=71.95\%$, $324.44$ avg.\ tokens) significantly outperforms structured execution feedback (\texttt{F3}, $62.80\%$, Holm $p=0.0069$), while sanitized traceback (\texttt{F2}, $65.24\%$) is statistically indistinguishable from random fake feedback (\texttt{Fake}, $65.24\%$, $b=5, c=5, \chi^2=0.00, p=1.0000$). All reported metrics regenerate directly from saved per-problem JSONL traces under immutable runtime manifests.}
+
+\keywords{Code language models, Self-correction, Execution feedback, Anti-leakage evaluation, McNemar test, Reproducibility}
+
+\maketitle
+
+\section{Dataset Curation and Anti-Leakage Protocol}\label{sec:data_curation}
+
+Evaluating iterative self-correction in code generation introduces severe risks of evaluation contamination. If unit-test assertions, expected output literals, or held-out oracle outcomes leak into either the correction prompt or the early-stopping rule, reported repair gains may reflect oracle peeking rather than genuine error diagnosis.
+
+\subsection{Benchmark Partitions and Test Normalization}
+
+We standardize three established benchmarks under one unified schema with stable problem identifiers:
+\begin{enumerate}
+  \item \textbf{HumanEval} \cite{chen2021codex}: Evaluated across all 164 problems (\texttt{HumanEval/0}--\texttt{HumanEval/163}) via \texttt{openai/openai\_humaneval}. Prompt headers preserve typing annotations, imports, and function signatures.
+  \item \textbf{MBPP} \cite{austin2021mbpp}: Evaluated across all 500 sanitized benchmark problems from \texttt{google-research-datasets/mbpp}, prepending \texttt{test\_setup\_code} where present (e.g., \texttt{task\_id=367}).
+  \item \textbf{APPS} \cite{hendrycks2021apps}: \texttt{train[:1500]} is reserved for training and DPO v2 preference-pair collection (yielding 32 execution-verified, deduplicated pairs; 28/32 or 87.5\% algorithmic logic repairs; 0\% prompt truncation at \texttt{max\_prompt\_length=768}), while \texttt{train[1500:2000]} ($N=500$) is held out for in-domain evaluation.
+\end{enumerate}
+
+Test suites are parsed into granular cases via \texttt{normalize\_tests} rather than monolithic scripts, segmenting packed multi-test standard inputs into individual assertions ($t \le 1000$). The frozen Protocol v2 contract is summarized in Table~\ref{tab:protocol_contract}.
+
+\subsection{Leakage-Safe Partitioning Barrier (Protocol v2)}
+
+For every problem we enforce disjoint test suites $\mathcal{T}_{\text{fb}} \cap \mathcal{T}_{\text{eval}} = \emptyset$:
+\begin{itemize}
+  \item \textbf{HumanEval (AST 50/50 split)}: Assertions inside \texttt{check(candidate)} are AST-instrumented to preserve module preambles, helper functions, local setup variables (\texttt{HumanEval/151}), and deterministic seeded loop states (\texttt{HumanEval/32, 38, 44, 50, 53}), splitting assertions 50\% into $\mathcal{T}_{\text{fb}}$ and 50\% into $\mathcal{T}_{\text{eval}}$. Pre-run validation confirms 164/164 non-empty, strictly disjoint splits where canonical solutions pass both partitions.
+  \item \textbf{\texttt{HumanEval/34} exception}: Because OpenAI's official \texttt{check(unique)} contains only a single assertion, it is reserved unmodified for $\mathcal{T}_{\text{eval}}$. Two disjoint docstring-derived assertions are assigned to $\mathcal{T}_{\text{fb}}$. Automated non-leakage checks confirm the hidden input and expected answer never appear in feedback prompts or runtime traces.
+  \item \textbf{MBPP (seeded 1:2 partition)}: Because sanitized MBPP problems contain 3 assertions each, a deterministic per-problem RNG (\texttt{mbpp:42:\{task\_id\}}) assigns 1 assertion to $\mathcal{T}_{\text{fb}}$ and holds out 2 disjoint assertions in $\mathcal{T}_{\text{eval}}$ (\texttt{test\_0}=177, \texttt{test\_1}=172, \texttt{test\_2}=151). We explicitly report this as a seeded 1:2 partition (\texttt{split\_seed=42}) rather than an exact 50/50 split, logging exact test IDs in every JSONL row.
+  \item \textbf{Traceback redaction}: Regex sanitizers redact literal oracle strings (e.g., \texttt{expected=<REDACTED>}) prior to prompt injection. Post-run audits confirm zero feedback/hidden test-ID overlap across all 16 Protocol v2 evaluation traces.
+\end{itemize}
+
+\begin{table}[t]
+\caption{Frozen Experimental Protocol v2 contract verified across all 16 runtime manifests in \texttt{results\_v2/}.}\label{tab:protocol_contract}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Category & Variable & Frozen v2 Specification \\
+\midrule
+Source Pin & Commit SHA & \texttt{003e0040f307} (verified at runtime) \\
+Backbone & Primary Model & DeepSeek-Coder-1.3B-Instruct (Qwen2.5-1.5B pending) \\
+LoRA & Adapters & $r=16$, $\alpha=32$, \texttt{[q\_proj, v\_proj]} \\
+Decoding & Turn 1 / Turns 2..$K$ & Greedy / $T=1.0$, top-$p=0.95$, 320 tokens \\
+Runtime & Cutoff / Tokens & \texttt{max\_gen\_time=None}, \texttt{measured\_tokenizer} \\
+HumanEval & Split ($N=164$) & AST 50/50 (\texttt{HE/34} curated exception) \\
+MBPP & Split ($N=500$) & Seeded 1:2 (\texttt{split\_seed=42}) \\
+Stopping & \texttt{F0} / \texttt{F1--F3} & \texttt{fixed\_k} / \texttt{visible\_feedback\_ac} \\
+Status & Assertions & \texttt{AssertionError} $\rightarrow$ $\text{WA}$ (native) \\
+DPO v2 & Pairs / Max Len & 32 verified (87.5\% logic); 768 / 1280 tokens \\
+Ancestry & Adapter SHA-256 & SFT \texttt{dd19f101101a}; DPO v2 \texttt{a021802d5bc7} \\
+\botrule
+\end{tabular}
+\footnotetext{Note: \texttt{Qwen2.5-Coder-1.5B} is listed as a secondary robustness check in the protocol config and has not yet been evaluated under Protocol v2.}
+\end{table}
+
+\section{Sandboxed Execution Environment}\label{sec:sandbox}
+
+All model-generated candidate programs are executed inside isolated OS subprocesses (\texttt{PythonSandbox} / \texttt{run\_code}) to prevent state pollution, runaway memory consumption, and infinite loops.
+
+\subsection{Containment and Resource Limits}
+
+\begin{enumerate}
+  \item \textbf{Wall-clock timeout}: Execution is guarded by strict subprocess timeouts; exceeding processes are terminated immediately via process-group signals.
+  \item \textbf{Virtual memory limits}: On POSIX environments, child processes inherit a 1.0~GB address-space cap via \texttt{resource.setrlimit(resource.RLIMIT\_AS)}.
+  \item \textbf{GPU-invariant generation}: Protocol v2 disables wall-clock cutoffs in \texttt{model.generate} (\texttt{max\_gen\_time=None}), relying strictly on \texttt{max\_new\_tokens=320} and closing-fence early stopping for deterministic Turn-1 outputs.
+\end{enumerate}
+
+\subsection{Deterministic Status Classification}
+
+Every execution maps to one of five mutually exclusive statuses:
+\begin{equation}
+\mathcal{S} \in \{\text{AC}, \text{WA}, \text{RE}, \text{TLE}, \text{CE}\},
+\end{equation}
+representing Accepted ($\text{AC}$), Wrong Answer ($\text{WA}$, with \texttt{AssertionError} natively classified as $\text{WA}$ in Protocol v2), Runtime Error ($\text{RE}$), Time Limit Exceeded ($\text{TLE}$), and Compilation/Syntax Error ($\text{CE}$).
+
+\section{Multi-Turn Debugging and Feedback Taxonomy}\label{sec:debugging}
+
+\subsection{Formal Multi-Turn Process and Zero-Oracle Stopping}
+
+Let $p$ denote a problem specification with function signature $\sigma$. At Turn~1 ($t=0$), policy $\pi_\theta$ generates candidate $c^{(0)} \sim \pi_\theta(\cdot \mid p, \sigma)$ greedily. For correction turns $t \in \{1, \dots, K-1\}$, let $\tau^{(t)}$ denote the ordered history of prior candidates and projected execution feedback:
+\begin{equation}
+\tau^{(t)} = \Big(\big(c^{(i)}, \phi(e^{(i+1)})\big)\Big)_{i=0}^{t-1}, \qquad
+c^{(t)} \sim \pi_\theta\left(\cdot \;\middle|\; p, \sigma, \tau^{(t)}\right),
+\end{equation}
+where $e^{(i+1)} = \text{Execute}(c^{(i)}, \mathcal{T}_{\text{fb}})$. As shown in Fig.~\ref{fig:repair_curves}, Protocol v2 enforces \emph{zero-oracle stopping}: loop continuation and prompt feedback depend strictly on visible feedback tests $\mathcal{T}_{\text{fb}}$. Early stopping triggers exclusively when $\text{Status}(c^{(t)}, \mathcal{T}_{\text{fb}}) = \text{AC}$. Final benchmark correctness ($\text{AC}$) requires passing both $\mathcal{T}_{\text{fb}}$ and held-out $\mathcal{T}_{\text{eval}}$.
+
+\subsection{Feedback Granularity Hierarchy}
+
+We evaluate five controlled conditions on HumanEval ($K=3$):
+\begin{itemize}
+  \item \textbf{\texttt{F0} (Repeated Sampling, \texttt{fixed\_k\_no\_feedback\_stopping})}: $\phi(e)=\emptyset$. Always executes all $K=3$ attempts with zero feedback and zero early stopping, logging both Best-of-$K$ (\texttt{Fix@3}) and oracle-free visible-test selection (\texttt{NonOracle@3}).
+  \item \textbf{\texttt{F1} (Status-Only, \texttt{visible\_feedback\_ac})}: Supplies only the categorical status $\{\text{WA}, \text{RE}, \text{TLE}, \text{CE}\}$.
+  \item \textbf{\texttt{F2} (Sanitized Traceback, \texttt{visible\_feedback\_ac})}: Supplies exception type, line index, and redacted stderr bounded to 512 characters.
+  \item \textbf{\texttt{F3} (Structured Summary, \texttt{visible\_feedback\_ac})}: Supplies pass/fail counts over $\mathcal{T}_{\text{fb}}$, status, and bounded diagnostics.
+  \item \textbf{\texttt{Fake} (Random Fake Error, \texttt{visible\_feedback\_ac})}: Supplies synthetic unrelated error messages, controlling for prompt-length effects.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/figure1_repair_curves.png}
+\caption{Cumulative success across turn budget $K$ on HumanEval ($N=164$) computed directly from verified Protocol v2 traces in \texttt{results\_v2/}, including the standalone fixed-$K$ \texttt{F0} control ($K=3$) and the \texttt{F2} plateau trajectory ($K=7$).}\label{fig:repair_curves}
+\end{figure}
+
+\section{Evaluation Methodology and Statistical Analysis}\label{sec:eval}
+
+\subsection{Metrics}
+
+To separate initial generation capability from iterative repair, we report $\text{Pass@1}$ (greedy Turn~1), cumulative success $\text{Fix@}K$, and conditional repair $\text{CondRepair@}K$:
+\begin{align}
+\text{Fix@}K &= \frac{1}{N}\sum_{i=1}^N \mathbb{I}\!\left(\bigvee_{t=0}^{K-1}\text{Passed}(c_i^{(t)}, \mathcal{T}_{\text{all},i})\right), \nonumber \\
+\text{CondRepair@}K &= \frac{\sum_{i=1}^N \mathbb{I}\!\left(\neg\text{Passed}(c_i^{(0)}, \mathcal{T}_{\text{all},i}) \wedge \bigvee_{t=1}^{K-1}\text{Passed}(c_i^{(t)}, \mathcal{T}_{\text{all},i})\right)}{\sum_{i=1}^N \mathbb{I}\!\left(\neg\text{Passed}(c_i^{(0)}, \mathcal{T}_{\text{all},i})\right)}.
+\end{align}
+
+\subsection{Paired Hypothesis Testing}
+
+For matched pairwise comparisons on identical problem sets, let $b$ count problems solved only by Arm~A and $c$ count problems solved only by Arm~B. We compute McNemar's test with Edwards continuity correction \cite{mcnemar1947,edwards1948}:
+\begin{equation}
+\chi^2 =
+\begin{cases}
+\dfrac{(\max(0, |b-c|-1))^2}{b+c}, & \text{if } b+c > 0, \\[6pt]
+0.0, & \text{if } b+c = 0.
+\end{cases}
+\end{equation}
+Multiple comparisons are adjusted across the full 10-test family using the Holm-Bonferroni step-down procedure \cite{holm1979} ($\alpha=0.05$). All aggregate proportions include 95\% non-parametric percentile bootstrap confidence intervals ($B=1000$ resamples) \cite{efron1993bootstrap}.
+
+\section{Empirical Findings and Analysis}\label{sec:results}
+
+\subsection{Main Full-Benchmark Results}
+
+Table~\ref{tab:main_results} summarizes all five evaluation arms under Protocol v2. On HumanEval ($N=164$), the frozen \textbf{Zero-Shot Base} model achieves the highest performance across every budget ($\text{Pass@1}=66.5\%$, $\text{Fix@3}=70.7\%$, $\text{Fix@5}=73.2\%$, $\text{CondRepair@5}=20.0\%$). On MBPP ($N=500$, seeded 1:2), \textbf{DPO v2} achieves the highest $\text{Pass@1}$ ($39.4\%$), $\text{Fix@3}$ ($42.4\%$), and $\text{Fix@5}$ ($43.6\%$), though pairwise differences against the base model and other trained arms are not statistically significant after 10-way Holm-Bonferroni correction (Table~\ref{tab:hypothesis_testing}).
+
+\begin{table}[t]
+\caption{Verified Protocol v2 full-benchmark results across HumanEval ($N=164$, AST 50/50) and MBPP ($N=500$, seeded 1:2). 95\% bootstrap confidence intervals use $B=1000$ resamples.}\label{tab:main_results}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Model Arm & Bench. & $N$ & Pass@1 (95\% CI) & Fix@3 (95\% CI) & Fix@5 (95\% CI) & CondR@3 & CondR@5 & Turn \\
+\midrule
+Zero-Shot Base & HE & 164 & 66.5\% [59.1, 73.2] & 70.7\% [63.4, 77.4] & 73.2\% [65.9, 79.9] & 12.7\% & 20.0\% & 3.27 \\
+S1 (SFT Baseline) & HE & 164 & 62.2\% [54.9, 69.5] & 62.8\% [55.5, 70.1] & 63.4\% [56.1, 70.7] & 1.6\% & 3.2\% & 3.00 \\
+P1 (PPO-Dense) & HE & 164 & 64.0\% [56.7, 71.3] & 65.9\% [59.1, 73.2] & 65.9\% [59.1, 73.2] & 5.1\% & 5.1\% & 2.00 \\
+P2 (PPO-Binary) & HE & 164 & 61.6\% [54.3, 68.9] & 63.4\% [56.7, 70.7] & 64.6\% [57.3, 72.0] & 4.8\% & 7.9\% & 3.20 \\
+D1 (Matched DPO v2) & HE & 164 & 61.6\% [54.3, 69.5] & 64.6\% [57.3, 72.0] & 64.6\% [57.3, 72.0] & 7.9\% & 7.9\% & 2.40 \\
+\midrule
+Zero-Shot Base & MBPP & 500 & 39.0\% [34.8, 43.2] & 41.0\% [36.6, 45.2] & 42.8\% [38.2, 47.2] & 3.3\% & 6.2\% & 3.32 \\
+S1 (SFT Baseline) & MBPP & 500 & 37.8\% [33.6, 42.0] & 40.8\% [36.6, 44.8] & 42.6\% [38.4, 46.8] & 4.8\% & 7.7\% & 3.21 \\
+P1 (PPO-Dense) & MBPP & 500 & 38.0\% [33.6, 42.0] & 40.8\% [36.4, 44.8] & 41.6\% [37.2, 45.6] & 4.5\% & 5.8\% & 2.83 \\
+P2 (PPO-Binary) & MBPP & 500 & 38.2\% [33.6, 42.6] & 41.0\% [36.4, 45.4] & 42.8\% [38.4, 47.0] & 4.5\% & 7.4\% & 3.26 \\
+D1 (Matched DPO v2) & MBPP & 500 & 39.4\% [35.2, 43.6] & 42.4\% [38.2, 46.6] & 43.6\% [39.2, 48.0] & 5.0\% & 6.9\% & 3.00 \\
+\botrule
+\end{tabular}
+\footnotetext{All values regenerate directly from \texttt{results\_v2/*.jsonl}. DPO v2 adapter SHA-256: \texttt{a021802d5bc7588336fc6142fa5f8279a2fba7f9809bac2fccb5f1c29eda5d20} (SFT parent SHA-256: \texttt{dd19f101101aebd85cfeaf18128669d2ce436671a75d2234db294e8543b26080}).}
+\end{table}
+
+\subsection{Feedback Granularity Ablation}
+
+Table~\ref{tab:feedback_ablation} reports standalone $K=3$ ablations on HumanEval from identical Turn-1 accuracy ($\text{Pass@1}=61.59\%$). Unconditioned repeated sampling (\texttt{F0}, \texttt{fixed\_k\_no\_feedback\_stopping}) achieves the highest Best-of-3 ($\text{Fix@3}=71.95\%$, $\text{CondRepair@3}=26.98\%$) and non-oracle selection ($\text{NonOracle@3}=70.12\%$), using $3.00$ turns ($324.44$ tokens) versus $1.63$--$1.65$ turns ($\approx 170$ tokens) for feedback arms under \texttt{visible\_feedback\_ac}.
+
+As shown in Table~\ref{tab:hypothesis_testing}, \texttt{F0} significantly outperforms structured feedback (\texttt{F3}: $b=16, c=1, \chi^2=11.53$, raw $p=0.0007$, Holm $p=0.0069$**), whereas true sanitized traceback (\texttt{F2}, $65.24\%$) is statistically indistinguishable from random fake feedback (\texttt{Fake}, $65.24\%$; $b=5, c=5, \chi^2=0.00, p=1.0000$). At the 1.3B scale, multi-turn gains are driven predominantly by additional stochastic sampling rather than causal diagnosis of runtime tracebacks.
+
+\begin{table}[t]
+\caption{Standalone $K=3$ feedback granularity ablation on HumanEval ($N=164$, shared $\text{Pass@1}=61.59\%$).}\label{tab:feedback_ablation}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Condition & Fix@3 & NonOr@3 & CondR@3 & Avg Turns & Avg Tok. & Overfit \\
+\midrule
+\texttt{F0} Repeated Sampling (Fixed-$K$) & \textbf{71.95\%} & \textbf{70.12\%} & \textbf{26.98\%} & 3.00 & 324.44 & 10.98\% \\
+\texttt{F1} Status-Only & 65.85\% & 65.85\% & 11.11\% & 1.64 & 179.96 & 4.88\% \\
+\texttt{F2} Sanitized Traceback & 65.24\% & 65.24\% & 9.52\% & 1.63 & 167.88 & 4.88\% \\
+\texttt{F3} Structured Summary & 62.80\% & 62.80\% & 3.17\% & 1.65 & 171.30 & 6.10\% \\
+\texttt{Fake} Random Error & 65.24\% & 65.24\% & 9.52\% & 1.64 & 166.70 & 6.10\% \\
+\botrule
+\end{tabular}
+\footnotetext{Token counts reflect exact \texttt{measured\_tokenizer} lengths. Overfit denotes candidates passing $\mathcal{T}_{\text{fb}}$ while failing $\mathcal{T}_{\text{eval}}$.}
+\end{table}
+
+\begin{table}[t]
+\caption{Paired McNemar hypothesis tests with Edwards continuity correction and 10-way Holm-Bonferroni correction ($\alpha=0.05$).}\label{tab:hypothesis_testing}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Paired Comparison (Arm A vs.\ Arm B) & $N$ & $b$ & $c$ & $\chi^2$ & Raw $p$ & Holm $p$ \\
+\midrule
+HE Ablation: \texttt{F0} vs.\ \texttt{F3} ($K=3$) & 164 & 16 & 1 & 11.53 & 0.0007 & \textbf{0.0069 **} \\
+HE Ablation: \texttt{F0} vs.\ \texttt{F2} ($K=3$) & 164 & 15 & 4 & 5.26 & 0.0218 & 0.1743 (ns) \\
+HE Ablation: \texttt{F2} vs.\ \texttt{Fake} ($K=3$) & 164 & 5 & 5 & 0.00 & 1.0000 & 1.0000 (ns) \\
+HE Main: Base vs.\ PPO-Dense ($K=5$) & 164 & 17 & 5 & 5.50 & 0.0190 & 0.1711 (ns) \\
+HE Main: PPO-Dense vs.\ PPO-Binary ($K=5$) & 164 & 4 & 2 & 0.17 & 0.6831 & 1.0000 (ns) \\
+HE Main: DPO v2 vs.\ SFT ($K=5$) & 164 & 10 & 8 & 0.06 & 0.8137 & 1.0000 (ns) \\
+HE Main: DPO v2 vs.\ PPO-Dense ($K=5$) & 164 & 9 & 11 & 0.05 & 0.8231 & 1.0000 (ns) \\
+MBPP Main: DPO v2 vs.\ Base ($K=5$) & 500 & 30 & 26 & 0.16 & 0.6885 & 1.0000 (ns) \\
+MBPP Main: DPO v2 vs.\ SFT ($K=5$) & 500 & 24 & 19 & 0.37 & 0.5419 & 1.0000 (ns) \\
+MBPP Main: PPO-Binary vs.\ PPO-Dense ($K=5$) & 500 & 20 & 14 & 0.74 & 0.3912 & 1.0000 (ns) \\
+\botrule
+\end{tabular}
+\footnotetext{Matches \texttt{FINAL\_RESULTS\_v2/table4\_hypothesis\_testing.csv} and \texttt{.tex} identically.}
+\end{table}
+
+\subsection{Turn-Budget Plateau (\texorpdfstring{$K=7$}{K=7})}
+
+In the standalone HumanEval $K=7$ trajectory study (\texttt{F2}), cumulative success rises from $61.59\%$ ($K=1$) to $65.24\%$ ($K=3$) and $67.68\%$ ($K=5$, $\text{CondRepair@5}=15.87\%$), then plateaus completely at $67.68\%$ ($K=7$).
+
+\section{Failure Dynamics and Qualitative Error Taxonomy}\label{sec:failure_analysis}
+
+Applying \texttt{scripts/extract\_case\_studies.py} across all 4,304 problem-level traces in \texttt{results\_v2/} ($5 \text{ arms} \times 664 + 6 \text{ ablations} \times 164 = 4{,}304$; separately, the 796-row \texttt{natural\_failures\_1.3b.jsonl} archive stores Turn-1 failures strictly from the three baseline/reference arms: Zero-Shot Base [360], SFT [373], and \texttt{B2} [63]) yields six mutually exclusive outcomes (Fig.~\ref{fig:transitions}):
+\begin{enumerate}
+  \item \textbf{First-Turn Pass ($\text{AC}$)}: 2,086 traces (48.5\%) solved on greedy Turn~1.
+  \item \textbf{Resistant Plateau}: 1,740 traces (40.4\%) unresolved across all turns.
+  \item \textbf{Regression (Negative Repair)}: 305 traces (7.1\%) pass partial tests or an intermediate turn before degrading to a non-$\text{AC}$ final state.
+  \item \textbf{Semantic Recovery ($\text{WA} \to \text{AC}$)}: 130 traces (3.0\%) convert an initial wrong answer into a verified final $\text{AC}$.
+  \item \textbf{Runtime Recovery ($\text{RE}/\text{CE} \to \text{AC}$)}: 43 traces (1.0\%) recover from initial syntax or runtime exceptions to a verified final $\text{AC}$.
+\end{enumerate}
+Regressions (7.1\%) outnumber verified recoveries (4.0\%) by nearly 1.8:1.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/figure2_failure_transitions.png}
+\caption{Turn-1 to final-turn failure-category transition matrix across all 5 HumanEval main arms in \texttt{results\_v2/} (Protocol v2, native $\text{WA}$; 302 Turn-1 failures).}\label{fig:transitions}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/figure3_efficiency_pareto.png}
+\caption{Cumulative accuracy versus exact \texttt{measured\_tokenizer} output token cost on HumanEval ($N=164$), comparing standalone $K=3$ feedback ablations and $K=5$ main arms.}\label{fig:pareto}
+\end{figure}
+
+\section*{Declarations}
+
+\begin{itemize}
+  \item \textbf{Funding}: Not applicable.
+  \item \textbf{Conflict of interest/Competing interests}: The authors declare no competing financial or non-financial interests.
+  \item \textbf{Ethics approval and consent to participate}: Not applicable.
+  \item \textbf{Consent for publication}: Not applicable.
+  \item \textbf{Data availability}: All benchmarks (HumanEval, MBPP, APPS) are publicly available via Hugging Face Datasets; generated Protocol v2 per-problem JSONL traces and runtime manifests are archived in \texttt{results\_v2/} and \texttt{FINAL\_RESULTS\_v2/}.
+  \item \textbf{Code availability}: Evaluation harness, anti-leakage splitter, statistical engine, and artifact generators are available on branch \texttt{Aihik} of the project repository (source pinned at commit \texttt{003e0040f30777ae68d25bbf487f8023f75fd19f}).
+  \item \textbf{Author contribution}: Aihik Basu led data curation, anti-leakage partitioning, sandboxed execution, multi-turn evaluation harness design, statistical testing, and qualitative failure taxonomy; Rajdeep Bhowmick led RL and model training (SFT, PPO-Dense, PPO-Binary, DPO v2), Protocol v2 implementation, and runtime provenance. Both authors contributed equally to the experimental execution and manuscript preparation.
+\end{itemize}
+
+\begin{appendices}
+
+\section{Verified Qualitative Case Studies}\label{secA1}
+
+Trace-verified qualitative examples exported by \texttt{scripts/extract\_case\_studies.py} into \texttt{FINAL\_RESULTS\_v2/case\_studies\_qualitative.tex} (preferring feedback-guided traces over fixed-$K$ \texttt{F0}):
+\begin{itemize}
+  \item \textbf{Semantic Recovery}: \texttt{HumanEval/1} (\texttt{ablation\_f1\_status\_only\_k3.jsonl}) --- Turn~1: \text{WA}, Turn~2: \text{WA}, Turn~3: \text{AC}.
+  \item \textbf{Runtime Recovery}: \texttt{HumanEval/67} (\texttt{ablation\_f2\_traceback\_k3.jsonl}) --- Turn~1: \text{RE}, Turn~2: \text{AC}.
+  \item \textbf{Regression}: \texttt{HumanEval/36} (\texttt{ablation\_f1\_status\_only\_k3.jsonl}) --- Turn~1: \text{WA}, Turn~2: \text{RE}, Turn~3: \text{WA}.
+  \item \textbf{Resistant Plateau}: \texttt{HumanEval/10} (\texttt{ablation\_f1\_status\_only\_k3.jsonl}) --- Turn~1: \text{WA}, Turn~2: \text{WA}, Turn~3: \text{WA}.
+\end{itemize}
+
+\end{appendices}
+
+\bibliography{references}
+
+\end{document}
