@@ -1,0 +1,85 @@
+{
+  "manifest_source": "generated_at_runtime",
+  "generated_at_utc": "2026-12-25T19:21:28.488308+00:00",
+  "git_commit": "003e0040f30777ae68d25bbf487f8023f75fd19f",
+  "environment": {
+    "python_version": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "peft": "0.21.2",
+      "trl": "1.20.0",
+      "datasets": "4.8.5",
+      "accelerate": "1.15.0",
+      "bitsandbytes": null
+    },
+    "gpu": {
+      "cuda_available": true,
+      "device_count": 2,
+      "devices": [
+        "Tesla T4",
+        "Tesla T4"
+      ]
+    }
+  },
+  "stage": "evaluation_v2",
+  "protocol_version": "v2",
+  "label": "Zero-Shot Base MBPP [GPU1]",
+  "K": 5,
+  "feedback_mode": "F2",
+  "stopping_policy": "visible_feedback_ac",
+  "split_seed": 42,
+  "decoding": {
+    "turn_1": {
+      "do_sample": false,
+      "max_new_tokens": 320
+    },
+    "turns_2_to_K": {
+      "do_sample": true,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "max_new_tokens": 320
+    },
+    "fence_early_stopping": true,
+    "max_gen_time_sec": null
+  },
+  "token_count_source": "measured_tokenizer",
+  "checkpoint_lineage": {
+    "checkpoint_path": "deepseek-ai/deepseek-coder-1.3b-instruct",
+    "resolved_path": null,
+    "adapter_safetensors_sha256": null,
+    "adapter_safetensors_bytes": null,
+    "adapter_config": null
+  },
+  "output_jsonl": "./results_v2/zero_shot_base_mbpp_k5.jsonl",
+  "output_jsonl_sha256": "39a303a4083b7658e34be13d787fbd1f0405532c7c41959d31356de062d51dc6",
+  "metrics_summary": {
+    "protocol_version": "v2",
+    "label": "Zero-Shot Base MBPP [GPU1]",
+    "feedback_mode": "F2",
+    "stopping_policy": "visible_feedback_ac",
+    "split_seed": 42,
+    "max_gen_time_sec": null,
+    "token_count_source": "measured_tokenizer",
+    "pass_at_1": 0.39,
+    "fix_at_5": 0.428,
+    "fix_at_1": 0.39,
+    "fix_at_3": 0.41,
+    "fix_at_7": 0.428,
+    "non_oracle_selected_at_5": 0.428,
+    "non_oracle_selected_at_1": 0.39,
+    "non_oracle_selected_at_3": 0.41,
+    "non_oracle_selected_at_7": 0.428,
+    "conditional_repair_at_5": 0.06229508196721312,
+    "conditional_repair_at_3": 0.03278688524590164,
+    "conditional_repair_at_7": 0.06229508196721312,
+    "non_oracle_conditional_repair_at_5": 0.06229508196721312,
+    "avg_generated_tokens_per_problem": 282.1,
+    "avg_turns_executed_per_problem": 3.052,
+    "visible_feedback_overfit_count": 44,
+    "visible_feedback_overfit_rate": 0.088,
+    "initial_failures": 305,
+    "total": 500
+  }
+}

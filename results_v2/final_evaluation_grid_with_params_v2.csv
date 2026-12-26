@@ -1,0 +1,16 @@
+Model,K,Adapter SHA256,Total Params,Trainable Params,LoRA Config,Training Hyperparameters,HumanEval Pass@1,HumanEval Fix@K,HumanEval CondRepair@K,MBPP Pass@1,MBPP Fix@K,MBPP CondRepair@K
+Zero-Shot Base,1,frozen_base,"1.346B (1,346,471,936)",0 (0.00%),None (Frozen Base),Zero-shot pretrained (no fine-tuning),66.46%,66.46%,0.00%,39.00%,39.00%,0.00%
+Zero-Shot Base,3,frozen_base,"1.346B (1,346,471,936)",0 (0.00%),None (Frozen Base),Zero-shot pretrained (no fine-tuning),66.46%,70.73%,12.73%,39.00%,41.00%,3.28%
+Zero-Shot Base,5,frozen_base,"1.346B (1,346,471,936)",0 (0.00%),None (Frozen Base),Zero-shot pretrained (no fine-tuning),66.46%,73.17%,20.00%,39.00%,42.80%,6.23%
+SFT Baseline,1,dd19f101101a,"1.350B (1,349,617,664)",3.15M (0.23%),"r=16, alpha=32, drop=0.05 (q_proj,v_proj)","LR=2e-5, epochs=1, batch=2x4, seed=42 (APPS 2k)",62.20%,62.20%,0.00%,37.80%,37.80%,0.00%
+SFT Baseline,3,dd19f101101a,"1.350B (1,349,617,664)",3.15M (0.23%),"r=16, alpha=32, drop=0.05 (q_proj,v_proj)","LR=2e-5, epochs=1, batch=2x4, seed=42 (APPS 2k)",62.20%,62.80%,1.61%,37.80%,40.80%,4.82%
+SFT Baseline,5,dd19f101101a,"1.350B (1,349,617,664)",3.15M (0.23%),"r=16, alpha=32, drop=0.05 (q_proj,v_proj)","LR=2e-5, epochs=1, batch=2x4, seed=42 (APPS 2k)",62.20%,63.41%,3.23%,37.80%,42.60%,7.72%
+PPO-Dense Model,1,70d4075187bf,"1.350B (1,349,619,713)",3.15M (0.23%),"r=16, alpha=32, drop=0.05 (q_proj,v_proj)","reward=dense, LR=2e-07, steps=100, init_KL=0.3, target_KL=4.0, seed=42",64.02%,64.02%,0.00%,38.00%,38.00%,0.00%
+PPO-Dense Model,3,70d4075187bf,"1.350B (1,349,619,713)",3.15M (0.23%),"r=16, alpha=32, drop=0.05 (q_proj,v_proj)","reward=dense, LR=2e-07, steps=100, init_KL=0.3, target_KL=4.0, seed=42",64.02%,65.85%,5.08%,38.00%,40.80%,4.52%
+PPO-Dense Model,5,70d4075187bf,"1.350B (1,349,619,713)",3.15M (0.23%),"r=16, alpha=32, drop=0.05 (q_proj,v_proj)","reward=dense, LR=2e-07, steps=100, init_KL=0.3, target_KL=4.0, seed=42",64.02%,65.85%,5.08%,38.00%,41.60%,5.81%
+PPO-Binary Model,1,2f3d565b72de,"1.350B (1,349,619,713)",3.15M (0.23%),"r=16, alpha=32, drop=0.05 (q_proj,v_proj)","reward=binary, LR=2e-07, steps=100, init_KL=0.3, target_KL=4.0, seed=42",61.59%,61.59%,0.00%,38.20%,38.20%,0.00%
+PPO-Binary Model,3,2f3d565b72de,"1.350B (1,349,619,713)",3.15M (0.23%),"r=16, alpha=32, drop=0.05 (q_proj,v_proj)","reward=binary, LR=2e-07, steps=100, init_KL=0.3, target_KL=4.0, seed=42",61.59%,63.41%,4.76%,38.20%,41.00%,4.53%
+PPO-Binary Model,5,2f3d565b72de,"1.350B (1,349,619,713)",3.15M (0.23%),"r=16, alpha=32, drop=0.05 (q_proj,v_proj)","reward=binary, LR=2e-07, steps=100, init_KL=0.3, target_KL=4.0, seed=42",61.59%,64.63%,7.94%,38.20%,42.80%,7.44%
+DPO Model (v2),1,a021802d5bc7,"1.350B (1,349,617,664)",3.15M (0.23%),"r=16, alpha=32, drop=0.05 (q_proj,v_proj)","beta=0.1, LR=5e-05, epochs=3, batch=1, pairs=32, max_prompt=768, seed=42",61.59%,61.59%,0.00%,39.40%,39.40%,0.00%
+DPO Model (v2),3,a021802d5bc7,"1.350B (1,349,617,664)",3.15M (0.23%),"r=16, alpha=32, drop=0.05 (q_proj,v_proj)","beta=0.1, LR=5e-05, epochs=3, batch=1, pairs=32, max_prompt=768, seed=42",61.59%,64.63%,7.94%,39.40%,42.40%,4.95%
+DPO Model (v2),5,a021802d5bc7,"1.350B (1,349,617,664)",3.15M (0.23%),"r=16, alpha=32, drop=0.05 (q_proj,v_proj)","beta=0.1, LR=5e-05, epochs=3, batch=1, pairs=32, max_prompt=768, seed=42",61.59%,64.63%,7.94%,39.40%,43.60%,6.93%

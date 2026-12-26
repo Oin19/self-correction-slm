@@ -1,0 +1,186 @@
+{
+  "manifest_source": "generated_at_runtime",
+  "generated_at_utc": "2026-12-26T00:57:47.263328+00:00",
+  "git_commit": "003e0040f30777ae68d25bbf487f8023f75fd19f",
+  "environment": {
+    "python_version": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "peft": "0.21.2",
+      "trl": "1.20.0",
+      "datasets": "4.8.5",
+      "accelerate": "1.15.0",
+      "bitsandbytes": null
+    },
+    "gpu": {
+      "cuda_available": true,
+      "device_count": 2,
+      "devices": [
+        "Tesla T4",
+        "Tesla T4"
+      ]
+    }
+  },
+  "stage": "notebook07_full_evaluation_and_ablations_v2",
+  "protocol_version": "v2",
+  "pinned_commit_sha": "003e0040f30777ae68d25bbf487f8023f75fd19f",
+  "split_seed": 42,
+  "humaneval_partition_scheme": "seeded_50_50_partition",
+  "mbpp_partition_scheme": "seeded_1_to_2_partition",
+  "max_k_main_grid": 5,
+  "max_new_tokens": 320,
+  "max_gen_time_sec": null,
+  "token_count_source": "measured_tokenizer",
+  "evaluated_arms": [
+    {
+      "label": "Zero-Shot Base",
+      "lineage": {
+        "checkpoint_path": "deepseek-ai/deepseek-coder-1.3b-instruct",
+        "resolved_path": null,
+        "adapter_safetensors_sha256": null,
+        "adapter_safetensors_bytes": null,
+        "adapter_config": null
+      }
+    },
+    {
+      "label": "SFT Baseline",
+      "lineage": {
+        "checkpoint_path": "/kaggle/input/notebooks/rajdeepbhowmick/notebook4/checkpoints/sft/final",
+        "resolved_path": "/kaggle/input/notebooks/rajdeepbhowmick/notebook4/checkpoints/sft/final",
+        "adapter_safetensors_sha256": "dd19f101101aebd85cfeaf18128669d2ce436671a75d2234db294e8543b26080",
+        "adapter_safetensors_bytes": 12595704,
+        "adapter_config": {
+          "r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "target_modules": [
+            "v_proj",
+            "q_proj"
+          ],
+          "base_model_name_or_path": "deepseek-ai/deepseek-coder-1.3b-instruct"
+        },
+        "adapter_weights_file": "adapter_model.safetensors",
+        "parent_checkpoint": {
+          "checkpoint_path": "deepseek-ai/deepseek-coder-1.3b-instruct",
+          "resolved_path": null,
+          "adapter_safetensors_sha256": null,
+          "adapter_safetensors_bytes": null,
+          "adapter_config": null
+        }
+      }
+    },
+    {
+      "label": "PPO-Dense Model",
+      "lineage": {
+        "checkpoint_path": "/kaggle/input/notebooks/rajdeepbhowmick/notebook5/checkpoints/ppo_dense/final",
+        "resolved_path": "/kaggle/input/notebooks/rajdeepbhowmick/notebook5/checkpoints/ppo_dense/final",
+        "adapter_safetensors_sha256": "70d4075187bfb1c687e85f1a72d1f4f7d0367b67a9ecf1af8eb6bbb1eebe9015",
+        "adapter_safetensors_bytes": 12595704,
+        "adapter_config": {
+          "r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "target_modules": [
+            "q_proj",
+            "v_proj"
+          ],
+          "base_model_name_or_path": "deepseek-ai/deepseek-coder-1.3b-instruct"
+        },
+        "adapter_weights_file": "adapter_model.safetensors",
+        "parent_checkpoint": {
+          "checkpoint_path": "/kaggle/input/notebooks/rajdeepbhowmick/notebook4/checkpoints/sft/final",
+          "resolved_path": "/kaggle/input/notebooks/rajdeepbhowmick/notebook4/checkpoints/sft/final",
+          "adapter_safetensors_sha256": "dd19f101101aebd85cfeaf18128669d2ce436671a75d2234db294e8543b26080",
+          "adapter_safetensors_bytes": 12595704,
+          "adapter_config": {
+            "r": 16,
+            "lora_alpha": 32,
+            "lora_dropout": 0.05,
+            "target_modules": [
+              "v_proj",
+              "q_proj"
+            ],
+            "base_model_name_or_path": "deepseek-ai/deepseek-coder-1.3b-instruct"
+          },
+          "adapter_weights_file": "adapter_model.safetensors"
+        }
+      }
+    },
+    {
+      "label": "PPO-Binary Model",
+      "lineage": {
+        "checkpoint_path": "/kaggle/input/notebooks/rjd2002/05-ppo-training/checkpoints/ppo_binary/final",
+        "resolved_path": "/kaggle/input/notebooks/rjd2002/05-ppo-training/checkpoints/ppo_binary/final",
+        "adapter_safetensors_sha256": "2f3d565b72de24a94e0ed160a35d2588f7c0e955dcfb971a385d34fe8edab977",
+        "adapter_safetensors_bytes": 12595704,
+        "adapter_config": {
+          "r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "target_modules": [
+            "q_proj",
+            "v_proj"
+          ],
+          "base_model_name_or_path": "deepseek-ai/deepseek-coder-1.3b-instruct"
+        },
+        "adapter_weights_file": "adapter_model.safetensors",
+        "parent_checkpoint": {
+          "checkpoint_path": "/kaggle/input/notebooks/rajdeepbhowmick/notebook4/checkpoints/sft/final",
+          "resolved_path": "/kaggle/input/notebooks/rajdeepbhowmick/notebook4/checkpoints/sft/final",
+          "adapter_safetensors_sha256": "dd19f101101aebd85cfeaf18128669d2ce436671a75d2234db294e8543b26080",
+          "adapter_safetensors_bytes": 12595704,
+          "adapter_config": {
+            "r": 16,
+            "lora_alpha": 32,
+            "lora_dropout": 0.05,
+            "target_modules": [
+              "v_proj",
+              "q_proj"
+            ],
+            "base_model_name_or_path": "deepseek-ai/deepseek-coder-1.3b-instruct"
+          },
+          "adapter_weights_file": "adapter_model.safetensors"
+        }
+      }
+    },
+    {
+      "label": "DPO Model (v2)",
+      "lineage": {
+        "checkpoint_path": "/kaggle/input/notebooks/aihikbasu/06-dpo-training-v2/checkpoints/dpo_v2/final",
+        "resolved_path": "/kaggle/input/notebooks/aihikbasu/06-dpo-training-v2/checkpoints/dpo_v2/final",
+        "adapter_safetensors_sha256": "a021802d5bc7588336fc6142fa5f8279a2fba7f9809bac2fccb5f1c29eda5d20",
+        "adapter_safetensors_bytes": 12595704,
+        "adapter_config": {
+          "r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "target_modules": [
+            "q_proj",
+            "v_proj"
+          ],
+          "base_model_name_or_path": "deepseek-ai/deepseek-coder-1.3b-instruct"
+        },
+        "adapter_weights_file": "adapter_model.safetensors",
+        "parent_checkpoint": {
+          "checkpoint_path": "/kaggle/input/notebooks/rajdeepbhowmick/notebook4/checkpoints/sft/final",
+          "resolved_path": "/kaggle/input/notebooks/rajdeepbhowmick/notebook4/checkpoints/sft/final",
+          "adapter_safetensors_sha256": "dd19f101101aebd85cfeaf18128669d2ce436671a75d2234db294e8543b26080",
+          "adapter_safetensors_bytes": 12595704,
+          "adapter_config": {
+            "r": 16,
+            "lora_alpha": 32,
+            "lora_dropout": 0.05,
+            "target_modules": [
+              "v_proj",
+              "q_proj"
+            ],
+            "base_model_name_or_path": "deepseek-ai/deepseek-coder-1.3b-instruct"
+          },
+          "adapter_weights_file": "adapter_model.safetensors"
+        }
+      }
+    }
+  ]
+}

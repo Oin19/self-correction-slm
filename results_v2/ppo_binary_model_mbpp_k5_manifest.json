@@ -1,0 +1,112 @@
+{
+  "manifest_source": "generated_at_runtime",
+  "generated_at_utc": "2026-12-25T22:35:16.139837+00:00",
+  "git_commit": "003e0040f30777ae68d25bbf487f8023f75fd19f",
+  "environment": {
+    "python_version": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "peft": "0.21.2",
+      "trl": "1.20.0",
+      "datasets": "4.8.5",
+      "accelerate": "1.15.0",
+      "bitsandbytes": null
+    },
+    "gpu": {
+      "cuda_available": true,
+      "device_count": 2,
+      "devices": [
+        "Tesla T4",
+        "Tesla T4"
+      ]
+    }
+  },
+  "stage": "evaluation_v2",
+  "protocol_version": "v2",
+  "label": "PPO-Binary Model MBPP [GPU1]",
+  "K": 5,
+  "feedback_mode": "F2",
+  "stopping_policy": "visible_feedback_ac",
+  "split_seed": 42,
+  "decoding": {
+    "turn_1": {
+      "do_sample": false,
+      "max_new_tokens": 320
+    },
+    "turns_2_to_K": {
+      "do_sample": true,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "max_new_tokens": 320
+    },
+    "fence_early_stopping": true,
+    "max_gen_time_sec": null
+  },
+  "token_count_source": "measured_tokenizer",
+  "checkpoint_lineage": {
+    "checkpoint_path": "/kaggle/input/notebooks/rjd2002/05-ppo-training/checkpoints/ppo_binary/final",
+    "resolved_path": "/kaggle/input/notebooks/rjd2002/05-ppo-training/checkpoints/ppo_binary/final",
+    "adapter_safetensors_sha256": "2f3d565b72de24a94e0ed160a35d2588f7c0e955dcfb971a385d34fe8edab977",
+    "adapter_safetensors_bytes": 12595704,
+    "adapter_config": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "base_model_name_or_path": "deepseek-ai/deepseek-coder-1.3b-instruct"
+    },
+    "adapter_weights_file": "adapter_model.safetensors",
+    "parent_checkpoint": {
+      "checkpoint_path": "/kaggle/input/notebooks/rajdeepbhowmick/notebook4/checkpoints/sft/final",
+      "resolved_path": "/kaggle/input/notebooks/rajdeepbhowmick/notebook4/checkpoints/sft/final",
+      "adapter_safetensors_sha256": "dd19f101101aebd85cfeaf18128669d2ce436671a75d2234db294e8543b26080",
+      "adapter_safetensors_bytes": 12595704,
+      "adapter_config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [
+          "v_proj",
+          "q_proj"
+        ],
+        "base_model_name_or_path": "deepseek-ai/deepseek-coder-1.3b-instruct"
+      },
+      "adapter_weights_file": "adapter_model.safetensors"
+    }
+  },
+  "output_jsonl": "./results_v2/ppo_binary_model_mbpp_k5.jsonl",
+  "output_jsonl_sha256": "4a3cac3e236ff865d4a669f0667960cfa7cc873df6aa4100ac50825a55de4eae",
+  "metrics_summary": {
+    "protocol_version": "v2",
+    "label": "PPO-Binary Model MBPP [GPU1]",
+    "feedback_mode": "F2",
+    "stopping_policy": "visible_feedback_ac",
+    "split_seed": 42,
+    "max_gen_time_sec": null,
+    "token_count_source": "measured_tokenizer",
+    "pass_at_1": 0.382,
+    "fix_at_5": 0.428,
+    "fix_at_1": 0.382,
+    "fix_at_3": 0.41,
+    "fix_at_7": 0.428,
+    "non_oracle_selected_at_5": 0.428,
+    "non_oracle_selected_at_1": 0.382,
+    "non_oracle_selected_at_3": 0.41,
+    "non_oracle_selected_at_7": 0.428,
+    "conditional_repair_at_5": 0.0744336569579288,
+    "conditional_repair_at_3": 0.045307443365695796,
+    "conditional_repair_at_7": 0.0744336569579288,
+    "non_oracle_conditional_repair_at_5": 0.0744336569579288,
+    "avg_generated_tokens_per_problem": 260.97,
+    "avg_turns_executed_per_problem": 3.124,
+    "visible_feedback_overfit_count": 37,
+    "visible_feedback_overfit_rate": 0.074,
+    "initial_failures": 309,
+    "total": 500
+  }
+}
